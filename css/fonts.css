@@ -1,0 +1,4 @@
+/* The fonts are kept here, so visiting the site never contacts a font company. */
+@font-face { font-family: Almendra; font-weight: 700; font-display: swap; src: url(../fonts/almendra-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2"); }
