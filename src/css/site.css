@@ -130,6 +130,8 @@ button { cursor: pointer; }
 .seek { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
 .seek .field { flex: 1 1 260px; max-width: 520px; }
 .seek .field input { max-width: none; }
+.idea { min-height: 44px; padding: 4px 16px; border: 0; border-radius: 4px 16px 4px 16px; background: #fff; color: #24141c; font-size: 17px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.entry:focus, .bookcard:focus { outline: 4px solid var(--deep); outline-offset: 3px; box-shadow: none; }
 .seek .field.slim { flex: 0 1 240px; }
 .shelf { display: flex; flex-wrap: wrap; gap: 10px; }
 .shelf a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 18px; border: 3px solid var(--deep); border-radius: 4px 16px 4px 16px; background: #fff; color: var(--deep); font-size: 17px; font-weight: 700; text-decoration: none; }
