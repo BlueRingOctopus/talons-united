@@ -50,7 +50,7 @@
           !over && h('form.guess', { onsubmit: send }, h('label.field', null, "Type a dragon's name", h('input', { id: 'guess', type: 'text', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', maxlength: 24, value: S.typed, oninput: (e) => change({ typed: e.target.value, oops: '' }) })),
             h('button.btn.gold', { type: 'submit' }, 'Guess'), h('button.btn.white', { onclick: () => { change({ told: true, oops: '' }); Site.focus('again'); } }, 'Tell me the answer')),
           !over && h('div.row', { style: 'gap: 10px' }, hits().map((d) => h('button.name', { onclick: () => guess(d) }, d.n))),
-          h('p.say', { 'aria-live': 'polite' }, won ? `You got it! It was ${S.secret.n}. ` + (n === 1 ? 'Just one guess!' : n + ' guesses.') : S.told ? `The secret dragon was ${S.secret.n}.` + (S.secret.note ? ' ' + S.secret.note : '') : S.oops || (n ? '' : 'What is your first guess?')),
+          h('p.say', { 'aria-live': 'polite' }, won ? `You got it! It was ${S.secret.n}. ` + (n === 1 ? 'Just one guess!' : n + ' guesses.') + (S.secret.note ? ' ' + S.secret.note : '') : S.told ? `The secret dragon was ${S.secret.n}.` + (S.secret.note ? ' ' + S.secret.note : '') : S.oops || (n ? '' : 'What is your first guess?')),
           over && h('div', null, h('button.btn.gold', { id: 'again', onclick: () => { fresh(S.secret.n); Site.draw(); Site.focus('guess'); } }, 'New dragon')),
           n > 0 && table()))),
       Site.footer()];

@@ -7,7 +7,7 @@
     const read = Progress.get() ?? 0, extra = ExtraBooks.get(), self = Links.get('tribe', t.name), kin = dragonsSeen(read, extra).filter((d) => knownThen(d, read, extra)('t') === t.one).sort((a, b) => a.n.localeCompare(b.n)), lines = Links.about(self);
     return (kin.length > 0 || lines.length > 0) && h('section.band', { style: 'background: var(--tint)' }, h('div.wrap.stack', null,
       kin.length > 0 && [h('h2', { style: 'color: var(--deep)' }, t.name + ' in the books'), h('ul.chips', null, kin.map((d) => h('li', null, h('a', { href: pageFor('dragon', d.n) }, d.n))))],
-      lines.length > 0 && [h('h2', { style: 'color: var(--deep)' }, 'Where the ' + t.name + ' come up'), Links.list(lines.slice(0, show), self), lines.length > show && h('div', null, h('button.btn', { onclick: () => { show += 30; Site.draw(); } }, 'Show more'))]));
+      lines.length > 0 && [h('h2', { style: 'color: var(--deep)' }, 'Where the ' + t.name + ' come up'), Links.list(lines.slice(0, show), self, 'line'), lines.length > show && h('div', null, h('button.btn', { onclick: () => { const next = show; show += 30; Site.draw(); Site.focus('line' + next); } }, 'Show more'))]));
   }
   Site.start(() => {
     const open = canSee(id);

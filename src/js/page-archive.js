@@ -56,7 +56,7 @@
   const NOTHING = 'Nothing found. It might be from a later book, or we might not have it yet.';
 
   // Everything the search may look through. Only put in what this fan can already see on the cards.
-  const told = (x) => [words(x), x.by, x.when, ...Links.own(x).map(([, w]) => w)].join(' ');
+  const told = (x) => [words(x), Links.maker(x), x.when, ...Links.own(x).map(([, w]) => w)].join(' ');
   const life = (d) => { const s = STORIES[d.n]; return s ? [s.looks, ...[...s.family, ...s.did].filter(([gate]) => Links.may(gate)).map(([, a, b]) => a + ' ' + (b || ''))].join(' ') : d.note || ''; };
   const shelfOf = (kind) => () => seen(KINDS[kind].list).map((x) => ({ name: x.name, also: (x.as || []).join(' '), text: KINDS[kind].one + ' ' + (x.from ? 'book ' + x.from + ' ' : '') + told(x), card: () => entry(x, kind, !S.look) }));
   const powers = (t) => t.powers.map(([name, about, from = 0, before]) => read() < from ? before : [name, about]).flat().join(' ');
@@ -121,7 +121,7 @@
   }
   const comesUp = (self) => {
     const lines = Links.about(self), name = self.name.replace(/^The /, 'the ');
-    return lines.length > 0 && section('Where ' + name + ' comes up', Links.list(lines.slice(0, S.show), self), lines.length > S.show && h('div', null, h('button.btn', { onclick: () => { S.show += STEP; Site.draw(); } }, 'Show more')));
+    return lines.length > 0 && section('Where ' + name + ' comes up', Links.list(lines.slice(0, S.show), self, 'line'), lines.length > S.show && h('div', null, h('button.btn', { onclick: () => { const next = S.show; S.show += STEP; Site.draw(); Site.focus('line' + next); } }, 'Show more')));
   };
   const seeAlso = (self) => { const list = Links.near(self); return list.length > 0 && section('See also', chips(list)); };
   const back = (look) => h('div', null, h('a.btn.white', { href: link(look) }, 'Back to: ' + SHELVES.find(([id]) => id === look)[1]));
@@ -142,7 +142,7 @@
   function thingPage(self) {
     const { x, kind } = self, more = Links.own(x);
     return [h('h1', { style: 'color: var(--deep)' }, x.name), h('p.lead', null, Links.text(x.words, self)),
-      factList([['What is it?', kind === 'thing' ? 'Thing or word' : KINDS[kind].one], ['When', x.when], ['Made by', x.by && Links.text(x.by, self)], ['First shows up in', source(x)]]),
+      factList([['What is it?', kind === 'thing' ? 'Thing or word' : KINDS[kind].one], ['When', x.when], ['Made by', Links.maker(x) && Links.text(Links.maker(x), self)], ['First shows up in', source(x)]]),
       more.length > 0 && section('More about ' + x.name.replace(/^The /, 'the '), Links.list(more, self)), comesUp(self), seeAlso(self), back(KINDS[kind].look)];
   }
   // The page for an extra book.

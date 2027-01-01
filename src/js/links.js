@@ -42,6 +42,7 @@ const Links = (() => {
   }
   return {
     may, own, open, all,
+    maker: (x) => x.by && may(x.byFrom ?? 0) ? x.by : '',
     get: (kind, name) => all().list.find((e) => e.kind === kind && e.name === name),
     // Words with the first use of each name turned into a link, apart from the page's own subject.
     text(words, self) {
@@ -60,8 +61,8 @@ const Links = (() => {
       return name ? h('a', { href: pageFor('more', name) }, name) : 'The Winglets';
     },
     // A list of lines, each with its book and what it is about.
-    list(lines, self) {
-      return h('ul.lines', null, lines.map(([gate, words, title, e]) => { const from = Links.from(gate, title); return h('li', null, h('span.src', null, [e && h('a', { href: e.url }, e.name), e && from && ', ', from]), h('span', null, Links.text(words, self))); }));
+    list(lines, self, id = '') {
+      return h('ul.lines', null, lines.map(([gate, words, title, e], i) => { const from = Links.from(gate, title); return h('li', id ? { id: id + i, tabindex: -1 } : null, h('span.src', null, [e && h('a', { href: e.url }, e.name), e && from && ', ', from]), h('span', null, Links.text(words, self))); }));
     },
   };
 })();
