@@ -1,5 +1,8 @@
 // Small helpers that every page uses. No library, no build step.
 
+// Where notes from feedback.html are sent. While this is empty the page is closed and nothing links to it. See feedback-box/README.md.
+const FEEDBACK_ADDRESS = '';
+
 // Makes an element: h('button.btn.gold', { onclick }, 'Play'). Text always goes in as text, never as HTML.
 function h(tag, props, ...kids) {
   const [name, ...cls] = tag.split('.'), el = document.createElement(name || 'div');
@@ -72,7 +75,7 @@ const Site = {
     return h('footer.foot', null, h('div.wrap', null,
       h('div.about', null, h('div.brand', null, h('img', { src: 'art/logo10-small-light.svg', alt: '' }), 'Talons United'),
         h('p', null, 'This site is made by fans, for fans. It is not run or approved by Tui T. Sutherland or Scholastic. Wings of Fire belongs to them. All the dragons and words here are our own.')),
-      h('nav', { 'aria-label': 'More' }, h('a', { href: 'grown-ups.html' }, 'For grown-ups'), h('a', { href: 'books.html' }, 'How far have you read?'))));
+      h('nav', { 'aria-label': 'More' }, h('a', { href: 'grown-ups.html' }, 'For grown-ups'), h('a', { href: 'books.html' }, 'How far have you read?'), FEEDBACK_ADDRESS && h('a', { href: 'feedback.html' }, 'Tell us what you think'))));
   },
   // The "last book you finished" box. It means the same thing on every page.
   bookPicker(after, id = 'far') {
