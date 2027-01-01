@@ -64,3 +64,9 @@ test('a surprise about a family replaces what everyone thought', () => {
   assert.equal(label(11, 'Cricket', 'Katydid'), 'Sister'); assert.equal(label(12, 'Cricket', 'Katydid'), 'Mother'); assert.equal(label(12, 'Katydid', 'Cricket'), 'Daughter');
   assert.equal(label(7, 'Peril', 'Chameleon'), undefined); assert.equal(label(8, 'Peril', 'Chameleon'), 'Father');
 });
+test('feelings and reasons wait for their own book', () => {
+  const note = (read) => asFan(read, '').kin(A.Links.get('dragon', 'Sunny')).flatMap(([, l]) => l).find((k) => k.e.name === 'Starflight').note;
+  assert.doesNotMatch(note(4), /brother/); assert.match(note(5), /brother/);
+  const told = (read) => { const L = asFan(read, ''); return A.MOMENTS.filter((m) => L.may(m[2])).map((m) => m[3]).join(' '); };
+  assert.doesNotMatch(told(5), /moonlight/); assert.match(told(6), /moonlight/);
+});

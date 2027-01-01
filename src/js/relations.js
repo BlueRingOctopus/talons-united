@@ -87,7 +87,8 @@ const SHE = new Set(['Ivy', 'Wren', 'Rose', 'Rowan', 'Violet', 'Daffodil']), HE 
   kin(5, 'partner', 'Strongwings', 'Fierceteeth');
   kin(4, 'friend', 'Fatespeaker', 'Starflight', 'They met on the NightWing island, and would not fight each other.');
   kin(5, 'close', 'Fatespeaker', 'Starflight', 'Fatespeaker is always at Starflight’s side. The books never say for sure that they are a couple.');
-  kin(4, 'best', 'Starflight', 'Sunny', 'They grew up together. Starflight told Sunny that he loved her. She loves him like a brother.');
+  kin(4, 'best', 'Starflight', 'Sunny', 'They grew up together. Starflight told Sunny that he loved her.');
+  kin(5, 'best', 'Starflight', 'Sunny', 'They grew up together. Starflight told Sunny that he loved her. She loves him like a brother.');
   kin(4, 'parent', 'Battlewinner', 'Greatness');
   kin(4, 'friend', 'Deathbringer', 'Clay, Sunny, Kinkajou');
   kin('w', 'parent', 'Quickstrike', 'Deathbringer', 'Quickstrike taught Deathbringer to be an assassin.');
@@ -154,7 +155,7 @@ const SHE = new Set(['Ivy', 'Wren', 'Rose', 'Rowan', 'Violet', 'Daffodil']), HE 
   kin(7, 'partner', 'Narwhal', 'Tundra');
   kin(6, 'sibling', 'Winter', 'Icicle'); kin(7, 'sibling', 'Winter', 'Hailstorm', 'Hailstorm was caught by SkyWings so that Winter could get away.'); kin(7, 'sibling', 'Icicle', 'Hailstorm', 'Icicle would have done anything to get Hailstorm back.');
   kin(7, 'aunt', 'Glacier', 'Winter, Icicle, Hailstorm'); kin(7, 'sibling', 'Glacier', 'Tundra');
-  kin(7, 'parent', 'Glacier', 'Snowfall', 'Glacier chose Snowfall to be queen after her.'); kin(14, 'parent', 'Glacier', 'Crystal, Mink');
+  kin(7, 'parent', 'Glacier', 'Snowfall'); kin(9, 'parent', 'Glacier', 'Snowfall', 'Glacier chose Snowfall to be queen after her.'); kin(14, 'parent', 'Glacier', 'Crystal, Mink');
   kin(14, 'sibling', 'Snowfall', 'Crystal', 'Snowfall thought Crystal was plotting against her. Crystal was only scared.'); kin(14, 'sibling', 'Snowfall', 'Mink', 'Mink was made queen for a very short time.'); kin(14, 'sibling', 'Crystal', 'Mink');
   kin(7, 'cousin', 'Snowfall', 'Winter, Icicle, Hailstorm'); kin(14, 'cousin', 'Crystal, Mink', 'Winter, Icicle, Hailstorm');
   kin(7, 'aunt', 'Tundra', 'Snowfall'); kin(14, 'aunt', 'Tundra', 'Snowfall', 'Tundra tried to take the throne away from Snowfall.'); kin(14, 'aunt', 'Tundra', 'Crystal, Mink');
@@ -177,7 +178,7 @@ const SHE = new Set(['Ivy', 'Wren', 'Rose', 'Rowan', 'Violet', 'Daffodil']), HE 
   kin('d', 'parent', 'Manta, Reef', 'Fathom, Pearl'); kin('d', 'partner', 'Manta', 'Reef'); kin('d', 'sibling', 'Fathom', 'Pearl', 'They were two of the only ones who lived through the massacre.');
   kin('d', 'grand', 'Albatross', 'Fathom', 'Albatross was Fathom’s teacher too, until the massacre.'); kin('d', 'grand', 'Albatross', 'Pearl');
   all('d', 'sibling', 'Albatross, Lagoon, Sapphire'); kin('d', 'guard', 'Wharf', 'Fathom');
-  kin('d', 'ancestor', 'Fathom', 'Turtle, Anemone', 'The animus magic in the SeaWing royal family comes down from Fathom’s family.');
+  kin('d', 'ancestor', 'Fathom', 'Turtle'); kin('d', 'ancestor', 'Fathom', 'Anemone', 'The animus magic in the SeaWing royal family comes down from Fathom’s family.');
 
   // Pantala.
   kin(11, 'parent', 'Burnet, Admiral', 'Blue'); kin(11, 'parent', 'Silverspot, Admiral', 'Luna'); kin(11, 'half', 'Blue', 'Luna', 'They grew up in the same home, with both their mothers.');

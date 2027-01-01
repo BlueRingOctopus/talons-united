@@ -75,7 +75,7 @@ const PLACES = [
   { name: 'Wasp Hive', from: 11, words: "Queen Wasp's own Hive. The flamesilks were kept in a cavern underneath it." },
   { name: 'Temple of Clearsight', from: 11, words: 'The temple in Wasp Hive where the Book of Clearsight was locked away.' },
   { name: 'Jewel Hive', from: 12, words: 'The Hive that Lady Jewel runs. Cricket and her friends tried to spread the truth here.' },
-  { name: 'Bloodworm Hive', from: 12, words: 'One of the Hives. It had its own Chrysalis group.', more: [[13, 'The LeafWings burned it down.']] },
+  { name: 'Bloodworm Hive', from: 12, words: 'One of the Hives. It had its own Chrysalis group.', more: [[12, 'The LeafWings burned it down.']] },
   { name: 'Poison Jungle', from: 12, words: 'A jungle in the east of Pantala, full of plants that eat dragons. The LeafWings hid here for about 50 years.' },
   { name: 'The abyss', as: ['abyss'], from: 14, words: 'A deep hole in the ground in Pantala.', more: [[15, 'The othermind was hiding down there.']] },
   { name: 'Valor', from: 0, extra: 's', words: "Ivy's home, a human city built underground. Her father is in charge of it." },

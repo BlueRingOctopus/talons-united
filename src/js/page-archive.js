@@ -123,7 +123,7 @@
     return lines.length > 0 && section('What the dragons did', h('ul.lines', null, lines.map(([self, did, said]) => h('li', null, h('span.src', null, h('a', { href: self.url }, self.name)), h('span', null, Links.text(did + (said ? ' ' + said : ''), self))))));
   }
   const closeTo = (self) => { const kin = Links.kin(self); return kin.length > 0 && section('Family, friends and others', kin.map(([group, list]) => h('div.stack', { style: 'gap: 12px' }, h('h3', { style: 'font-size: 28px; color: var(--deep)' }, group), h('ul.kin', null, list.map(({ e, label, note }) => h('li', null, h('a', { href: e.url }, e.name), h('span.kind', null, label), note && h('span', null, note))))))); };
-  const bookByBook = (self) => Links.byBook(self).length > 0 && section(self.name.replace(/^The /, 'The ') + ' book by book', Links.story(self));
+  const bookByBook = (self) => Links.byBook(self).length > 0 && section(self.name + ' book by book', Links.story(self));
   const steps = (lines) => h('ol.steps', null, lines.map(([, words]) => h('li', null, Links.text(words))));
   // What happens in one book, in order.
   const storySteps = (gate, here = () => true) => { const lines = Links.scenes((g) => g === gate).filter(([, , title]) => here(title)); return lines.length > 0 && section('The story, step by step', h('div.sheet', null, steps(lines))); };
@@ -137,7 +137,7 @@
       section('How dragons tell time', grid(facts.map(([, name, words]) => h('div.entry', null, h('h3', null, name), h('span', null, Links.text(words)))))),
       Object.entries(ERAS).map(([id, name]) => { const here = list.filter(([era]) => era === id); return here.length > 0 && section(name, h('ol.time', null, here.map(([, when, gate, words]) => h('li', null,
         h('h3', null, typeof when === 'number' ? [Links.from(when), ': ' + BOOKS[when - 1]] : when), h('p', null, Links.text(words)),
-        typeof when === 'number' ? h('details', null, h('summary', null, 'What happens'), steps(Links.scenes((g) => g === when))) : gate !== 0 && h('p.quiet', null, 'From ', Links.from(gate)))))); })];
+        typeof when === 'number' ? h('details', null, h('summary', null, 'What happens in book ' + when), steps(Links.scenes((g) => g === when))) : gate !== 0 && h('p.quiet', null, 'From ', Links.from(gate)))))); })];
   }
   const seeAlso = (self) => { const list = Links.near(self); return list.length > 0 && section('See also', chips(list)); };
   const back = (look) => h('div', null, h('a.btn.white', { href: link(look) }, 'Back to: ' + SHELVES.find(([id]) => id === look)[1]));

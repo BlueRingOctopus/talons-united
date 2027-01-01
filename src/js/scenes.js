@@ -342,7 +342,7 @@ const SCENES = {
     'Clearsight starts school in the old Night Kingdom, and already knows who she will meet. She makes friends with Listener.',
     'Clearsight meets Darkstalker, and sees hundreds of futures with him. Some are wonderful, and some are terrible.',
     'Darkstalker puts all his magic into Darkstalker’s scroll, so that it can’t hurt his soul.',
-    'Arctic tells Queen Vigilance what Darkstalker can do. She wants to use him in the war.',
+    'Arctic tells Queen Vigilance what Darkstalker can do. She wants to use him to fight the IceWings.',
     'Fathom and Indigo are sent to the Night Kingdom to warn Darkstalker about magic. Darkstalker thinks Fathom worries too much.',
     'Queen Diamond uses magic to take Foeslayer back to the Ice Kingdom. Darkstalker never forgives his father.',
     'Darkstalker makes the soul reader to show Fathom that magic isn’t changing him.',

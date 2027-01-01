@@ -119,7 +119,7 @@ const DETAILS = {
   'Talons of Peace': [[1, 'Kestrel, Dune and Webs were members.'], [2, 'Riptide is a member. Nautilus was their leader.'], [7, 'Riptide is helping them start again.']],
   'Firescales': [[1, 'Peril has them. Clay is the only dragon who can touch her, because fire doesn’t hurt him.']],
   'Aquatic': [[2, 'Tsunami didn’t know it, because nobody had ever taught her. Riptide helped.']],
-  'Animus magic': [[2, 'Dragons say that every spell takes away a bit of the animus’s soul.'], [5, 'Stonemover put a spell on himself, so that magic would turn him to stone instead.'], [8, 'Turtle and Darkstalker are animus dragons too.'], [13, 'It stopped working, and nobody knew why.'], [14, 'Jerboa III had ended it, so that nobody could use it to hurt dragons again.']],
+  'Animus magic': [[2, 'Dragons say that every spell takes away a bit of the animus’s soul.'], [5, 'Stonemover put a spell on himself, so that magic would turn him to stone instead.'], [8, 'Turtle and Darkstalker are animus dragons too.'], [12, 'It stopped working, and nobody knew why.'], [14, 'Jerboa III had ended it, so that nobody could use it to hurt dragons again.']],
   "Queen Coral's scrolls": [[6, 'Turtle likes to write stories too.']],
   'Sleeping darts': [[3, 'The dragonets were put to sleep with them when they first came to the rainforest.'], [15, 'Lynx used one on a HiveWing.']],
   'Cactus juice': [[3, 'Blaze told the dragonets about it. It saved her life after Deathbringer’s attack.']],

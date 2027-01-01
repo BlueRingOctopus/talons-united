@@ -28,7 +28,7 @@ const TICK = 'M3 11L8 16L17 5', CROSS = 'M4 4L16 16M16 4L4 16', LOCK = 'M5 9H15V
 function patch(old, now) {
   if (old.nodeType !== now.nodeType || old.nodeName !== now.nodeName) { old.replaceWith(now); return; }
   if (old.nodeType === 3) { if (old.data !== now.data) old.data = now.data; return; }
-  for (const a of [...old.attributes]) if (!now.hasAttribute(a.name)) old.removeAttribute(a.name);
+  for (const a of [...old.attributes]) if (!now.hasAttribute(a.name) && !(a.name === 'open' && old.nodeName === 'DETAILS')) old.removeAttribute(a.name); // a part someone opened stays open
   for (const a of now.attributes) if (old.getAttribute(a.name) !== a.value) old.setAttribute(a.name, a.value);
   for (const k in { ...old.on, ...now.on }) old[k] = now.on[k] || null;
   old.on = now.on;
