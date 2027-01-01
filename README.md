@@ -30,6 +30,7 @@ In the repository's **Settings > Pages**, set **Source** to **GitHub Actions**. 
 - **Fix or add a book, place or thing in the library:** `js/catalogue.js`. The top of the file explains how.
 - **Fix a dragon fact:** `js/dragons.js`. A `?` means nobody has found out yet.
 - **Change a tribe's words or colors:** the words are in `js/tribes.js`, and the colors are in `js/tribes.js` and at the top of `css/site.css`.
+- **Change the dragon maker:** the dragons are drawn in `dragon-maker/engine.js`, and the choices are in `dragon-maker/app.js`. Afterwards, run `node tests/wingbuds.test.js` from the top folder. It checks that dragons with wingbuds, ripped wings or no wings never fly.
 - **Spoilers:** `js/progress.js` remembers the last book finished. SilkWings, HiveWings and LeafWings stay hidden until book 11.
 
 Each page has its own script, named `js/page-….js`. Shared helpers are in `js/ui.js`.
