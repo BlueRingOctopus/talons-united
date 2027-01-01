@@ -23,7 +23,7 @@
    "x": 1360,
    "y": 0,
    "w": 390,
-   "h": 5350,
+   "h": 5390,
    "title": "Making a puzzle on a phone",
    "is_interactive": true
   },
@@ -40,7 +40,7 @@
    "x": 3270,
    "y": 0,
    "w": 390,
-   "h": 4020,
+   "h": 4060,
    "title": "Playing on a phone",
    "is_interactive": true
   },
@@ -57,7 +57,7 @@
    "x": 5180,
    "y": 0,
    "w": 390,
-   "h": 4390,
+   "h": 4430,
    "title": "Dragonle on a phone",
    "is_interactive": true
   },
@@ -88,8 +88,25 @@
    "x": 9850,
    "y": 0,
    "w": 390,
-   "h": 4059,
+   "h": 4100,
    "title": "Tribe sudoku on a phone",
+   "is_interactive": true
+  },
+  "Quiz.dc.html": {
+   "x": 10400,
+   "y": 0,
+   "w": 1280,
+   "h": 2549,
+   "title": "Book quizzes",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "QuizPhone.dc.html": {
+   "x": 11760,
+   "y": 0,
+   "w": 390,
+   "h": 3880,
+   "title": "Book quizzes on a phone",
    "is_interactive": true
   }
  },
@@ -103,7 +120,9 @@
   "DragonFacts.dc.html",
   "DragonFacts2.dc.html",
   "Sudoku.dc.html",
-  "SudokuPhone.dc.html"
+  "SudokuPhone.dc.html",
+  "Quiz.dc.html",
+  "QuizPhone.dc.html"
  ],
  "notes": {},
  "designSystems": []

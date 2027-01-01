@@ -5,7 +5,7 @@ The latest designs for Talons United, kept beside the code. Nothing in `docs` go
 | Folder | What's in it |
 | --- | --- |
 | `site-look/` | Mockups of every page for computer and phone, with the artwork and the scripts that make them |
-| `activities/` | Mockups of connections, Dragonle and tribe sudoku, with the dragon facts in `dragons.json` |
+| `activities/` | Mockups of connections, Dragonle, tribe sudoku and the book quizzes, with the dragon facts in `dragons.json` and the quiz questions in `quizzes.json` |
 | `dragon-maker/` | The working dragon maker, newer than the one in `src`. `PLAN.md` explains how it works |
 
 ## Reading the mockups
@@ -15,7 +15,7 @@ The dragon maker runs as it is: `python3 -m http.server --directory docs/designs
 
 ## Making the mockups again
 - **Site look:** in `site-look/`, run `python3 build.py`. It writes the files in `pages/`. `canvas.json` comes out in a different order, so only commit it if boards or notes changed.
-- **Activities:** in `activities/`, run `python3 tools/apply.py` after changing `dragons.json`. `tools/check.py` checks the connections puzzles. Its lines about Darkstalker and the PoisonWings are false alarms.
+- **Activities:** in `activities/`, run `python3 tools/apply.py` after changing `dragons.json`, and `python3 tools/quiz.py` after changing `quizzes.json`. `tools/check.py` checks the connections puzzles. Its lines about Darkstalker and the PoisonWings are false alarms.
 - **Artwork:** `site-look/painting/` and `dragon-maker/painting/` hold the drawing scripts for reference. Some still point at folders on the machine that made them.
 
 ## Saving a change
@@ -24,4 +24,4 @@ The dragon maker runs as it is: `python3 -m http.server --directory docs/designs
 3. Leave out real names, email addresses and anything else personal. Write "the designer" or "the site's owner".
 4. Open a pull request.
 
-The quizzes still being checked, the early page sketches and the first test site are not here.
+The early page sketches and the first test site are not here.
