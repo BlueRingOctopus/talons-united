@@ -120,10 +120,10 @@ body{margin:0}
 <div role="group" aria-label="Pick a book" style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 18px; line-height: 1.4">Pick a book</h3><div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{z.books}}" as="b" hint-placeholder-count="1"><button class="press" type="button" onClick="{{b.go}}" aria-pressed="{{b.on}}" style="min-height: 48px; padding: 0 18px; border: 0; border-radius: 4px 16px 4px 16px; font-weight: 700; font-size: 18px; background: {{b.bg}}; color: {{b.ink}}; box-shadow: inset 0 0 0 3px #ffd65a">{{b.name}}</button></sc-for></div></div>
 <div role="group" aria-label="Pick a quiz" style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 18px; line-height: 1.4">Pick a quiz</h3><div class="quizzes"><sc-for list="{{z.levels}}" as="l" hint-placeholder-count="4"><button class="press" type="button" onClick="{{l.go}}" aria-pressed="{{l.on}}" style="min-width: 0; min-height: 84px; padding: 12px 16px; border: 0; border-radius: 6px 28px 6px 28px; text-align: left; background: {{l.bg}}; color: #3a0b18; box-shadow: {{l.ring}}"><span style="display: block; font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; font-size: 28px; line-height: 1.15">{{l.name}}</span><span style="display: block; font-size: 16px; line-height: 1.35">{{l.best}}</span></button></sc-for></div></div>
 <sc-if value="{{z.asking}}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="{{z.title}}" style="display: flex; flex-direction: column; gap: 20px; padding: 28px clamp(18px, 3vw, 36px) 32px; border-radius: 6px 40px 6px 40px; background: #420d1a"><div style="display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; font-size: 18px; font-weight: 700; line-height: 1.4; color: #ffd65a"><span>{{z.title}}</span><span>{{z.count}}</span></div>
-<h3 aria-live="polite" style="margin: 0; font-size: clamp(23px, 2.6vw, 30px); line-height: 1.3; max-width: 30em">{{z.ask}}</h3>
+<h3 data-quiz-now tabindex="-1" style="outline: none; margin: 0; font-size: clamp(23px, 2.6vw, 30px); line-height: 1.3; max-width: 30em">{{z.ask}}</h3>
 <div class="answers"><sc-for list="{{z.answers}}" as="a" hint-placeholder-count="4"><button type="button" onClick="{{a.go}}" aria-label="{{a.label}}" aria-disabled="{{a.off}}" style="min-width: 0; min-height: 68px; padding: 12px 18px; border: 0; border-radius: 6px 24px 6px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-size: 19px; font-weight: 700; line-height: 1.3; background: {{a.bg}}; color: {{a.ink}}"><span style="min-width: 0; overflow-wrap: anywhere">{{a.text}}</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{a.icon}}"></path></svg></button></sc-for></div>
 <div style="display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; min-height: 52px"><p aria-live="polite" style="margin: 0; font-size: 21px; font-weight: 700; line-height: 1.4">{{z.say}}</p><sc-if value="{{z.done}}" hint-placeholder-val="{{ false }}"><button class="press" type="button" onClick="{{z.next}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffd65a; color: #3a0b18">{{z.nextText}}</button></sc-if></div></div></sc-if>
-<sc-if value="{{z.over}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Your score" style="display: flex; flex-direction: column; gap: 20px; padding: 28px clamp(18px, 3vw, 36px) 32px; border-radius: 6px 40px 6px 40px; background: #420d1a"><div style="font-size: 18px; font-weight: 700; color: #ffd65a">{{z.title}}</div><h3 aria-live="polite" style="font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05">{{z.score}}</h3><p style="margin: 0; font-size: 20px; line-height: 1.45">{{z.cheer}}</p>
+<sc-if value="{{z.over}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Your score" style="display: flex; flex-direction: column; gap: 20px; padding: 28px clamp(18px, 3vw, 36px) 32px; border-radius: 6px 40px 6px 40px; background: #420d1a"><div style="font-size: 18px; font-weight: 700; color: #ffd65a">{{z.title}}</div><h3 data-quiz-now tabindex="-1" style="outline: none; font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05">{{z.score}}</h3><p style="margin: 0; font-size: 20px; line-height: 1.45">{{z.cheer}}</p>
 <sc-if value="{{z.anyMissed}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 14px"><h4 style="margin: 0; font-size: 20px; line-height: 1.3">The ones you missed</h4><sc-for list="{{z.missed}}" as="m" hint-placeholder-count="0"><div style="font-size: 18px; line-height: 1.45"><div>{{m.ask}}</div><div style="font-weight: 700; color: #8fe0c0">{{m.right}}</div></div></sc-for></div></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 14px"><button class="press" type="button" onClick="{{z.again}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffd65a; color: #3a0b18">Try it again</button><sc-if value="{{z.harder}}" hint-placeholder-val="{{ false }}"><button class="press" type="button" onClick="{{z.goHarder}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #8fe0c0; color: #3a0b18">{{z.harder}}</button></sc-if></div></div></sc-if>
 </div></sc-if>
@@ -586,7 +586,7 @@ extreme: [
 ["What does Tsunami pull off Kestrel when she bites her tail?","A scale","A spike","A ring","A claw"]]},
 2: {easy: [
 ["Who tells this story?","Tsunami","Glory","Clay","Sunny"],
-["Who is Tsunami’s mother?","Queen Coral","Queen Scarlet","Queen Glory","Kestrel"],
+["Who is Tsunami’s mother?","Queen Coral","Queen Scarlet","Queen Moorhen","Kestrel"],
 ["What is Tsunami’s little sister called?","Anemone","Peril","Icicle","Moon"],
 ["What tribe does Queen Coral rule?","SeaWings","SkyWings","IceWings","MudWings"],
 ["Where do the SeaWings live?","In the sea and on islands","In the desert","In a volcano","In the clouds"],
@@ -597,7 +597,7 @@ extreme: [
 ["What power does Anemone have?","Animus magic","Mind reading","Firescales","Venom"]],
 medium: [
 ["What has been killing the eggs in the Royal Hatchery?","An enchanted statue","An eel","Whirlpool","A disease"],
-["Who made that statue dangerous?","Orca","Coral","Anemone","Blister"],
+["Who made the statue in the hatchery dangerous?","Orca","Coral","Anemone","Blister"],
 ["Who secretly attacked Tsunami?","Whirlpool","Riptide","Shark","Webs"],
 ["What is the SeaWings’ city deep under the water called?","The Deep Palace","The Coral City","The Blue Cave","The Shark Den"],
 ["Which SandWing sister is working with Queen Coral?","Blister","Blaze","Burn","Thorn"],
@@ -910,7 +910,7 @@ medium: [
 ["What magic does Kinkajou find out is on her?","A love spell","A sleeping spell","A hiding spell","A truth spell"],
 ["Who killed Whirlpool?","Anemone","Turtle","Tsunami","Coral"],
 ["Where did Anemone’s magic come from?","Turtle gave it to her","She was born with it","Coral gave it to her","A scroll gave it to her"],
-["How old was Turtle when he did that?","Four","One","Seven","Ten"],
+["How old was Turtle when he gave Anemone her magic?","Four","One","Seven","Ten"],
 ["What does Kinkajou do to Darkstalker in the fight?","Melts one of his eyes","Breaks his wing","Steals his crown","Burns his tail"],
 ["Which queen dies from the plague?","Glacier","Snowfall","Coral","Moorhen"],
 ["About how many NightWings choose not to follow Darkstalker?","50","5","500","2"]],
@@ -951,8 +951,8 @@ medium: [
 ["What happens to the SandWing palace?","It gets buried in sand","It burns down","It floods","It turns to ice"],
 ["Who is Darkstalker’s mother?","Foeslayer","Clearsight","Secretkeeper","Fierceteeth"],
 ["What does Darkstalker get turned into?","A little dragonet","A statue","A scavenger","A tree"],
-["What is his new name?","Peacemaker","Eclipse","Shadow","Listener"],
-["Who takes care of him after that?","Foeslayer","Moon","Glory","Stonemover"],
+["What is Darkstalker’s new name after he is turned into a dragonet?","Peacemaker","Eclipse","Shadow","Listener"],
+["Who takes care of Peacemaker?","Foeslayer","Moon","Glory","Stonemover"],
 ["What does the soulreader show?","How good or bad a dragon is","Where a dragon lives","What a dragon dreams","How old a dragon is"],
 ["Whose daughter is Ostrich?","Six-Claws’s","Vulture’s","Addax’s","Smolder’s"],
 ["What does Peacemaker remember about being Darkstalker?","Nothing","Everything","Only his mother","Only the war"],
@@ -963,7 +963,7 @@ hard: [
 ["What treasure does Vulture say he has?","The Eye of Onyx","The Obsidian Mirror","A dreamvisitor","Darkstalker’s scroll"],
 ["What does Qibli use to make a storm?","Anemone’s weather bands","A magic drum","The soulreader","A spear"],
 ["What fruit makes Darkstalker forget everything?","A strawberry","A mango","A banana","A coconut"],
-["Who secretly set up that trick?","Kinkajou","Winter","Turtle","Peril"],
+["Who secretly set up the strawberry trick?","Kinkajou","Winter","Turtle","Peril"],
 ["What is Foeslayer’s new name?","Hope","Joy","Snowdrop","Listener"],
 ["What keeps dragons safe from Darkstalker’s spells?","Earrings","Crowns","Masks","Rings"],
 ["Where does Winter live at the end?","Sanctuary","The Ice Palace","Possibility","The rainforest"],
@@ -1051,7 +1051,7 @@ hard: [
 ["Where is the Chrysalis’s secret message hidden?","At the bottom of the Salvation Statue","In a lamp","In a library book","Under a market stall"],
 ["Who else can’t be controlled by Queen Wasp?","Lady Scarab","Katydid","Cadelle","Lady Jewel"],
 ["Where is Queen Wasp’s secret stinger?","In her tail","In her wrist","In her tongue","In her wing"],
-["What color is the stuff she puts into the eggs?","Bright green","Black","Gold","Purple"],
+["What color is the stuff Queen Wasp puts into the eggs?","Bright green","Black","Gold","Purple"],
 ["Who sets the queen’s greenhouse on fire?","Blue","Sundew","Swordtail","Cricket"],
 ["What job did Malachite do for Lady Scarab?","He was her secretary","He was her cook","He was her guard","He was her doctor"],
 ["What does Cricket copy and spread around Jewel Hive?","Clearsight’s last letter","A map","A song","A picture of a tree"],
@@ -1130,7 +1130,7 @@ medium: [
 ["Which IceWing gift does Snowfall smash?","The gift of order","The gift of light","The gift of healing","The gift of diplomacy"],
 ["Who made the ring?","Opal","Jerboa","Glacier","Foeslayer"],
 ["Who is made queen for a little while when Snowfall is gone?","Mink","Tundra","Lynx","Crystal"],
-["Who helped make that happen along with Tundra?","Permafrost","Narwhal","Polar Bear","Hailstorm"],
+["Who helped Tundra make Mink queen?","Permafrost","Narwhal","Polar Bear","Hailstorm"],
 ["Which human does Snowfall see at the abyss?","Vole","Wren","Axolotl","Cottonmouth"],
 ["What did Jerboa do to animus magic?","She ended it","She sold it","She shared it with everyone","She hid it in a ring"],
 ["Which of these dragons does Snowfall see a vision of?","Atala","Peril","Anemone","Vulture"]],
@@ -1147,7 +1147,7 @@ hard: [
 ["What is different about the ring at the end?","It slides right off","It breaks","It turns black","It disappears"]],
 extreme: [
 ["What was Jerboa’s real name?","Boa","Cobra","Jade","Sahara"],
-["Who hurt her with magic for hundreds of years?","Her mother","Her sister","Darkstalker","A queen"],
+["Who hurt Jerboa with magic for hundreds of years?","Her mother","Her sister","Darkstalker","A queen"],
 ["What color is the dragon called Sky?","Pale orange","Dark red","Gold","Gray"],
 ["Which human does Snowfall become in a vision?","Raven","Wren","Mole","Axolotl"],
 ["What color does the abyss glow?","Green","Red","Blue","White"],
@@ -1342,18 +1342,18 @@ class Component extends DCLogic {
     const was = s.qz || (this.props.start === 'quiz' && s.read === null ? { book: 1, level: 'easy', at: 0, picks: [], order: [[3, 1, 4, 2], [2, 4, 1, 3], [1, 3, 2, 4], [4, 2, 3, 1], [3, 4, 1, 2], [2, 1, 3, 4], [4, 3, 2, 1], [1, 4, 3, 2], [3, 2, 1, 4], [2, 3, 4, 1]] } : null), qz = open && was && was.book === book ? was : null;
     const begin = (level) => this.setState({ qz: fresh(book, level), qbook: book });
     const base = { open, books: Array.from({ length: read }, (_, i) => i + 1).map((n) => ({ name: 'Book ' + n, on: n === book, bg: n === book ? '#ffd65a' : '#6b1a2c', ink: n === book ? '#3a0b18' : '#ffffff', go: () => { if (n !== book) this.setState({ qbook: n, qz: null }); } })),
-      levels: open ? QLEVELS.map(([id, name, bg]) => { const b = s.best[book + '-' + id], on = !!qz && qz.level === id; return { name, bg, on, best: b === undefined ? '10 questions' : 'Your best: ' + b + ' of 10', ring: on ? '0 0 0 4px #6b1a2c, 0 0 0 8px #ffffff' : 'none', go: () => begin(id) }; }) : [], answers: [], missed: [] };
+      levels: open ? QLEVELS.map(([id, name, bg]) => { const b = s.best[book + '-' + id], on = !!qz && qz.level === id; return { name, bg, on, best: b === undefined ? '10 questions' : 'Your best: ' + b + ' of 10', ring: on ? '0 0 0 4px #6b1a2c, 0 0 0 8px #ffffff' : 'none', go: () => { if (!(on && qz.at < 10)) begin(id); } }; }) : [], answers: [], missed: [] };
     if (!qz) return base;
     const all = QUIZ[qz.book][qz.level], name = QLEVELS.find((l) => l[0] === qz.level)[1], title = 'Book ' + qz.book + ', ' + name.toLowerCase() + ' quiz';
     if (qz.at < 10) {
       const one = all[qz.at], pick = qz.picks[qz.at], done = pick !== undefined, ok = pick === 1;
       return { ...base, asking: true, title, count: 'Question ' + (qz.at + 1) + ' of 10', ask: one[0], done, nextText: qz.at === 9 ? 'See my score' : 'Next question',
-        say: !done ? 'Tap your answer.' : ok ? "Yes! That's right." : 'Not quite. The right answer is green.',
+        say: !done ? 'Tap your answer.' : ok ? "Yes! That's right." : 'Not quite. The answer is: ' + one[1],
         answers: qz.order[qz.at].map((k) => { const good = done && k === 1, bad = done && k === pick && !ok; return { text: one[k], off: done, label: one[k] + (good ? ', the right answer' : bad ? ', your answer, not right' : ''), bg: good ? '#5fcf8a' : bad ? '#ffb3b3' : done ? '#8d5a66' : '#fff3e0', ink: good ? '#0d2a18' : bad ? '#5a0a14' : done ? '#ffffff' : '#3a0b18', icon: good ? 'M2 8L5.5 11.5L12 3' : bad ? 'M3 3L11 11M11 3L3 11' : 'M0 0', go: () => { if (!done) this.setState({ qz: { ...qz, picks: [...qz.picks, k] } }); } }; }),
         next: () => {
           const to = { qz: { ...qz, at: qz.at + 1 } };
           if (qz.at === 9) { const id = qz.book + '-' + qz.level, got = qz.picks.filter((k) => k === 1).length, best = { ...readBest(), ...s.best }; if (!(best[id] >= got)) best[id] = got; to.best = best; try { localStorage.setItem(QBEST, JSON.stringify(best)); } catch (e) {} }
-          this.setState(to);
+          this.setState(to); setTimeout(() => { const h = document.querySelector('[data-quiz-now]'); if (h) h.focus({ preventScroll: true }); }, 60);
         } };
     }
     const got = qz.picks.filter((k) => k === 1).length, missed = all.filter((x, i) => qz.picks[i] !== 1), up = QLEVELS[QLEVELS.findIndex((l) => l[0] === qz.level) + 1];
