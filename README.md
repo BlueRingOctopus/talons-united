@@ -12,7 +12,7 @@ The website is in the `src` folder, and only that folder goes online. The paths 
 | --- | --- |
 | `index.html` | Front page |
 | `books.html` | Say how far you've read, which hides spoilers on every page |
-| `library.html` | Look up books, dragons, places and things from the books |
+| `archive.html` | Look up books, dragons, places and things from the books |
 | `tribes.html`, `tribe.html` | The dragon tribes |
 | `dragon-maker/` | Make a dragon and save the picture |
 | `games.html` | Links to the games: `connections.html`, `dragonle.html`, `sudoku.html` |
@@ -27,7 +27,7 @@ In the repository's **Settings > Pages**, set **Source** to **GitHub Actions**. 
 
 ## Change things
 - **Add a quiz:** `js/quizzes.js`. The top of the file explains how.
-- **Fix or add a book, place or thing in the library:** `js/catalogue.js`. The top of the file explains how.
+- **Fix or add a book, place or thing in the archive:** `js/catalogue.js`. The top of the file explains how.
 - **Fix a dragon fact:** `js/dragons.js`. A `?` means nobody has found out yet.
 - **Change a tribe's words or colors:** the words are in `js/tribes.js`, and the colors are in `js/tribes.js` and at the top of `css/site.css`.
 - **Change the dragon maker:** the dragons are drawn in `dragon-maker/engine.js`, and the choices are in `dragon-maker/app.js`. Afterwards, run `node tests/wingbuds.test.js` from the top folder. It checks that dragons with wingbuds, ripped wings or no wings never fly.

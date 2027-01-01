@@ -15,7 +15,7 @@
         h('div.row', null, h('button.btn.white', { onclick: () => set(0) }, "I'm still on my first one"), h('a.btn', { href: 'tribes.html' }, 'Meet the tribes'), h('a.btn', { href: 'games.html' }, 'Play a game')),
         h('p.quiet', null, 'Finished another book? You can change this any time. It is remembered in this browser only.'),
         h('h2', { style: 'color: var(--deep); font-size: 40px; margin-top: 16px' }, 'All the books'),
-        h('ol.titles', null, BOOKS.map((b, i) => h('li', null, h('b', null, String(i + 1)), h('a', { href: 'library.html?book=' + (i + 1) }, b)))))),
+        h('ol.titles', null, BOOKS.map((b, i) => h('li', null, h('b', null, String(i + 1)), h('a', { href: 'archive.html?book=' + (i + 1) }, b)))))),
       Site.footer()];
   });
 }

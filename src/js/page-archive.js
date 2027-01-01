@@ -1,16 +1,16 @@
-// The library: look up books, dragons, places and things. Everything here follows how far the fan has read.
-// The address picks the view, such as library.html?look=dragons or library.html?book=3, so every view can be linked to.
+// The archive: look up books, dragons, places and things. Everything here follows how far the fan has read.
+// The address picks the view, such as archive.html?look=dragons or archive.html?book=3, so every view can be linked to.
 {
   const SHELVES = [['books', 'Books'], ['dragons', 'Dragons'], ['places', 'Places'], ['things', 'Things and words']], STEP = 30;
   const asked = new URLSearchParams(location.search), book = Number(asked.get('book'));
   const S = { book: Number.isInteger(book) && book >= 1 && book <= BOOKS.length ? book : 0, look: SHELVES.some(([id]) => id === asked.get('look')) ? asked.get('look') : '',
     typed: (asked.get('q') || '').slice(0, 40), tribe: asked.get('tribe') || '', show: STEP, extra: Keep.get(EXTRA_BOOKS, (v) => typeof v === 'boolean', false) };
-  const read = () => Progress.get() ?? 0, link = (look, more = '') => 'library.html?look=' + look + more, tidy = (s) => s.toLowerCase().replace(/’/g, "'").trim();
+  const read = () => Progress.get() ?? 0, link = (look, more = '') => 'archive.html?look=' + look + more, tidy = (s) => s.toLowerCase().replace(/’/g, "'").trim();
   // Keeps the address in step, so the back button and a shared link bring back the same view.
   function change(more) {
     Object.assign(S, { show: STEP }, more);
     const q = new URLSearchParams(Object.entries({ look: S.look, tribe: S.look === 'dragons' ? S.tribe : '', q: S.typed.trim() }).filter(([, v]) => v));
-    history.replaceState(null, '', 'library.html' + (String(q) ? '?' + q : '')); Site.draw();
+    history.replaceState(null, '', 'archive.html' + (String(q) ? '?' + q : '')); Site.draw();
   }
 
   // What this fan may see.
@@ -31,10 +31,10 @@
     return h('div.entry', null, h('h3', null, d.n), h('span.kind', null, id && canSee(id) ? h('a', { href: tribePage(id) }, kin) : kin === '?' ? 'Tribe not known yet' : kin),
       facts.length ? h('ul', null, facts.map((f) => h('li', null, f))) : h('span', null, "We haven't found out more yet."));
   }
-  const entry = (x) => h('div.entry', null, h('h3', null, x.name), h('span.kind', null, x.extra ? 'From the extra books' : x.from ? h('a', { href: 'library.html?book=' + x.from }, 'Book ' + x.from) : 'In every book'), h('span', null, words(x)));
+  const entry = (x) => h('div.entry', null, h('h3', null, x.name), h('span.kind', null, x.extra ? 'From the extra books' : x.from ? h('a', { href: 'archive.html?book=' + x.from }, 'Book ' + x.from) : 'In every book'), h('span', null, words(x)));
   function bookCard(title, i) {
     const n = i + 1, f = BOOK_FACTS[i], shown = aboutOpen(n), art = shown && canSee(f.tribe);
-    return h('a.bookcard.lift', { href: 'library.html?book=' + n, 'data-tribe': art ? f.tribe : 'night' },
+    return h('a.bookcard.lift', { href: 'archive.html?book=' + n, 'data-tribe': art ? f.tribe : 'night' },
       h('span.face', null, art ? [h('img', { src: 'art/head-' + f.tribe + '.webp', alt: '' }), h('b.dot', { 'aria-hidden': 'true' }, String(n))] : h('span.num.display', { 'aria-hidden': 'true' }, String(n))),
       h('span.txt', null, h('h3', null, title), h('span', null, 'Book ' + n + ', ' + f.year), h('span', null, shown ? 'Follows ' + f.star : 'Covered until you finish book ' + opensAfter(n))));
   }
@@ -87,10 +87,10 @@
 
   const howFar = () => h('div.plain', null, Site.bookPicker(),
     h('label.tick', null, h('input', { type: 'checkbox', checked: S.extra, onchange: (e) => { S.extra = e.target.checked; Keep.set(EXTRA_BOOKS, S.extra); Site.draw(); } }), 'I also read Darkstalker, Dragonslayer and the Winglets stories'),
-    h('p.quiet', null, 'Things from later books stay out of the library until you get there. Fans collected these facts, so a few may be wrong.'));
-  const shelves = () => h('nav.shelf', { 'aria-label': 'Library' }, [['', 'Everything'], ...SHELVES].map(([id, name]) => h('a', { href: id ? link(id) : 'library.html', 'aria-current': !S.book && S.look === id ? 'page' : null }, name)), h('a', { href: 'tribes.html' }, 'Tribes'));
+    h('p.quiet', null, 'Things from later books stay out of the archive until you get there. Fans collected these facts, so a few may be wrong.'));
+  const shelves = () => h('nav.shelf', { 'aria-label': 'Archive' }, [['', 'Everything'], ...SHELVES].map(([id, name]) => h('a', { href: id ? link(id) : 'archive.html', 'aria-current': !S.book && S.look === id ? 'page' : null }, name)), h('a', { href: 'tribes.html' }, 'Tribes'));
   const search = () => h('form.seek', { role: 'search', onsubmit: (e) => e.preventDefault() },
-    h('label.field', null, S.look ? 'Search this shelf' : 'Search the library', h('input', { type: 'search', autocomplete: 'off', spellcheck: 'false', maxlength: 40, value: S.typed, oninput: (e) => change({ typed: e.target.value }) })),
+    h('label.field', null, S.look ? 'Search this shelf' : 'Search the archive', h('input', { type: 'search', autocomplete: 'off', spellcheck: 'false', maxlength: 40, value: S.typed, oninput: (e) => change({ typed: e.target.value }) })),
     S.look === 'dragons' && h('label.field.slim', null, 'Tribe', h('select', { value: tribe(), onchange: (e) => change({ tribe: e.target.value }) }, h('option', { value: '' }, 'All tribes'), Object.entries(TRIBES).filter(([id]) => canSee(id)).map(([id, t]) => h('option', { value: id }, t.name)))));
 
   // One book's own page.
@@ -104,16 +104,16 @@
       here(PLACES).length > 0 && section('New places', grid(here(PLACES).map(entry))),
       here(THINGS).length > 0 && section('New things and words', grid(here(THINGS).map(entry))),
       met.length > 0 && section('New dragons', h('ul.chips', null, met.map((d) => h('li', null, h('a', { href: link('dragons', '&q=' + encodeURIComponent(d.n)) }, d.n))))),
-      h('div.row', null, n > 1 && h('a.btn', { href: 'library.html?book=' + (n - 1) }, 'Book ' + (n - 1)), n < BOOKS.length && h('a.btn', { href: 'library.html?book=' + (n + 1) }, 'Book ' + (n + 1)), h('a.btn.white', { href: link('books') }, 'All the books'))];
+      h('div.row', null, n > 1 && h('a.btn', { href: 'archive.html?book=' + (n - 1) }, 'Book ' + (n - 1)), n < BOOKS.length && h('a.btn', { href: 'archive.html?book=' + (n + 1) }, 'Book ' + (n + 1)), h('a.btn.white', { href: link('books') }, 'All the books'))];
   }
 
   Site.start(() => {
     const name = S.book ? BOOKS[S.book - 1] : SHELVES.find(([id]) => id === S.look)?.[1];
-    document.title = (name ? name + ' | ' : '') + 'The library | Talons United';
+    document.title = (name ? name + ' | ' : '') + 'The archive | Talons United';
     return [h('div.sky', { style: 'color: #fff' }, Site.header()),
       h('main.band', { id: 'main', style: 'background: var(--tint)' }, h('div.wrap.stack', { style: 'gap: 32px' },
         h('p.offscreen', { 'aria-live': 'polite' }, spoken()),
-        h('div.stack', { style: 'gap: 32px' }, S.book ? [shelves(), bookPage()] : [h('h1', { style: 'color: var(--deep)' }, name || 'The library'), !name && h('p.lead', null, 'Look up the books, and the dragons, places and magic in them.'), shelves(), search(), S.look ? shelf() : S.typed.trim() ? everything() : front()]),
+        h('div.stack', { style: 'gap: 32px' }, S.book ? [shelves(), bookPage()] : [h('h1', { style: 'color: var(--deep)' }, name || 'The archive'), !name && h('p.lead', null, 'Look up the books, and the dragons, places and magic in them.'), shelves(), search(), S.look ? shelf() : S.typed.trim() ? everything() : front()]),
         howFar())),
       Site.footer()];
   });

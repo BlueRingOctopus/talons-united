@@ -53,7 +53,7 @@ const shuffled = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0;
 
 const BOOKS = ['The Dragonet Prophecy', 'The Lost Heir', 'The Hidden Kingdom', 'The Dark Secret', 'The Brightest Night', 'Moon Rising', 'Winter Turning', 'Escaping Peril', 'Talons of Power', 'Darkness of Dragons', 'The Lost Continent', 'The Hive Queen', 'The Poison Jungle', 'The Dangerous Gift', 'The Flames of Hope', 'The Hybrid Prince'];
 
-const NAV = [['books.html', 'Books'], ['library.html', 'Library'], ['tribes.html', 'Tribes'], ['dragon-maker/index.html', 'Dragon maker'], ['games.html', 'Games'], ['quizzes.html', 'Quizzes']];
+const NAV = [['books.html', 'Books'], ['archive.html', 'Archive'], ['tribes.html', 'Tribes'], ['dragon-maker/index.html', 'Dragon maker'], ['games.html', 'Games'], ['quizzes.html', 'Quizzes']];
 
 const Site = {
   // Draws a page and keeps it up to date. view() returns the page's sections; call Site.draw() after anything changes.
