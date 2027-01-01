@@ -417,7 +417,7 @@ function drawDragon(s,fr){
     face=heal||goldOn?(o,I)=>{face0(o,I);if(heal)heal(o,I);if(seen){const x=(I.X-x0)*S|0,y=(I.Y-y0)*S|0;if(x>=0&&x<w&&y>=0&&y<h)seen[y*w+x]=I.M}}:face0;
   solid(C,[...CT,B,...T1,...H1,...F1,...hf,...HD,...hn],c,M(0),{pattern,decal:face,amb:.33});
   // ---- small ears
-  if(s.ears!=='none'){const k=A.round?1.0:.88,a=[-4,-13],b=[a[0]-46*k,a[1]-17*k],d=sub(b,a),u=[-d[1]/len(d),d[0]/len(d)],e=(t,v)=>g(a[0]+d[0]*t+u[0]*v*15*k,a[1]+d[1]*t+u[1]*v*15*k),pl=crom([[-.06,0],[.06,.52],[.32,.86],[.62,.62],[.86,.26],[1,0],[.80,-.34],[.52,-.62],[.24,-.60],[.03,-.34],[-.06,0]].map(p=>e(...p)),8),pal={...c,memb:c.faceC||c.body,memb2:mix(c.body,c.deep,.15)};
+  if(s.ears!=='none'){const k=A.round?.5:.44,a=[-5,-27],b=[a[0]-44*k,a[1]-22*k],d=sub(b,a),u=[-d[1]/len(d),d[0]/len(d)],e=(t,v)=>g(a[0]+d[0]*t+u[0]*v*15*k,a[1]+d[1]*t+u[1]*v*15*k),pl=crom([[-.06,0],[.06,.52],[.32,.86],[.62,.62],[.86,.26],[1,0],[.80,-.34],[.52,-.62],[.24,-.60],[.03,-.34],[-.06,0]].map(p=>e(...p)),8),pal={...c,memb:c.faceC||c.body,memb2:mix(c.body,c.deep,.15)};
     membrane(C,pl,[[e(0,0),e(.5,.04),e(.96,0)]],pal,e(0,0),{amb:.46,billow:5,fold:.2,seed:13,paint:(q,o)=>mix(q,mix(c.light,c.body,.25),ss(3,8,o.de)*.8)});
     solid(C,[lin([e(-.05,0),e(.06,.52),e(.32,.86),e(.62,.62),e(.86,.26),e(1,0)],[3,3.2,2.8,2.2,1.5,.5],10,{m:0,k:[3,1]})],c,[{c:mix(pal.memb,c.deep,.12),tex:'skin',hi:c.light,lo:c.deep}],{shadow:0})}
   // ---- extras
