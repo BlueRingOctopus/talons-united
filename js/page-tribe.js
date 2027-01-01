@@ -13,7 +13,7 @@
         h('div.wrap.words', null, h('div', null, h('h1', null, t.name), h('p', null, t.intro), h('p', null, h('strong', null, 'Home: ' + t.home))))),
       h('main', { id: 'main' },
         h('section.band', { style: 'background: var(--deep); color: #fff' }, h('div.wrap.stack', null, h('h2', null, 'What they can do'),
-          h('div.three', null, t.powers.map(([name, words]) => h('div.power', null, h('h3', null, name), h('p', null, words)))))),
+          h('div.three', null, t.powers.map(([name, words, from = 0, before]) => (Progress.get() ?? 0) < from ? before : [name, words]).map(([name, words]) => h('div.power', null, h('h3', null, name), h('p', null, words)))))),
         h('section.band', { style: 'background: var(--tint)' }, h('div.wrap.split', null,
           h('div.spot', { style: id === 'sky' ? null : place }, h('img', { src: 'art/' + t.pose, alt: '', style: 'aspect-ratio: ' + t.ratio }), t.parts.map((p, i) => h('span.dot', { 'aria-hidden': 'true', style: `left: ${p.x}; top: ${p.y}` }, String(i + 1)))),
           h('div.spots.stack', null, h('h2', { style: 'color: var(--deep)' }, 'How to spot ' + an + t.one),

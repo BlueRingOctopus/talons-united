@@ -6,7 +6,7 @@
     const at = (k) => { const later = d.l && d.l[LONG[k]]; return later && read < later[0] ? later[1] : d[k]; }, s = at('s');
     return [at('t'), d.c, d.g, typeof s === 'number' ? (s <= read ? 'dead' : 'alive') : s, d.b, d.a, d.r, at('y'), at('p')];
   }
-  // Dragons from the newer tribes have k of 15 or more, so they stay out until the third arc is finished.
+  // SilkWings, HiveWings and LeafWings have k of 11 or more, so they stay out until book 11 is finished.
   const pool = () => S.read < 1 ? [] : DRAGONS.filter((d) => d.k <= S.read && (S.extra || !d.x));
   // The secret dragon always has every fact filled in.
   function secret(not) {

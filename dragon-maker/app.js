@@ -22,10 +22,10 @@ const fresh=()=>({tribe:'sky',tribe2:'',age:'grown',pose:'fly',scene:'sky',name:
 
 // ---------- what we remember (only in this browser) ----------
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
-// Three tribes, their places and the features that come from them stay out of sight, with no hint, until a fan has finished book 15
-const LATE=['silk','hive','leaf'],BOOKS=16,LATELOOK={wings:['butterfly','clear'],horns:['feelers','wood'],wingPattern:['veins'],tail:['leaf'],pattern:['saddle'],speckle:[true],line:[true]};
+// Three tribes, their places and the features that come from them stay out of sight, with no hint, until a fan has finished book 11
+const FROM=11,LATE=['silk','hive','leaf'],BOOKS=16,LATELOOK={wings:['butterfly','clear'],horns:['feelers','wood'],wingPattern:['veins'],tail:['leaf'],pattern:['saddle'],speckle:[true],line:[true]};
 let read=Progress.get()??0;   // shared with the rest of the site
-const canSee=t=>read>=15||!LATE.includes(t),canUse=(k,v)=>read>=15||!LATELOOK[k]?.includes(v),late=s=>!!s&&([s.tribe,s.tribe2,s.scene].some(t=>!canSee(t))||Object.keys(LATELOOK).some(k=>!canUse(k,s[k]))),open10=()=>Object.keys(TRIBES).filter(canSee);
+const canSee=t=>read>=FROM||!LATE.includes(t),canUse=(k,v)=>read>=FROM||!LATELOOK[k]?.includes(v),late=s=>!!s&&([s.tribe,s.tribe2,s.scene].some(t=>!canSee(t))||Object.keys(LATELOOK).some(k=>!canUse(k,s[k]))),open10=()=>Object.keys(TRIBES).filter(canSee);
 const allowed=new Map([['age',AGE],['pose',POSE],...Object.values(TABS).filter(Boolean).flat().map(g=>[g[0],g[3]])]);
 function clean(o){ // saved dragons may be old or broken: keep only what we know
   const d=fresh();if(!o||typeof o!=='object')return d;if(TRIBES[o.tribe])Object.assign(d,{tribe:o.tribe},look(o.tribe));if(TRIBES[o.tribe2]&&o.tribe2!==d.tribe)d.tribe2=o.tribe2;d.scene=TRIBES[o.scene]?o.scene:d.tribe;
@@ -105,7 +105,7 @@ function go(n){step=Math.max(0,Math.min(4,n));bye=-1;render();$('body').scrollTo
 function keepShelf(){if(!store.set('tu-maker-shelf',shelf)){shelf=store.get('tu-maker-shelf',[]);say("This browser can't keep a shelf.");return false}return true}
 // a dragon that can't be shown right now is put aside, and comes back when it can
 function settle(d){if(late(d)){store.set('tu-maker-aside',d);return fresh()}return d}
-function setRead(v){const was=S;read=v;Progress.set(v);let d=settle(S);const a=store.get('tu-maker-aside',null);if(d===was&&v>=15&&a){d=clean(a);store.set('tu-maker-aside',null)}
+function setRead(v){const was=S;read=v;Progress.set(v);let d=settle(S);const a=store.get('tu-maker-aside',null);if(d===was&&v>=FROM&&a){d=clean(a);store.set('tu-maker-aside',null)}
   if(d!==was){S=d;mixing=!!S.tribe2;past=[];future=[];ideas=0;after()}else{past=past.filter(x=>!late(x));future=future.filter(x=>!late(x));after()}}
 const act={
 mix(v){mixing=!!v;if(!mixing&&S.tribe2)set({tribe2:'',...lookOf(S.tribe)});else render()},

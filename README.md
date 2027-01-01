@@ -26,7 +26,7 @@ In the repository's **Settings > Pages**, choose **Deploy from a branch**, then 
 - **Add a quiz:** `js/quizzes.js`. The top of the file explains how.
 - **Fix a dragon fact:** `js/dragons.js`. A `?` means nobody has found out yet.
 - **Change a tribe's words or colors:** the words are in `js/tribes.js`, and the colors are in `js/tribes.js` and at the top of `css/site.css`.
-- **Spoilers:** `js/progress.js` remembers the last book finished. SilkWings, HiveWings and LeafWings stay hidden until book 15.
+- **Spoilers:** `js/progress.js` remembers the last book finished. SilkWings, HiveWings and LeafWings stay hidden until book 11.
 
 Each page has its own script, named `js/page-….js`. Shared helpers are in `js/ui.js`.
 
