@@ -292,7 +292,7 @@ function stub(g,q,f){const B=g.B;let i=0,m=1e9;for(let j=0;j<B.n;j++){const l=le
 function bounds(s,g){const p=[];const B=g.B;for(let i=0;i<B.n;i+=6)p.push([B.X[i]-B.R[i],B.Y[i]-B.R[i]],[B.X[i]+B.R[i],B.Y[i]+B.R[i]]);
   if(s.tail==='ice'){const w=whip(g);for(const q of w.line)p.push(add(q,[-8,-8]),add(q,[8,8]));for(const[a,b]of[[78,0],[46,48],[46,-48],[8,36],[8,-36]])p.push(add(w.tip,add(mul(w.d,a*w.k),mul(w.u,b*w.k))))}
   else if(s.tail!=='plain'&&!g.ct){const e=B.p(0),t=B.t(0),q=[e[0]-t[0]*30,e[1]-t[1]*30];p.push([q[0]-30,q[1]-30],[q[0]+30,q[1]+30])}
-  for(const k of['H1','F1','H2','F2'])for(const q of g.P[k][0])p.push([q[0]-10,q[1]-10],[q[0]+34,q[1]+(s.pose==='hover'?34:16)]);
+  for(const k of['H1','F1','H2','F2'])for(const q of g.P[k][0])p.push([q[0]-10,q[1]-10],[q[0]+34,q[1]+(s.webbed?46:34)*Math.max(1,g.A.foot)]);
   const h=130*g.HS,c=Math.cos(g.HA),d=Math.sin(g.HA);p.push(add(g.HC,[h*c,h*d]),add(g.HC,[-40,-75*g.HS]));
   if(s.wingState==='none')p.push(add(g.HC,[-40,-125*g.HS])),[g.near,g.far].forEach((q,f)=>{const t=stub(g,q,f),u=add(t.tip,mul(t.d,28*t.k));p.push(add(u,[-10,-6]),add(u,[10,6]),add(t.o,mul(t.b,t.L*1.5)),add(add(t.tip,mul(t.d,24*t.k)),mul(t.b,t.L*.3)))});
   else if(budding(s)){const b=buds(s,g);for(const l of[...b.near,...b.far])for(const q of l.p)p.push(add(q,[-12,-12]),add(q,[12,12]))}
