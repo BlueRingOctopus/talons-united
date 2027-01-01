@@ -18,7 +18,8 @@
   const seen = (list) => list.filter(open).sort((a, b) => plain(a.name).localeCompare(plain(b.name)));
   const plain = (name) => name.replace(/^The /i, '');
   const dragons = () => dragonsSeen(read(), S.extra).sort((a, b) => a.n.localeCompare(b.n));
-  const aboutOpen = (n) => n <= read() + 1;
+  // A book opens one book early, so a fan can see what is next. Book 11 waits, because its dragon is a SilkWing.
+  const opensAfter = (n) => Math.max(n - 1, TRIBES[BOOK_FACTS[n - 1].tribe].from || 0), aboutOpen = (n) => opensAfter(n) <= read();
   const words = (x) => [x.words, ...(x.more || []).filter(([n]) => n <= read()).map(([, w]) => w)].join(' ');
   const found = (text) => tidy(text).includes(tidy(S.typed)), match = (x) => found(x.name + ' ' + words(x));
 
@@ -35,24 +36,33 @@
     const n = i + 1, f = BOOK_FACTS[i], shown = aboutOpen(n), art = shown && canSee(f.tribe);
     return h('a.bookcard.lift', { href: 'library.html?book=' + n, 'data-tribe': art ? f.tribe : 'night' },
       h('span.face', null, art ? [h('img', { src: 'art/head-' + f.tribe + '.webp', alt: '' }), h('b.dot', { 'aria-hidden': 'true' }, String(n))] : h('span.num.display', { 'aria-hidden': 'true' }, String(n))),
-      h('span.txt', null, h('h3', null, title), h('span', null, 'Book ' + n + ', ' + f.year), h('span', null, shown ? 'Follows ' + f.star : 'Covered until you finish book ' + (n - 1))));
+      h('span.txt', null, h('h3', null, title), h('span', null, 'Book ' + n + ', ' + f.year), h('span', null, shown ? 'Follows ' + f.star : 'Covered until you finish book ' + opensAfter(n))));
   }
-  const moreBook = (b) => h('div.entry', null, h('h3', null, b.title), h('span.kind', null, b.kind + ', ' + b.year), h('span', null, !b.about ? 'We are still writing about this one.' : b.from <= read() ? b.about : 'Covered until you finish book ' + b.from + '.'), b.comic && h('span', null, 'Graphic novel: ' + b.comic));
+  const covered = (b) => b.from > read() ? 'Covered until you finish book ' + b.from + '.' : b.story && !S.extra ? 'Covered until you tick the extra books box below.' : '';
+  const moreBook = (b) => h('div.entry', null, h('h3', null, b.title), h('span.kind', null, b.kind + ', ' + b.year), h('span', null, covered(b) || b.about || 'We are still writing about this one.'), b.comic && h('span', null, 'Graphic novel: ' + b.comic));
 
   const grid = (cards, kind = '.small') => h('div.cards' + kind, null, cards);
   const section = (name, ...kids) => h('section.stack', null, h('h2', { style: 'font-size: 40px; color: var(--deep)' }, name), kids);
   // A long list a bit at a time.
-  const some = (list, card) => [grid(list.slice(0, S.show).map(card)), list.length > S.show && h('div', null, h('button.btn', { onclick: () => { S.show += STEP; Site.draw(); } }, 'Show more'))];
-  const nothing = () => h('p.say', null, 'Nothing here with that name. It might be from a later book, or we might not have it yet.');
+  const some = (list, card) => [grid(list.slice(0, S.show).map((x, i) => { const el = card(x); el.id = 'card' + i; el.tabIndex = -1; return el; })), list.length > S.show && h('div', null, h('button.btn', { onclick: () => { const next = S.show; S.show += STEP; Site.draw(); Site.focus('card' + next); } }, 'Show more'))];
+  const NOTHING = 'Nothing here with that name. It might be from a later book, or we might not have it yet.', nothing = () => h('p.say', null, NOTHING);
+  // Tells a screen reader what a search found. It has to stay on the page, so only its words change.
+  function spoken() {
+    if (S.book || (!S.typed.trim() && !tribe())) return '';
+    const hits = S.look === 'dragons' ? dragons().filter(wanted).length : S.look === 'places' ? seen(PLACES).filter(match).length : S.look === 'things' ? seen(THINGS).filter(match).length : S.look === 'books' ? mainHits().length + moreHits().length : BOOKS.filter(found).length + MORE_BOOKS.filter((b) => found(b.title)).length + Object.entries(TRIBES).filter(([id, t]) => canSee(id) && found(t.name)).length + dragons().filter((d) => found(d.n)).length + seen([...PLACES, ...THINGS]).filter(match).length;
+    return hits ? hits + ' found' : NOTHING;
+  }
+  const mainHits = () => BOOKS.map((b, i) => [b, i]).filter(([b, i]) => found(b) || (aboutOpen(i + 1) && found(BOOK_FACTS[i].star))), moreHits = () => MORE_BOOKS.filter((b) => found(b.title + ' ' + b.kind));
+  const wanted = (d) => found(d.n) && (!tribe() || knownThen(d, read())('t').includes(TRIBES[tribe()].one.replace('Wing', '')));
 
   function shelf() {
     if (S.look === 'books') {
-      const main = BOOKS.map((b, i) => [b, i]).filter(([b, i]) => found(b) || (aboutOpen(i + 1) && found(BOOK_FACTS[i].star))), other = MORE_BOOKS.filter((b) => found(b.title + ' ' + b.kind));
+      const main = mainHits(), other = moreHits();
       return [!main.length && !other.length && nothing(), main.length > 0 && section('The main books', grid(main.map(([b, i]) => bookCard(b, i)), '.books'), !S.typed.trim() && h('p', null, h('strong', null, 'Coming next: '), NEXT_BOOK.title + ', ' + NEXT_BOOK.when + '.')), other.length > 0 && section('Extra books', grid(other.map(moreBook)))];
     }
     if (S.look === 'dragons') {
-      const short = tribe() && TRIBES[tribe()].one.replace('Wing', ''), list = dragons().filter((d) => found(d.n) && (!short || knownThen(d, read())('t').includes(short)));
-      return [h('p', { 'aria-live': 'polite' }, h('strong', null, list.length === 1 ? '1 dragon' : list.length + ' dragons')), list.length ? some(list, dragonCard) : read() ? nothing() : h('p.say', null, 'Finish your first book, then come back and meet the dragons.')];
+      const list = dragons().filter(wanted);
+      return [list.length > 0 && h('p', null, h('strong', null, list.length === 1 ? '1 dragon' : list.length + ' dragons')), list.length ? some(list, dragonCard) : read() ? nothing() : h('p.say', null, 'Finish your first book, then come back and meet the dragons.')];
     }
     const list = seen(S.look === 'places' ? PLACES : THINGS).filter(match);
     return list.length ? grid(list.map(entry)) : nothing();
@@ -88,7 +98,7 @@
     const n = S.book, title = BOOKS[n - 1], f = BOOK_FACTS[n - 1], done = n <= read(), met = done ? dragons().filter((d) => d.b === n) : [], here = (list) => seen(list).filter((x) => x.from === n && !x.extra);
     return [
       h('h1', { style: 'color: var(--deep)' }, title),
-      aboutOpen(n) ? h('p.lead', null, f.about) : h('p.lead', null, 'This book is covered, so nothing gets spoiled. It opens when you have finished book ' + (n - 1) + '.'),
+      aboutOpen(n) ? h('p.lead', null, f.about) : h('p.lead', null, 'This book is covered, so nothing gets spoiled. It opens when you have finished book ' + opensAfter(n) + '.'),
       h('dl.facts', null, [['Place in the series', 'Book ' + n], ['Came out in', f.year], aboutOpen(n) && ['Follows', f.star], f.comic && ['Graphic novel', f.comic]].filter(Boolean).map(([k, v]) => h('div', null, h('dt', null, k), h('dd', null, String(v))))),
       !done && aboutOpen(n) && h('p.say', null, 'Finish this book to see the dragons, places and things in it.'),
       here(PLACES).length > 0 && section('New places', grid(here(PLACES).map(entry))),
@@ -102,7 +112,8 @@
     document.title = (name ? name + ' | ' : '') + 'The library | Talons United';
     return [h('div.sky', { style: 'color: #fff' }, Site.header()),
       h('main.band', { id: 'main', style: 'background: var(--tint)' }, h('div.wrap.stack', { style: 'gap: 32px' },
-        S.book ? [shelves(), bookPage()] : [h('h1', { style: 'color: var(--deep)' }, name || 'The library'), !name && h('p.lead', null, 'Look up the books, and the dragons, places and magic in them.'), shelves(), search(), S.look ? shelf() : S.typed.trim() ? everything() : front()],
+        h('p.offscreen', { 'aria-live': 'polite' }, spoken()),
+        h('div.stack', { style: 'gap: 32px' }, S.book ? [shelves(), bookPage()] : [h('h1', { style: 'color: var(--deep)' }, name || 'The library'), !name && h('p.lead', null, 'Look up the books, and the dragons, places and magic in them.'), shelves(), search(), S.look ? shelf() : S.typed.trim() ? everything() : front()]),
         howFar())),
       Site.footer()];
   });

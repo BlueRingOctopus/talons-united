@@ -24,17 +24,17 @@ const BOOK_FACTS = [
 ];
 const NEXT_BOOK = { title: 'The Missing Queens', when: 'October 2027' };
 
-// Other books. from: the book to finish before we say what it is about.
+// Other books. from: the book to finish before we say what it is about. story: also needs the extra books tick.
 const MORE_BOOKS = [
-  { title: 'Prisoners', kind: 'Winglets short story', year: 2015, from: 5, about: 'Follows Fierceteeth, a NightWing prisoner.' },
-  { title: 'Assassin', kind: 'Winglets short story', year: 2015, from: 5, about: 'Follows Deathbringer, a NightWing assassin.' },
-  { title: 'Deserter', kind: 'Winglets short story', year: 2016, from: 5, about: 'Follows Six-Claws, a SandWing soldier.' },
-  { title: 'Runaway', kind: 'Winglets short story', year: 2016, from: 8, about: 'Long ago, an IceWing prince called Arctic met a NightWing called Foeslayer.' },
-  { title: 'Hero', kind: 'Winglets short story', year: 2026, from: 15 },
-  { title: 'Darkstalker', kind: 'Legends, a long extra book', year: 2016, comic: 2025, from: 8, about: 'A story from about 2,000 years ago. It follows Darkstalker, Clearsight and Fathom.' },
-  { title: 'Dragonslayer', kind: 'Legends, a long extra book', year: 2020, from: 13, about: 'The world of dragons, seen by three humans: Leaf, Ivy and Wren.' },
+  { title: 'Prisoners', kind: 'Winglets short story', story: true, year: 2015, from: 5, about: 'Follows Fierceteeth, a NightWing prisoner.' },
+  { title: 'Assassin', kind: 'Winglets short story', story: true, year: 2015, from: 5, about: 'Follows Deathbringer, a NightWing assassin.' },
+  { title: 'Deserter', kind: 'Winglets short story', story: true, year: 2016, from: 5, about: 'Follows Six-Claws, a SandWing soldier.' },
+  { title: 'Runaway', kind: 'Winglets short story', story: true, year: 2016, from: 8, about: 'Long ago, an IceWing prince called Arctic met a NightWing called Foeslayer.' },
+  { title: 'Hero', kind: 'Winglets short story', story: true, year: 2026, from: 15 },
+  { title: 'Darkstalker', kind: 'Legends, a long extra book', story: true, year: 2016, comic: 2025, from: 8, about: 'A story from about 2,000 years ago. It follows Darkstalker, Clearsight and Fathom.' },
+  { title: 'Dragonslayer', kind: 'Legends, a long extra book', story: true, year: 2020, from: 13, about: 'The world of dragons, seen by three humans: Leaf, Ivy and Wren.' },
   { title: 'A Guide to the Dragon World', kind: 'Guidebook', year: 2023, from: 15, about: 'Facts about all ten tribes and how they live.' },
-  { title: 'Forge Your Dragon World', kind: 'Activity book', year: 2022, from: 0, about: 'Help with making up dragons and stories of your own.' },
+  { title: 'Forge Your Dragon World', kind: 'Activity book', year: 2021, from: 0, about: 'Help with making up dragons and stories of your own.' },
   { title: 'The Official How to Draw', kind: 'Activity book', year: 2023, from: 0, about: 'Steps for drawing the dragons.' },
   { title: 'The Official Coloring Book', kind: 'Activity book', year: 2022, from: 0, about: 'Dragons to color in.' },
 ];
