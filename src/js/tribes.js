@@ -190,7 +190,7 @@ const TRIBES = {
    },
    {
     "where": "Scales",
-    "text": "Any color at all. It changes with their mood. We drew patterns.",
+    "text": "Any color at all. It changes with their mood. We drew ringed dots and looping lines down the back.",
     "x": "54%",
     "y": "55%"
    },
@@ -260,7 +260,7 @@ const TRIBES = {
    },
    {
     "where": "Head",
-    "text": "Shiny black eyes and a forked black tongue.",
+    "text": "Shiny black eyes and a forked black tongue. We added a small spike on the nose.",
     "x": "71%",
     "y": "71%"
    },
@@ -336,7 +336,7 @@ const TRIBES = {
    },
    {
     "where": "Head",
-    "text": "Large and flat, with the nose holes on top.",
+    "text": "Large and flat, with the nose holes on top. We drew the nose a little raised.",
     "x": "77%",
     "y": "31%"
    },
@@ -424,7 +424,7 @@ const TRIBES = {
    },
    {
     "where": "Tail",
-    "text": "As thin as a whip. We added small spikes at the end.",
+    "text": "As thin as a whip, with a bunch of icicles at the end.",
     "x": "9%",
     "y": "60%"
    }
@@ -641,7 +641,7 @@ const TRIBES = {
    },
    {
     "where": "Head",
-    "text": "We drew feelers and a sharp look.",
+    "text": "We drew dark, curved horns and a sharp look.",
     "x": "83%",
     "y": "74%"
    },
@@ -712,7 +712,7 @@ const TRIBES = {
   "parts": [
    {
     "where": "Wings",
-    "text": "Lines run through them, like the veins on a leaf.",
+    "text": "A few lines run through them, like the veins on a leaf.",
     "x": "34%",
     "y": "27%"
    },
