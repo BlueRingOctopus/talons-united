@@ -26,7 +26,7 @@ test('nothing names a dragon, place or thing from a later book', () => {
   for (const extra of ['', 'd', 's', 'w', 'g']) for (let read = 0; read <= 16; read++) {
     const seen = asFan(read, extra).all().list, known = new Set(seen.flatMap((e) => [e.name, ...e.as]));
     const hidden = every.filter((e) => !known.has(e.name)), find = new RegExp("(?<![\\w-]|Eye of )(?:" + hidden.map((e) => e.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ")(?![\\w-])(?! [A-Z])", 'g');
-    for (const e of seen) for (const words of [A.STORIES[e.name]?.looks || '', e.x.note || '', e.x.when || '', e.kind === 'magic' && typeof (e.x.byFrom ?? 0) === 'number' ? A.Links.maker(e.x) : '', ...e.lines.filter((l) => typeof l[0] === 'number').map((l) => l[1])]) for (const [name] of hidden.length ? words.matchAll(find) : []) if (!EARLY.has(name)) leaks.add(`after ${read}${extra}, ${e.name} gives away ${name}: ${words}`);
+    for (const e of seen) for (const words of [...(e.kind === 'dragon' && A.QUOTES[e.name] || []).filter(([g]) => typeof g === 'number' && g <= read).map((q) => q[2] + ' ' + q[3]), A.STORIES[e.name]?.looks || '', e.x.note || '', e.x.when || '', e.kind === 'magic' && typeof (e.x.byFrom ?? 0) === 'number' ? A.Links.maker(e.x) : '', ...e.lines.filter((l) => typeof l[0] === 'number').map((l) => l[1])]) for (const [name] of hidden.length ? words.matchAll(find) : []) if (!EARLY.has(name)) leaks.add(`after ${read}${extra}, ${e.name} gives away ${name}: ${words}`);
   }
   assert.deepEqual([...leaks], []);
 });

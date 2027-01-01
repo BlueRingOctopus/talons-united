@@ -156,6 +156,7 @@ button { cursor: pointer; }
 .chips { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
 .chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border-radius: 4px 16px 4px 16px; background: #fff; color: #24141c; font-weight: 700; font-size: 17px; }
 
+@media (max-width: 360px) { .band h1 { font-size: 44px; overflow-wrap: anywhere; } }
 /* lines about one thing, each with the book it comes from */
 .lines { margin: 0; padding: 0; list-style: none; max-width: 860px; font-size: 18px; line-height: 1.5; }
 .lines li { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 22px; padding: 12px 0; border-top: 2px solid var(--acc); overflow-wrap: anywhere; }
