@@ -11,7 +11,7 @@ def q3(a,c,b,n=30): t=np.linspace(0,1,n)[:,None]; return (1-t)**2*a+2*t*(1-t)*c+
 FEAT=dict(sky=dict(tail='none',crest='spike',horn='wavy',ear='fin'),sea=dict(tail='fin',crest='sail',horn='short',ear='frill',web=1,gills=1,lamps=1),
  rain=dict(tail='coil',crest='sail',horn='curl',ear='frill'),sand=dict(tail='barb',crest='mane',horn='straight',ear='none'),mud=dict(tail='spade',crest='low',horn='swept',ear='none',bulk=1.30),
  ice=dict(tail='ice',crest='ice',horn='crown',ear='none',bulk=.94),night=dict(tail='spade',crest='spike',horn='straight',ear='fin'),silk=dict(tail='none',crest='none',horn='feeler',ear='none',bulk=.88,wing='silk'),
- hive=dict(tail='none',crest='hive',horn='feeler',ear='none',bulk=.9,wing='hive'),leaf=dict(tail='none',crest='leaf',horn='wood',ear='none'))
+ hive=dict(tail='none',crest='hive',horn='hook',ear='none',bulk=.9,wing='hive'),leaf=dict(tail='none',crest='leaf',horn='wood',ear='none'))
 HORN=dict(sky=('#8a4a1c','#ffdf86'),sea=('#2b6b6a','#dcf7a8'),rain=('#d98a1c','#ffe9a0'),sand=('#3b1d0d','#a8713a'),mud=('#6d4628','#f2d6a4'),ice=('#4d8fc9','#eaf8ff'),night=('#4a4270','#e4def8'),silk=('#8a6a2a','#ffe9a8'),hive=('#1d1210','#4a2c1c'),leaf=('#6a4020','#dcae70'))
 HEAD0=(HC,HS,HA)
 def make(k,S,vb=(-30,-80,1080,740),pose=None):
@@ -50,15 +50,17 @@ def make(k,S,vb=(-30,-80,1080,740),pose=None):
          dict(c=b,top=mix(b,deep,.7),topa=.5,tex='scale',hi=hl,lo=deep,spec=.2*q,pat=1,amp=.2,belly=mix(light_,b,.2),plate=5.5) if 0 else dict(c=b,top=mix(b,deep,.7),topa=.5,tex='scale',hi=hl,lo=deep,spec=.2*q,pat=1,amp=.40),
          dict(c=mix(light_,b,.22),tex='scale',hi=light_,lo=deep,spec=.15,amp=.16,var=.1)]
     # ---- body line
-    tail=[(30,560),(95,618),(190,612)]
+    tl0=F['tail']; tail=[(30,560),(95,618),(190,612)]
     if F['tail']=='coil': tail=[(38,512),(50,498),(42,480),(18,476),(-2,500),(2,535),(32,575),(95,618),(190,612)]
     sp=tail+[(275,552),(360,480),(455,432),(550,402),(622,346),(656,272),(700,218),(768,200)]
+    if tl0=='ice': sp=[(58,446),(24,458),(3,500),(12,552),(46,594)]+sp[1:]
     if pose: sp=pose['sp']
     b0=lin(sp,[1]*2,16); un=b0['P']
     # radius from landmarks (project)
     tr=cKDTree(un); at=lambda x,y:b0['t'][tr.query((x,y))[1]]
     prof=[(0,1.2),(at(95,618),7),(at(190,612),13.5),(at(275,552),21),(at(340,498),30*bk),(at(400,458),36*bk),(at(470,427),37*bk),(at(545,403),45*bk),(at(590,378),43*bk),(at(630,330),31*bk),(at(656,272),23.5),(at(690,228),20),(1,20)]
     if F['tail']=='coil': prof=[(0,1.6),(at(-2,500),3.4)]+prof[1:]
+    if tl0=='ice': prof=[(0,2.4),(at(12,552),4)]+prof[1:]
     if pose: prof=[(0,pose['r0'])]+[(at(x,y),q) for x,y,q in pose['prof']]+[(1,pose.get('r1',20))]
     im=int(np.argmax([q[1] for q in prof])); prof=[(t_,q*(1.12 if i==0 else 1.24 if i<4 else 1.42 if i<=im else 1.70 if i==im+1 else 1.98 if i==im+2 else 2.08)) for i,(t_,q) in enumerate(prof)]
     B=lin(sp,prof,16,m=0,k=[10,14],z=[0,0,0,0,0,0,0,-2,-22]); BP,BN,BT,BR=B['P'],B['N'],B['T'],B['R']; idx=lambda t:int(np.clip(t,0,1)*(len(BP)-1))
@@ -144,10 +146,7 @@ def make(k,S,vb=(-30,-80,1080,740),pose=None):
         CT+=[lin([BP[22],T0+td*6,T0+td*22+tn*8],[5,9.5,6],12,m=1,k=[8,4],z=[1]),lin([T0+td*14+tn*5,T0+td*31+tn*17,T0+td*27+tn*42,T0+td*14+tn*56],[7.5,5.6,3,.3],12,m=4,k=[5,1],z=[2])]
     if tl=='sting': CT+=[lin([BP[24],T0+td*4,T0+td*18],[4.5,8.5,4.5],12,m=1,k=[8,3],z=[1]),lin([T0+td*12,T0+td*32+tn*3,T0+td*56+tn*12],[4.6,2.6,.3],12,m=4,k=[4,1],z=[1])]
     if tl=='ice':
-        for a,h in((-1.15,20),(-.75,27),(-.35,32),(0,38),(.35,33),(.75,27),(1.15,21)): CT.append(lin([T0-td*4,T0+td*h*.5*math.cos(a*.8)+tn*h*.5*math.sin(a*.8),T0+td*h*math.cos(a)+tn*h*math.sin(a)],[4,3,.3],10,m=4,k=[4,1],z=[-2]))
-    if tl=='ice':
-        for j,t in enumerate(np.linspace(.012,.13,7)):
-            for s in((1,-1) if j<5 else (-1,)): i=idx(t); h=15+j*1.5; b=BP[i]+BN[i]*s*(BR[i]-2); CT.append(lin([b,b+BN[i]*s*h*.5-BT[i]*h*.2,b+BN[i]*s*h-BT[i]*h*.8],[3.2,2,.3],8,m=4,k=[3,1],z=[-3]))
+        for a,h,w in((-1.25,30,4.2),(-.62,42,5),(0,50,5.6),(.62,42,5),(1.25,30,4.2)): CT.append(lin([T0-td*5,T0+td*h*.45*math.cos(a)+tn*h*.45*math.sin(a),T0+td*h*math.cos(a)+tn*h*math.sin(a)],[w,w*.72,.3],10,m=4,k=[3,1],z=[-2,1]))
     if tl=='fin':
         for s in(1,-1):
             e=[T0+td*34+tn*40*s,T0+td*42+tn*20*s,T0+td*27+tn*6*s]; ry=[quad(T0-td*6,x,4*s) for x in e]; P_=np.array(list(quad(BP[18],e[0],9*s))+list(q3(e[0],(e[0]+e[1])/2-td*7,e[1],10))+list(q3(e[1],(e[1]+e[2])/2-td*8,e[2],10))+[T0])
@@ -172,8 +171,9 @@ def make(k,S,vb=(-30,-80,1080,740),pose=None):
         lin([g(-14,6),g(2,9),g(22,10)],[12*HS,15*HS,8*HS],10,m=hm,k=[9,7],z=[6,5],cell=4.6),
         lin([g(8,-20),g(26,-23),g(46,-19),g(62,-10)],[3.5,6.2,5.4,2.4],10,m=hm,k=[7,6],z=[9,10],cell=3.4),
         lin([g(30,2),g(44,4),g(62,2),g(84,4)],[2.5,4,3.6,1.6],10,m=hm,k=[7,7],z=[9,8],cell=3.2),
-        lin([g(94,-15),g(104,-16),g(112,-11)] if MU else [g(97,-9),g(105,-10),g(112,-5)],[4,7,4] if MU else [3.4,5.4,3.4],10,m=hm,k=[6,5],z=[5,5],cell=3)]
+        lin([g(84,-14),g(95,-20),g(104,-22),g(112,-14)] if MU else [g(97,-9),g(105,-10),g(112,-5)],[4,9,10.5,7] if MU else [3.4,5.4,3.4],10,m=hm,k=[6,5],z=[5,5],cell=3)]
     for x,h in((66,5),(78,4.4),(89,3.8)): HD.append(lin([g(x,-7+(x-66)*.18),g(x-3,-13-h+(x-66)*.2)],[3,.5],m=4,k=[4,2],z=[-3,-3]))
+    if k=='sand': HD.append(lin([g(103,-4),g(109,-17),g(119,-33)],[8,5,.4],12,m=4,k=[5,1],z=[8,8]))
     if k not in('silk','hive'):
         for j,(x,y,l) in enumerate(((-18,17,20),(-8,24,16),(-24,8,17))): HD.append(lin([g(x+6,y-3),g(x-l*.5,y+2),g(x-l,y+3+j)],[4.2,2.6,.3],8,m=4,k=[5,1],z=[2,3]))
     dec=lambda rgb,I:face(rgb,I,c,k,F,B,bk)
@@ -254,7 +254,17 @@ def pattern(k,c):
                 def dots(per,off,v0,rad,cc):
                     nonlocal col
                     q=np.hypot((np.mod(u/per+off,1)-.5)*per,(v-v0)*50); col=mix(col,cc,X(ss(rad+.9,rad-.4,q)))
-                dots(38.,0,.60,10.2,Bl); dots(38.,0,.60,8.3,Yl); dots(38.,.5,.40,5.0,Bl); dots(38.,0,.16,3.4,Yl)
+                def loop(per,off,v0,am,w,cc):
+                    nonlocal col
+                    ph=2*np.pi*(u/per+off); q=np.abs((v-v0)*50-am*np.cos(ph))/np.sqrt(1+(am*2*np.pi/per*np.sin(ph))**2); col=mix(col,cc,X(ss(w+.7,w-.5,q)))
+                Wt=hx('#fff0b8'); Pk=hx('#ff8fc0')
+                loop(88.,0,.20,7.5,1.25,Bl); loop(88.,.5,.20,7.5,1.25,Yl)
+                dots(44.,0,.20,3.9,Bl); dots(44.,0,.20,2.5,Yl); dots(44.,.5,.20,2.2,Wt)
+                lx=(np.mod(u/44.,1)-.5)*44; ly=(v-.60)*50; rr=np.hypot(lx,ly); an=np.arctan2(ly,lx)
+                bd=np.hypot(rr-15.2,(np.mod(an/(2*np.pi)*12,1)-.5)*2*np.pi/12*15.2); col=mix(col,Yl,X(ss(2.3,1.3,bd)))
+                for q,cc in((11.6,Bl),(9.3,Yl),(6.6,Pk),(5.0,Bl),(2.4,Wt)): col=mix(col,cc,X(ss(q+.8,q-.4,rr)))
+                dots(44.,.5,.72,3.2,Bl); dots(44.,.5,.72,1.7,Yl); dots(44.,.5,.48,3.2,Bl); dots(44.,.5,.48,1.7,Yl)
+                dots(14.667,0,-.06,2.1,Bl)
         if k=='sky': col=mix(col,hx('#ff9a35'),X(ss(.4,1.6,-n2)*.4))
         if k=='leaf': col=mix(col,hx('#8a5a2c'),X(ss(.2,1.5,n2+.4*n)*.16))
         if k=='sand': col=mix(col,hx('#8a5426'),X(ss(.7,1.5,n)*.15))
@@ -271,6 +281,7 @@ def horns(k,F,ho):
     if h=='wavy':
         H([(2,-14),(-30,-26),(-66,-30),(-104,-44),(-136,-52),(-170,-74)],[10,8.6,7.2,5.4,3.4,.4],f,z=-6); H([(16,-16),(-14,-36),(-54,-46),(-92,-66),(-126,-78),(-158,-104),(-186,-112)],[11.5,10.4,8.8,7,5,3,.4],n)
     if h=='swept': H([(2,-12),(-32,-28),(-66,-32),(-96,-30)],[9.5,8,5,.4],f,z=-6); H([(18,-16),(-10,-38),(-46,-54),(-88,-60)],[11,9.6,6.4,.4],n)
+    if h=='hook': H([(4,-13),(-22,-36),(-58,-46),(-92,-38)],[9,7.6,5,.4],f,z=-6); H([(20,-17),(0,-46),(-40,-66),(-84,-62)],[11,9.2,6,.4],n)
     if h=='curl': H([(14,-16),(-10,-38),(-42,-50),(-66,-38),(-66,-16),(-48,-8)],[10,9,7.4,5.6,3.6,.4],n)
     if h=='straight': H([(4,-14),(-44,-34),(-100,-52)],[8.5,6,.4],f,z=-6); H([(18,-17),(-28,-48),(-88,-84)],[10,7.4,.4],n)
     if h=='short': H([(18,-17),(-4,-36),(-32,-50)],[8,6,.4],n)
@@ -309,9 +320,9 @@ def face(rgb,I,c,k,F,B,bk):
     bl=hx('#f58a26') if k=='hive' else c['light']; wj=ss(29,37,y-2.0*np.sin(x/9.)*0-ss(60,100,x)*-3)*ss(-14,26,x)*(x<130)*(y<62)*(x>-40); sh_=np.clip(lm(rgb)/max(float(.3*c['body'][0]+.59*c['body'][1]+.11*c['body'][2]),.05),.35,1.12); rgb=mix(rgb,np.clip(bl*sh_,0,1),X(wj*.9))
 
     # nostril
-    if k=='mud': y=y+9
+    if k=='mud': y=y+15
     q=((x-106)*.9+(y+1.5)*.44)**2/16+((y+1.5)*.9-(x-106)*.44)**2/3.0; rgb=mix(rgb,c['deep']*.2,X(np.clip(1.5-q*1.2,0,1)*near))
-    if k=='mud': y=y-9
+    if k=='mud': y=y-15
     # eye
     ex,ey=41,-8.5; u=(x-ex)*.97+(y-ey)*.22; v=(y-ey)*.97-(x-ex)*.22; lidT=-6.2*(1-(u/11.5)**2)-.2*u*.4; lidB=4.6*(1-(u/11.5)**2); op=np.clip((v-lidT)*1.6,0,1)*np.clip((lidB-v)*1.6,0,1)*(np.abs(u)<11.5)
     sock=np.exp(-((u/15)**2+(v/9)**2)**1.5*1.); rgb=mix(rgb,c['deep']*.4,X(sock*.42*near))
