@@ -3,13 +3,14 @@
 const KINDS = {
   dragon: { look: 'dragons', one: 'Dragon' }, person: { look: 'people', one: 'Human', list: PEOPLE }, place: { look: 'places', one: 'Place', list: PLACES },
   event: { look: 'events', one: 'Event', list: EVENTS }, thing: { look: 'things', one: 'Thing', list: THINGS }, magic: { look: 'magic', one: 'Animus-touched object', list: MAGIC },
+  scroll: { look: 'scrolls', one: 'Scroll', list: SCROLLS }, map: { look: 'maps', one: 'Map', list: MAPS },
 };
 const pageFor = (kind, name) => 'archive.html?' + kind + '=' + encodeURIComponent(name);
 
 const Links = (() => {
   // A line is [read, words, ...]. read is a book number or the letter of an extra book.
   const may = (gate) => typeof gate === 'number' ? gate <= (Progress.get() ?? 0) : ExtraBooks.get().includes(gate);
-  const open = (x) => may(x.extra || x.from) || (!!x.met && may(x.met));
+  const open = (x) => (!x.after || may(x.after)) && may(x.extra || x.from) || (!!x.met && may(x.met));
   const inOrder = (lines) => lines.filter(([gate]) => may(gate)).sort(([a], [b]) => (typeof a === 'number' ? a : 99) - (typeof b === 'number' ? b : 99));
   const own = (x) => inOrder([...(x.more || []), ...(x.also || []), ...(DETAILS[x.name] || [])]);
 

@@ -1,9 +1,9 @@
 // Checks the archive's facts: names match up, and nothing is told before a fan has read far enough.
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
-const code = ['progress', 'tribes', 'dragons', 'catalogue', 'details', 'stories', 'relations', 'scenes', 'timeline', 'aquatic', 'ui', 'links'].map((f) => fs.readFileSync(path.join(__dirname, '../src/js', f + '.js'), 'utf8')).join('\n');
+const code = ['progress', 'tribes', 'dragons', 'catalogue', 'details', 'stories', 'relations', 'scenes', 'timeline', 'aquatic', 'scrolls', 'ui', 'links'].map((f) => fs.readFileSync(path.join(__dirname, '../src/js', f + '.js'), 'utf8')).join('\n');
 const kept = {}, localStorage = { getItem: (k) => kept[k] ?? null, setItem: (k, v) => { kept[k] = String(v); } };
-const A = new Function('localStorage', 'addEventListener', 'document', code + '\nreturn { Progress, ExtraBooks, Links, DRAGONS, STORIES, DETAILS, PLACES, THINGS, EVENTS, PEOPLE, MAGIC, KINDS, EXTRAS, pageFor, TRIBES, RELATIONS, SCENES, TRIBE_STORY, MOMENTS, TIME_FACTS, ERAS, KIN, BOOKS, AQUATIC };')(localStorage, () => {}, {});
-const lists = { PLACES: A.PLACES, THINGS: A.THINGS, EVENTS: A.EVENTS, PEOPLE: A.PEOPLE, MAGIC: A.MAGIC }, all = Object.values(lists).flat(), letters = A.EXTRAS.map(([l]) => l);
+const A = new Function('localStorage', 'addEventListener', 'document', code + '\nreturn { Progress, ExtraBooks, Links, DRAGONS, STORIES, DETAILS, PLACES, THINGS, EVENTS, PEOPLE, MAGIC, KINDS, EXTRAS, pageFor, TRIBES, RELATIONS, SCENES, TRIBE_STORY, MOMENTS, TIME_FACTS, ERAS, KIN, BOOKS, AQUATIC, flashFrames, SCROLLS, MAPS, SHELF_ALSO };')(localStorage, () => {}, {});
+const lists = { PLACES: A.PLACES, THINGS: A.THINGS, EVENTS: A.EVENTS, PEOPLE: A.PEOPLE, MAGIC: A.MAGIC, SCROLLS: A.SCROLLS, MAPS: A.MAPS }, all = Object.values(lists).flat(), letters = A.EXTRAS.map(([l]) => l);
 const gate = (g) => (Number.isInteger(g) && g >= 0 && g <= 16) || letters.includes(g);
 const asFan = (read, extra) => { A.Progress.set(read); kept['talons-united-extra-books'] = JSON.stringify(extra); return A.Links; };
 
@@ -30,7 +30,7 @@ test('nothing names a dragon, place or thing from a later book', () => {
     const plain = new RegExp([...known].filter((n) => n.includes(' ')).sort((x, y) => y.length - x.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') || '$^', 'g');
     for (const [, words] of loose) for (const [name] of hidden.length ? words.replace(plain, '').matchAll(find) : []) if (!EARLY.has(name)) leaks.add(`after ${read}${extra}, a step or moment gives away ${name}: ${words}`);
     for (const e of seen) for (const [, list] of A.Links.kin(e)) for (const k of list) for (const [name] of hidden.length && typeof k.gate === 'number' ? k.note.matchAll(find) : []) if (!EARLY.has(name)) leaks.add(`after ${read}${extra}, ${e.name} and ${k.e.name} give away ${name}: ${k.note}`);
-    for (const e of seen) for (const words of [A.STORIES[e.name]?.looks || '', e.x.note || '', e.x.when || '', e.kind === 'magic' && typeof (e.x.byFrom ?? 0) === 'number' ? A.Links.maker(e.x) : '', ...e.lines.filter((l) => typeof l[0] === 'number').map((l) => l[1])]) for (const [name] of hidden.length ? words.matchAll(find) : []) if (!EARLY.has(name)) leaks.add(`after ${read}${extra}, ${e.name} gives away ${name}: ${words}`);
+    for (const e of seen) for (const words of [A.STORIES[e.name]?.looks || '', e.x.note || '', e.x.when || '', e.x.by && typeof (e.x.byFrom ?? (e.x.extra || 0)) === 'number' ? A.Links.maker(e.x) : '', ...e.lines.filter((l) => typeof l[0] === 'number').map((l) => l[1])]) for (const [name] of hidden.length ? words.matchAll(find) : []) if (!EARLY.has(name)) leaks.add(`after ${read}${extra}, ${e.name} gives away ${name}: ${words}`);
   }
   assert.deepEqual([...leaks], []);
 });
@@ -72,5 +72,13 @@ test('feelings and reasons wait for their own book', () => {
 });
 test('every Aquatic sign has its pictures, and flashes slowly enough to be safe', () => {
   const art = (f) => assert.ok(fs.existsSync(path.join(__dirname, '../src/art/aquatic-' + f)), f); art('off.webp');
-  for (const s of A.AQUATIC) { assert.ok(gate(s.read) && s.say && s.how && (s.lit || s.claws), s.say); if (s.lit) { art(s.lit + '.webp'); assert.ok(s.times >= 1 && s.times <= 3, s.say); } if (s.claws) art(s.claws + '.svg'); }
+  for (const s of A.AQUATIC) { assert.ok(gate(s.read) && s.say && s.how && (s.lit || s.claws), s.say); if (s.lit) { art(s.lit + '.webp'); 
+    const { frames, duration } = A.flashFrames(s), lit = frames.filter((f, i) => i && f.opacity === 1 && frames[i - 1].opacity === 0).map((f) => f.offset * duration);
+    assert.equal(lit.length, s.times + 1, s.say); for (let i = 1; i < lit.length; i++) assert.ok(lit[i] - lit[i - 1] >= 400, s.say + ' flashes too fast'); assert.ok(frames.every((f, i) => f.offset >= 0 && f.offset <= 1 && (!i || f.offset > frames[i - 1].offset)), s.say); } if (s.claws) art(s.claws + '.svg'); }
+});
+test('scrolls and maps lead to real pages, and the later tribes wait', () => {
+  asFan(16, 'dswg'); for (const [kind, name] of Object.values(A.SHELF_ALSO).flat()) assert.ok(A.Links.get(kind, name), name);
+  const has = (read, extra, kind, name) => !!asFan(read, extra).get(kind, name);
+  assert.ok(!has(10, 'dswg', 'map', 'The map of Pantala') && has(11, '', 'map', 'The map of Pantala'));
+  assert.ok(!has(14, 'g', 'scroll', 'The Legend of the Hive') && has(15, 'g', 'scroll', 'The Legend of the Hive') && !has(16, '', 'scroll', 'The Legend of the Hive'));
 });

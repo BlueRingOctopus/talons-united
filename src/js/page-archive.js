@@ -1,7 +1,7 @@
 // The archive: look up books, dragons, places and things. Everything here follows how far the fan has read.
 // The address picks the view, such as archive.html?look=dragons, archive.html?book=3 or archive.html?dragon=Clay, so every view can be linked to.
 {
-  const SHELVES = [['books', 'Books'], ['dragons', 'Dragons'], ['people', 'Humans'], ['places', 'Places'], ['events', 'Events'], ['time', 'Timeline'], ['things', 'Things and words'], ['magic', 'Animus-touched objects']], STEP = 30;
+  const SHELVES = [['books', 'Books'], ['dragons', 'Dragons'], ['people', 'Humans'], ['places', 'Places'], ['events', 'Events'], ['time', 'Timeline'], ['things', 'Things and words'], ['magic', 'Animus-touched objects'], ['scrolls', 'Scrolls'], ['maps', 'Maps']], STEP = 30;
   const asked = new URLSearchParams(location.search), book = Number(asked.get('book'));
   const S = { book: Number.isInteger(book) && book >= 1 && book <= BOOKS.length ? book : 0, look: SHELVES.some(([id]) => id === asked.get('look')) ? asked.get('look') : '',
     typed: (asked.get('q') || '').slice(0, 60), tribe: asked.get('tribe') || '', show: STEP };
@@ -66,7 +66,7 @@
     tribes: () => Object.entries(TRIBES).filter(([id]) => canSee(id)).map(([id, t]) => ({ name: t.name, text: ['tribe', t.home, t.intro, powers(t)].join(' '), card: () => h('div.entry', null, h('h3', null, h('a', { href: tribePage(id) }, t.name)), h('span.kind', null, 'Tribe'), h('span', null, t.intro)) })),
     dragons: () => dragons().filter(inTribe).map((d) => ({ name: d.n, also: knows(d)('t') + (d.n === 'Moonwatcher' ? ' Moon' : ''), text: 'dragon ' + (d.g === '?' ? '' : d.g) + ' ' + dragonFacts(d).join(' ') + ' ' + life(d), card: () => dragonCard(d) })),
     time: () => moments().filter(([, when]) => typeof when !== 'number').map(([, when, , words]) => ({ name: when, text: 'timeline when ' + words, card: () => h('div.entry', null, h('h3', null, h('a', { href: link('time') }, when)), h('span.kind', null, 'Timeline'), h('span', null, Links.text(words))) })),
-    people: shelfOf('person'), places: shelfOf('place'), events: shelfOf('event'), things: shelfOf('thing'), magic: shelfOf('magic'),
+    people: shelfOf('person'), places: shelfOf('place'), events: shelfOf('event'), things: shelfOf('thing'), magic: shelfOf('magic'), scrolls: shelfOf('scroll'), maps: shelfOf('map'),
   };
   const inTribe = (d) => !tribe() || knows(d)('t').includes(TRIBES[tribe()].one.replace('Wing', ''));
   const answers = () => searchIn((S.look ? [S.look] : Object.keys(INDEX)).flatMap((k) => INDEX[k]()), typed());
@@ -90,6 +90,14 @@
       return [under('All the dragons'), list.length > 0 && h('p', null, h('strong', null, howMany(list) + '. '), 'Pick one to see everything we know about them.'), list.length ? some(list, dragonCard) : h('p.say', null, 'Finish your first book, then come back and meet the dragons.')];
     }
     const kind = Object.keys(KINDS).find((k) => KINDS[k].look === S.look), list = seen(listed(S.look));
+    if (SHELF_ALSO[S.look] && list.length) {
+      const also = SHELF_ALSO[S.look].filter(([k, name]) => Links.get(k, name)).map(([k, name]) => entry(Links.get(k, name).x, k, true)), named = list.filter((x) => !x.unnamed), rest = list.filter((x) => x.unnamed);
+      return [h('p.lead', null, S.look === 'scrolls' ? 'Dragons write on scrolls. These are the ones that fans have found in the books.' : 'The maps at the front of the books, and the maps that are part of the story.'),
+        h('p', null, h('strong', null, list.length + (S.look === 'scrolls' ? ' scrolls so far. ' : ' maps so far. ')), 'More show up as you read more books.'),
+        named.length > 0 && section(S.look === 'scrolls' ? 'Scrolls with a name' : 'All the maps', grid(named.map((x) => entry(x, kind)))),
+        rest.length > 0 && section('Scrolls without a name', h('p', null, 'The books tell us about these, but not what they are called.'), grid(rest.map((x) => entry(x, kind)))),
+        also.length > 0 && section('See these too', grid(also))];
+    }
     return [S.look === 'magic' && h('p.lead', null, 'An animus dragon can put a spell on almost anything. These are the objects they touched, and what the spells do.'), under('The list'),
       list.length ? grid(list.map((x) => entry(x, kind))) : h('p.say', null, 'Nothing here yet. More shows up as you finish books, or tick an extra book below.')];
   }
@@ -102,6 +110,8 @@
     [link('time'), 'Timeline', 'The dragon world in order, from before the Scorching.', 'scene-oasis.webp', '#3b2a4a', '#f2b98a'],
     [link('magic'), 'Animus-touched objects', 'Everything an animus dragon put a spell on.', 'head-night.webp', '#1c1342', '#b9a6ee'],
     [link('things'), 'Things and words', 'Prophecies, plants and dragon words.', 'head-mud.webp', '#3f2413', '#d9b48a'],
+    [link('scrolls'), 'Scrolls', 'Every scroll that fans have found in the books.', 'tile-scroll.svg', '#5a1620', '#7a1f2b'],
+    [link('maps'), 'Maps', 'Maps of the dragon world, and who made them.', 'tile-map.svg', '#0a3538', '#0f4a4f'],
     [link('people'), 'Humans', 'The scavengers, and who they really are.', 'scene-oasis.webp', '#3d3a12', '#f3e0a0'],
   ].map(([href, name, says, art, deep, sky]) => h('a.gamecard.lift', { href, style: `--deep: ${deep}; --sky: ${sky}` }, h('img', { src: 'art/' + art, alt: '' }), h('span', null, h('span.display', null, name), h('span', null, says)))), '');
 
@@ -154,9 +164,9 @@
   }
   // The guide on the Aquatic page. Each picture stays lit, and only flashes when someone presses its button.
   const signs = () => AQUATIC.filter((s) => Links.may(s.read));
-  function flash(e, { times, fast }) {
-    const lit = e.currentTarget.closest('li').querySelector('.lit'), frames = Array.from({ length: times }, () => [{ opacity: 0 }, { opacity: 1 }, { opacity: 1 }]).flat();
-    lit.getAnimations().forEach((a) => a.cancel()); lit.animate([...frames, { opacity: 0 }, { opacity: 0 }], { duration: times * (fast ? 450 : 900) + 300, easing: 'ease-in-out' });
+  function flash(e, s) {
+    const lit = e.currentTarget.closest('li').querySelector('.lit'), { frames, duration } = flashFrames(s);
+    if (!lit.getAnimations().length) lit.animate(frames, { duration });
   }
   const art = (name, kind) => h('img' + kind, { src: 'art/aquatic-' + name, alt: '', loading: 'lazy' });
   const aquaticGuide = () => section('A guide to Aquatic', h('p', null, 'Find the words, then look at the picture to see what glows or moves. There is more to Aquatic than this. These are the signs that fans have found in the books.'),
@@ -168,7 +178,7 @@
   function thingPage(self) {
     const { x, kind } = self;
     return [h('h1', { style: 'color: var(--deep)' }, x.name), h('p.lead', null, Links.text(x.words, self)),
-      factList([['What is it?', kind === 'thing' ? 'Thing or word' : KINDS[kind].one], ['When', x.when], ['Made by', Links.maker(x) && Links.text(Links.maker(x), self)], ['First shows up in', source(x)]]),
+      factList([['What is it?', kind === 'thing' ? 'Thing or word' : KINDS[kind].one], ['When', x.when], [kind === 'scroll' ? 'Written by' : 'Made by', Links.maker(x) && Links.text(Links.maker(x), self)], ['First shows up in', source(x)]]),
       x.name === 'Aquatic' && aquaticGuide(), kind === 'person' && closeTo(self), bookByBook(self), seeAlso(self), back(KINDS[kind].look)];
   }
   // The page for an extra book.
@@ -180,7 +190,7 @@
       l && !ticked && !hidden && h('p.say', null, 'Have you read it? Tick its box below to see what is in it.'),
       ticked && storySteps(l, (title) => l !== 'w' || title === b.title),
       ticked && whatHappened((gate, title) => gate === l && (l !== 'w' || title === b.title)),
-      ticked && l !== 'w' && shelvesOf([['event', 'Big events'], ['person', 'Humans'], ['place', 'Places'], ['thing', 'Things and words'], ['magic', 'Animus-touched objects']], (list) => seen(list).filter((x) => x.extra === l)),
+      ticked && l !== 'w' && shelvesOf([['event', 'Big events'], ['person', 'Humans'], ['place', 'Places'], ['thing', 'Things and words'], ['magic', 'Animus-touched objects'], ['scroll', 'Scrolls'], ['map', 'Maps']], (list) => seen(list).filter((x) => x.extra === l)),
       met.length > 0 && section('Dragons you meet here', chips(met.map((d) => Links.get('dragon', d.n)))), back('books')];
   }
   // The name and the contents of the page for one thing. A covered page never says what it is hiding.
@@ -201,7 +211,7 @@
       !done && aboutOpen(n) && h('p.say', null, 'Finish this book to see the dragons, places and things in it.'),
       done && storySteps(n),
       done && whatHappened((gate) => gate === n),
-      shelvesOf([['event', 'Big events'], ['place', 'New places'], ['thing', 'New things and words'], ['magic', 'Animus-touched objects'], ['person', 'Humans']], here),
+      shelvesOf([['event', 'Big events'], ['place', 'New places'], ['thing', 'New things and words'], ['magic', 'Animus-touched objects'], ['scroll', 'Scrolls'], ['map', 'Maps'], ['person', 'Humans']], here),
       met.length > 0 && section('New dragons', h('ul.chips', null, met.map((d) => h('li', null, h('a', { href: pageFor('dragon', d.n) }, d.n))))),
       h('div.row', null, n > 1 && h('a.btn', { href: 'archive.html?book=' + (n - 1) }, 'Book ' + (n - 1)), n < BOOKS.length && h('a.btn', { href: 'archive.html?book=' + (n + 1) }, 'Book ' + (n + 1)), h('a.btn.white', { href: link('books') }, 'All the books'))];
   }

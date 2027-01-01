@@ -285,3 +285,4 @@ details summary { display: inline-flex; align-items: center; min-height: 44px; f
 }
 @media (max-width: 500px) { .top { gap: 8px 10px; } .brand { font-size: 24px; gap: 8px; } .brand img { width: 64px; height: 42px; } .top .btn { padding: 4px 13px; font-size: 16px; } .top nav { gap: 0; justify-content: space-between; font-size: clamp(13px, 3.55vw, 16px); } .pick { font-size: 14px; } .picks { gap: 8px; } .gamecard .display { font-size: 27px; } }
 @media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .signs .btn { display: none; } }
