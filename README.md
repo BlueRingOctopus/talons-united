@@ -30,6 +30,8 @@ In the repository's **Settings > Pages**, set **Source** to **GitHub Actions**. 
 - **Change a tribe's words or colors:** the words are in `js/tribes.js`, and the colors are in `js/tribes.js` and at the top of `css/site.css`.
 - **Spoilers:** `js/progress.js` remembers the last book finished. SilkWings, HiveWings and LeafWings stay hidden until book 11.
 
+The designs, including pages that aren't built yet, are in `docs/designs`.
+
 Each page has its own script, named `js/page-….js`. Shared helpers are in `js/ui.js`.
 
 Please keep real names and other personal details out of this repository.

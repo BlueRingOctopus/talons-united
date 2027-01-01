@@ -1,0 +1,27 @@
+# Designs
+
+The latest designs for Talons United, kept beside the code. Nothing in `docs` goes online with the site, but **this repository is public**, so anyone can read it.
+
+| Folder | What's in it |
+| --- | --- |
+| `site-look/` | Mockups of every page for computer and phone, with the artwork and the scripts that make them |
+| `activities/` | Mockups of connections, Dragonle and tribe sudoku, with the dragon facts in `dragons.json` |
+| `dragon-maker/` | The working dragon maker, newer than the one in `src`. `PLAN.md` explains how it works |
+
+## Reading the mockups
+The `.dc.html` files in `pages/` are canvas pages from claude.ai. Opened on their own, they show no pictures and some parts don't work, so use them for layout, words, colors and logic. Pictures appear as `/_blob/<id>`, and `images.json` says which file in `art/` each id is. Six font samples on `Fonts.dc.html` have no file here.
+
+The dragon maker runs as it is: `python3 -m http.server --directory docs/designs/dragon-maker`.
+
+## Making the mockups again
+- **Site look:** in `site-look/`, run `python3 build.py`. It writes the files in `pages/`.
+- **Activities:** in `activities/`, run `python3 tools/apply.py` after changing `dragons.json`. `tools/check.py` checks the connections puzzles.
+- **Artwork:** `site-look/painting/` holds the drawing scripts for reference. Some still point at folders on the machine that made them.
+
+## Saving a change
+1. Commit a finished round of changes, not every small tweak. Every version of a picture stays in the history.
+2. Replace the old file instead of adding a copy. Git keeps the old version.
+3. Leave out real names, email addresses and anything else personal. Write "the designer" or "the site's owner".
+4. Open a pull request.
+
+The quizzes still being checked, the early page sketches and the first test site are not here.

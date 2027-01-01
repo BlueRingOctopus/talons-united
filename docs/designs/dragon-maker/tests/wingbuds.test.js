@@ -1,0 +1,78 @@
+/* Regression test: a dragon with wingbuds can never fly or swoop. (Same rule for a dragon with ripped wings or no wings.)
+   Run it after any change to the dragon maker:   node tests/wingbuds.test.js
+   It needs nothing but Node. It uses the real tribes.js, names.js, engine.js and app.js, with a pretend page around them,
+   and presses the real buttons. It stops with an error if the rule is ever broken. */
+'use strict';
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert'),{test}=require('node:test');
+const ROOT=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
+const ENGINE=require(path.join(ROOT,'engine.js')),TRIBES=require(path.join(ROOT,'tribes.js'));
+const AIR=['fly','swoop'],AGES=['hatchling','dragonet','grown','elder'],YOUNG=['hatchling','dragonet'],POSES=Object.keys(ENGINE.POSES);
+// written out here on purpose, not borrowed from engine.js, so a change there can't quietly change the test
+const cannotFly=s=>(s.wings==='butterfly'&&YOUNG.includes(s.age))||s.wingState==='none'||s.wingState==='ripped';
+
+/* a pretend page, just big enough for app.js */
+function open(saved={}){
+  const kept=new Map(Object.entries({'tu-maker-read':11,...saved}).map(([k,v])=>[k,JSON.stringify(v)])),els={},drawn=[];
+  const el=id=>{const on={};const e={id,dataset:{},style:{setProperty(){}},classList:{toggle(){}},hidden:false,innerHTML:'',textContent:'',scrollTop:0,open:false,isConnected:false,
+    addEventListener:(t,f)=>on[t]=f,fire:(t,ev)=>on[t](ev),querySelector:()=>el('x'),querySelectorAll:()=>[],contains:()=>false,setAttribute(){},removeAttribute(){},focus(){},scrollIntoView(){},showModal(){},close(){},
+    getBoundingClientRect:()=>({width:600,height:400}),getContext:()=>({clearRect(){},drawImage(){},fillRect(){},putImageData(){},save(){},restore(){},beginPath(){},ellipse(){},fill(){},measureText:()=>({width:9})}),toDataURL:()=>'data:image/webp;base64,AA==',toBlob(){}};return e};
+  const document={getElementById:id=>els[id]||(els[id]=el(id)),createElement:()=>el('new'),querySelector:()=>null,documentElement:el('html'),activeElement:null};
+  // the drawing worker: note what it is asked to draw, and answer at once with a tiny picture
+  class Worker{postMessage(m){drawn.push(m.spec);queueMicrotask(()=>this.onmessage({data:{id:m.id,w:1,h:1,data:new Uint8ClampedArray(4),feet:[],S:1}}))}}
+  const box={document,Worker,console,queueMicrotask,devicePixelRatio:1,CSS:{escape:x=>x},ImageData:class{},Image:class{},ResizeObserver:class{observe(){}},setTimeout:()=>0,clearTimeout(){},
+    localStorage:{getItem:k=>kept.has(k)?kept.get(k):null,setItem:(k,v)=>kept.set(k,String(v))}};box.window=box;vm.createContext(box);
+  vm.runInContext(['tribes.js','names.js','engine.js','app.js'].map(read).join('\n;\n'),box,{filename:'maker'});
+  const now=()=>JSON.parse(kept.get('tu-maker-now')),body=document.getElementById('body');
+  const check=why=>{const s=now();assert(!(cannotFly(s)&&AIR.includes(s.pose)),`${why}: a ${s.age} with ${s.wingState==='none'?'no wings':s.wingState==='ripped'?'ripped wings':'wingbuds'} is in the "${s.pose}" pose`);return s};
+  const press=(act,val='')=>{body.fire('click',{target:{closest:()=>({dataset:{act,val:String(val)}})}});return check(`after pressing ${act} ${val}`)};
+  const button=id=>{document.getElementById(id).onclick();return check(`after pressing ${id}`)};
+  const step=n=>document.getElementById('steps').fire('click',{target:{closest:()=>({dataset:{step:n}})}});
+  const poses=()=>{step(2);return[...body.innerHTML.matchAll(/data-act="pose" data-val="(\w+)"/g)].map(m=>m[1])};
+  check('when the page opens');
+  return{now,press,button,step,poses,drawn,body,check,kept,book:v=>{body.fire('change',{target:{id:'book',value:v}});return check('after changing the book')}}}
+
+test('the test itself can see butterfly wings, all ages and all poses',()=>{
+  const m=open();assert.deepStrictEqual(m.poses().sort(),[...POSES].sort());for(const p of AIR)assert(POSES.includes(p),`the "${p}" pose is gone or has a new name: update this test`);
+  m.press('set:wings','butterfly');assert.strictEqual(m.now().wings,'butterfly');for(const a of AGES){m.press('age',a);assert.strictEqual(m.now().age,a)}});
+
+test('every order of picking age, wings and pose keeps wingbuds on the ground',()=>{
+  const orders=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+  for(const age of YOUNG)for(const pose of POSES)for(const o of orders){const m=open(),does=[()=>m.press('age',age),()=>m.press('set:wings','butterfly'),()=>m.press('pose',pose)];for(const i of o)does[i]();
+    const s=m.now();assert(s.age===age&&s.wings==='butterfly');assert(!AIR.includes(s.pose))}});
+
+test('the Pose step never offers flying or swooping to wingbuds, and still does to other dragons',()=>{
+  for(const t of Object.keys(TRIBES))for(const age of AGES)for(const wings of['bat','butterfly','clear']){const m=open();m.press('tribe',t);m.press('age',age);m.press('set:wings',wings);const p=m.poses();
+    if(cannotFly(m.now()))assert(!p.some(x=>AIR.includes(x))&&p.length>0,`${age} ${t}`);else assert(AIR.every(x=>p.includes(x)),`${age} ${t} with ${wings} wings should be able to fly`)}});
+
+test('picking a SilkWing, or a mix that brings butterfly wings, lands a flying young dragon',()=>{
+  for(const age of YOUNG)for(const pose of AIR){let m=open();m.press('age',age);m.press('pose',pose);m.press('tribe','silk');assert.strictEqual(m.now().wings,'butterfly');assert(!AIR.includes(m.now().pose));
+    m=open();m.press('age',age);m.press('pose',pose);m.press('mix','1');m.press('tribe2','silk');assert.strictEqual(m.now().wings,'butterfly');m.press('swap');m.press('reset')}});
+
+test('dragons saved before the rule existed are landed when the page, the shelf or a put-away dragon opens',()=>{
+  for(const age of YOUNG)for(const pose of AIR){const old={tribe:'silk',tribe2:'',age,pose,wings:'butterfly',scene:'silk'};
+    let m=open({'tu-maker-now':old});assert.strictEqual(m.now().age,age);
+    m=open({'tu-maker-shelf':[{s:old,pic:'data:image/webp;base64,AA=='}]});m.press('open',0);assert.strictEqual(m.now().age,age);assert.strictEqual(m.now().wings,'butterfly');
+    m=open({'tu-maker-read':0,'tu-maker-aside':old});m.book(11);assert.strictEqual(m.now().tribe,'silk')}});
+
+test('Surprise me, Undo and Redo never break the rule',()=>{
+  const m=open();let seen=0;for(let i=0;i<1500;i++){m.step(i%5);m.button('surprise');if(cannotFly(m.now()))seen++;if(i%7===0){m.button('undo');m.button('undo');m.button('redo')}}
+  assert(seen>10,'Surprise me never made a dragon with wingbuds, so this test checked nothing')});
+
+test('thousands of random button presses never break the rule',()=>{
+  let q=7;const r=n=>{q=(q*48271)%2147483647;return q%n},pick=l=>l[r(l.length)],m=open(),T=Object.keys(TRIBES);
+  const moves=[()=>m.press('age',pick(AGES)),()=>m.press('pose',pick(POSES)),()=>m.press('set:wings',pick(['bat','butterfly','clear'])),()=>m.press('set:wingState',pick(['whole','whole','ripped','none'])),()=>m.press('mix',pick(['','1'])),()=>m.press('tribe',pick(T)),()=>{const t=pick(T);if(t!==m.now().tribe)m.press('tribe2',t)},()=>m.press('reset'),()=>m.button('undo'),()=>m.button('redo'),()=>m.button('surprise'),()=>m.book(pick([0,10,15,15,15]))];
+  let seen=0;for(let i=0;i<6000;i++){pick(moves)();if(cannotFly(m.now()))seen++}assert(seen>100)
+  for(const s of m.drawn)if(cannotFly(s))assert(!AIR.includes(s.pose),'the page asked for a drawing of a flying dragon that has no wings to fly with')});
+
+test('even if the page got it wrong, the drawing itself would not show wingbuds flying',()=>{
+  const f={w:120,h:84},same=(a,b)=>Buffer.compare(Buffer.from(ENGINE.drawDragon(a,f).data),Buffer.from(ENGINE.drawDragon(b,f).data))===0;
+  for(const age of YOUNG)for(const pose of AIR){const s={...TRIBES.silk,age,pose};assert.strictEqual(s.wings,'butterfly');assert(same(s,{...s,pose:'stand'}),`${age} ${pose}`)}
+  const g={...TRIBES.silk,age:'grown'};assert(!same({...g,pose:'fly'},{...g,pose:'stand'}),'a grown-up with butterfly wings should still fly')});
+
+test('a dragon with ripped wings or no wings stays on the ground too',()=>{
+  for(const hurt of['ripped','none'])for(const wings of['bat','butterfly','clear'])for(const age of AGES)for(const pose of AIR){const m=open();m.press('age',age);m.press('set:wings',wings);m.press('pose',pose);m.press('set:wingState',hurt);assert(!AIR.includes(m.now().pose));assert(!m.poses().some(x=>AIR.includes(x)))}});
+
+test('the drawing itself keeps ripped and missing wings on the ground, and they mend when the wings are whole again',()=>{
+  const f={w:120,h:84},same=(a,b)=>Buffer.compare(Buffer.from(ENGINE.drawDragon(a,f).data),Buffer.from(ENGINE.drawDragon(b,f).data))===0;
+  for(const wingState of['ripped','none'])for(const pose of AIR){const s={...TRIBES.sky,age:'grown',wingState,pose};assert(same(s,{...s,pose:'stand'}),`${wingState} ${pose}`)}
+  const m=open();m.press('set:wingState','ripped');m.press('set:wingState','whole');assert(AIR.every(p=>m.poses().includes(p)))});

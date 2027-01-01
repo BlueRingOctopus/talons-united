@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Activities</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Almendra:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+.tu a{color:inherit;text-underline-offset:4px}.tu a:hover{text-decoration-thickness:3px}@media (max-width:600px){.tu .rp{right:-66px !important}}.tu .two{display:flex;flex-wrap:wrap;gap:36px 64px;align-items:center}
+.tu a:focus-visible,.tu button:focus-visible,.tu input:focus-visible,.tu textarea:focus-visible{outline:4px solid #fff;box-shadow:0 0 0 7px #1a0d14}
+.tu button{font:inherit;cursor:pointer}
+.tu .press{transition:transform .15s}.tu .press:hover{transform:translateY(-3px)}
+.tu .heads{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}
+.tu .nm{font-size:16px}.tu .hero{min-height:720px}.tu .heroart{position:absolute;right:-2%;top:92px;width:min(63%,980px)}.tu .brand{font-size:34px}.tu .tag{font-size:15px;padding:6px 12px}.tu nav{gap:0 16px;font-size:17px}
+@media(max-width:820px){
+.tu .heads{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px}
+.tu .nm{font-size:13px;letter-spacing:-.35px}.tu .hero{min-height:max(800px,calc(440px + 80vw))}.tu .heroart{top:auto;bottom:30px;right:-7%;width:108%}
+.tu nav{order:4;width:100%;gap:0 22px;font-size:16px}.tu header .brand{font-size:28px;order:1}.tu .signin{order:2}.tu .tag{order:3;margin-right:auto}.tu .tag{font-size:13px;padding:5px 9px}
+}
+@media(prefers-reduced-motion:reduce){.tu .press{transition:none}}
+
+.tu nav{gap:0 12px;font-size:16.5px}.tu .brand{font-size:30px}.tu .top{min-height:500px;align-items:center}.tu .hang{position:absolute;right:max(-20px,calc(50vw - 660px));top:0;width:min(46%,560px)}
+@media(min-width:821px) and (max-width:1270px){.tu nav{gap:0 9px;font-size:15.5px}.tu header .brand{font-size:26px}.tu header .brand img{width:82px !important;height:54px !important}.tu header{gap:10px 12px !important}.tu header .signin{padding:0 14px !important}}
+@media(max-width:820px){.tu .hang{width:300px;right:-34px}.tu .top{min-height:590px;align-items:flex-start}.tu .words{padding-top:290px !important}.tu nav{gap:0 22px;font-size:16px}.tu .brand{font-size:28px}}
+.tu .groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.tu .words4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.tu .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tu .big{font-size:21px}.tu .mid{font-size:18px}.tu .small{font-size:16px}.tu select:focus-visible{outline:4px solid #ffd65a}
+@media(max-width:820px){.tu .groups{grid-template-columns:minmax(0,1fr)}.tu .tiles{gap:7px}.tu .big{font-size:16px}.tu .mid{font-size:14px}.tu .small{font-size:13px}}
+.tu .games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.tu .nine{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}.tu .val{font-size:16px}.tu .lbl{display:none}
+@media(max-width:1000px){.tu .nine{grid-template-columns:repeat(3,minmax(0,1fr))}.tu .top9{display:none}.tu .lbl{display:block;font-size:13px;line-height:1.3;margin-bottom:3px}}
+@media(max-width:820px){.tu .games{grid-template-columns:minmax(0,1fr);gap:16px}}
+.tu .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}.tu .shelf:empty{display:none}
+.tu .sud{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:36px;align-items:start}.tu .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;border-radius:6px 28px 6px 28px;overflow:hidden;background:#ffd65a}.tu .box9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.tu .cell .edge{position:absolute;inset:0;border-radius:3px}.tu .cell{position:relative;display:block;aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:3px;overflow:hidden;cursor:pointer}.tu .cell img{display:block;width:100%;height:100%;object-fit:cover}.tu .cell:focus-visible{outline:4px solid #0b3236;outline-offset:-4px}
+.tu .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tu .pick{min-width:0;padding:0 0 8px;border:0;border-radius:4px 20px 4px 20px;overflow:hidden;font-size:16px;font-weight:700;line-height:1.2;display:flex;flex-direction:column;align-items:stretch;gap:7px;text-align:center}.tu .pick img{display:block;width:100%;aspect-ratio:1.45;object-fit:cover;object-position:center 45%}
+@media(max-width:900px){.tu .sud{grid-template-columns:minmax(0,1fr);gap:20px}.tu .board{gap:4px;padding:4px}.tu .box9{gap:1px}}
+@media(max-width:500px){.tu .pick{font-size:14px}.tu .picks{gap:8px}}
+</style>
+</helmet>
+<div class="tu" id="top" style="font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; color: #24141c; background: #ffffff; overflow: hidden">
+<div style="color: #4a0d50; background: #8fe0c0; padding-bottom: 20px"><header style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; padding-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; width: 100%">
+<a class="brand" href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Almendra', Georgia, serif; font-weight: 700; line-height: 1"><img src="/_blob/e4d7b208617f777b993d588267294e5f" alt="" style="display: block; width: 100px; height: 66px; flex: none">Talons United</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; font-weight: 700">
+<a href="More.dc.html#books" style="line-height: 44px">Books</a><a href="Tribes.dc.html" style="line-height: 44px">Tribes</a><a href="More.dc.html#maker" style="line-height: 44px">Dragon maker</a><a href="More.dc.html#art" style="line-height: 44px">Fan art</a><a href="Stories.dc.html" style="line-height: 44px">Stories</a><a href="Boards.dc.html" style="line-height: 44px">Boards</a><a href="Main.dc.html" aria-current="page" style="line-height: 44px; text-decoration: underline; text-decoration-thickness: 3px">Activities</a>
+</nav>
+<span class="tag" style="font-weight: 700; border: 2px solid currentColor; border-radius: 4px 14px 4px 14px">Unofficial fan site</span>
+<a class="signin press" href="SignIn.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 4px 16px 4px 16px; background: #5a125f; color: #ffffff; font-weight: 700; font-size: 17px; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><circle cx="9" cy="5" r="4"></circle><path d="M1 17Q2 10 9 10Q16 10 17 17Z"></path></svg>Sign in</a>
+</header></div>
+<section class="top" style="position: relative; overflow: hidden; display: flex; background: url(/_blob/31f6374a1c2dd7a701164ea5765214c1) center bottom / cover no-repeat #cdeec0">
+<img class="hang" src="/_blob/739ab0783fa53aea78dc90ac1048760c" alt="A RainWing hanging upside down from a branch by its tail">
+<div class="words" style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; width: 100%; position: relative; padding-top: 0; padding-bottom: 110px"><div style="max-width: 520px; display: flex; flex-direction: column; gap: 18px; color: #4a0d50"><h1 style="font-family: 'Almendra', Georgia, serif; font-weight: 700; line-height: .95; margin: 0; font-size: clamp(54px, 7vw, 88px)">Things to do</h1><p style="margin: 0; font-size: 21px; line-height: 1.45; max-width: 24em">Fun activities for Wings of Fire fans.</p></div></div>
+</section>
+<section aria-label="Pick a game" style="background: #8fe0c0; padding: 28px 0"><div class="games" style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box"><sc-for list="{{games}}" as="x" hint-placeholder-count="2"><button class="press" type="button" onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="padding: 0; border: 0; text-align: left; display: flex; align-items: center; overflow: hidden; border-radius: 6px 36px 6px 36px; background: {{x.bg}}; color: #ffffff; box-shadow: {{x.ring}}"><img src="{{x.img}}" alt="" style="display: block; width: 38%; height: 100%; min-height: 110px; object-fit: cover; object-position: center 30%; background: {{x.sky}}"><span style="padding: 14px 18px; min-width: 0; font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.1">{{x.name}}</span></button></sc-for></div></section>
+<sc-if value="{{isConnections}}" hint-placeholder-val="{{ true }}"><section aria-label="Find the connections" style="background: #5a125f; color: #ffffff; padding: 56px 0 64px"><div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-end; justify-content: space-between"><h2 style="font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; line-height: .95; font-size: clamp(42px, 5vw, 60px)">Find the connections</h2>
+<div role="group" aria-label="Make or play" style="display: flex; gap: 10px"><button class="press" type="button" onClick="{{toMake}}" aria-pressed="{{making}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: {{makeBg}}; color: {{makeInk}}; box-shadow: inset 0 0 0 3px #ffd65a">Make it</button><button class="press" type="button" onClick="{{toPlay}}" aria-pressed="{{playing}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: {{playBg}}; color: {{playInk}}; box-shadow: inset 0 0 0 3px #ffd65a">Play it</button></div></div>
+<div role="group" aria-label="Our puzzles" style="display: flex; flex-direction: column; gap: 16px; padding: 28px clamp(18px, 3vw, 32px) 32px; border-radius: 6px 40px 6px 40px; background: #3a0b3f"><h3 style="font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; font-size: 34px; line-height: 1.1">Our puzzles</h3>
+<label style="font-size: 18px; font-weight: 700; line-height: 1.7">What's the last book you finished?<select value="{{d.read}}" onChange="{{d.setRead}}" style="display: block; width: 100%; max-width: 360px; min-height: 52px; padding: 0 14px; border: 0; border-radius: 4px 14px 4px 14px; background: #ffffff; color: #24141c; font: inherit; font-size: 18px"><sc-for list="{{d.books}}" as="k" hint-placeholder-count="18"><option value="{{k.v}}">{{k.t}}</option></sc-for></select></label>
+<sc-if value="{{oursNote}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 19px; line-height: 1.45">{{oursNote}}</p></sc-if>
+<div class="shelf"><sc-for list="{{ours}}" as="z" hint-placeholder-count="0"><div style="min-width: 0; padding: 18px 20px; border-radius: 6px 28px 6px 28px; background: #ffd65a; color: #3a0b3f; display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><div style="font-size: 21px; font-weight: 700; line-height: 1.25">{{z.title}}</div><div style="font-size: 17px; line-height: 1.4">{{z.about}}</div><button class="press" type="button" onClick="{{z.play}}" aria-label="{{z.playLabel}}" aria-pressed="{{z.on}}" style="min-height: 44px; padding: 0 22px; border: 0; border-radius: 4px 16px 4px 16px; font-weight: 700; font-size: 17px; background: #5a125f; color: #ffffff">Play</button></div></sc-for></div></div>
+<sc-if value="{{making}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 40em">Make four groups. Each group has four words that go together. Fans will see all 16 words mixed up and try to find your groups.</p>
+<div class="groups"><sc-for list="{{groups}}" as="g" hint-placeholder-count="4"><fieldset style="margin: 0; border: 0; min-width: 0; padding: 22px; box-sizing: border-box; border-radius: 6px 36px 6px 36px; background: {{g.bg}}; color: #3a0b3f"><legend style="float: left; width: 100%; padding: 0 0 12px; margin: 0; font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; font-size: 30px; line-height: 1.1">{{g.title}}</legend>
+<label style="display: block; clear: both; font-size: 16px; font-weight: 700; line-height: 1.6">What goes together?<input type="text" maxlength="50" value="{{g.name}}" onChange="{{g.setName}}" style="display: block; width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 14px; border: 2px solid #3a0b3f; border-radius: 4px 14px 4px 14px; background: #ffffff; color: #24141c; font: inherit; font-weight: 400; font-size: 18px"></label>
+<div class="words4"><sc-for list="{{g.words}}" as="w" hint-placeholder-count="4"><label style="display: block; font-size: 16px; font-weight: 700; line-height: 1.6">{{w.label}}<input type="text" maxlength="20" value="{{w.val}}" onChange="{{w.set}}" style="display: block; width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 12px; border: 2px solid #3a0b3f; border-radius: 4px 14px 4px 14px; background: #ffffff; color: #24141c; font: inherit; font-weight: 400; font-size: 18px"></label></sc-for></div></fieldset></sc-for></div>
+<label style="font-size: 18px; font-weight: 700; line-height: 1.7">What's your puzzle called?<input type="text" maxlength="30" value="{{title}}" onChange="{{setTitle}}" style="display: block; width: 100%; max-width: 360px; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 2px solid #ffffff; border-radius: 4px 14px 4px 14px; background: #ffffff; color: #24141c; font: inherit; font-weight: 400; font-size: 18px"></label>
+<label style="font-size: 18px; font-weight: 700; line-height: 1.7">Which book should fans finish before they play?<select value="{{book}}" onChange="{{setBook}}" style="display: block; width: 100%; max-width: 360px; min-height: 52px; padding: 0 14px; border: 2px solid #ffffff; border-radius: 4px 14px 4px 14px; background: #ffffff; color: #24141c; font: inherit; font-size: 18px"><sc-for list="{{books}}" as="k" hint-placeholder-count="17"><option value="{{k.v}}">{{k.t}}</option></sc-for></select></label>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center"><button class="press" type="button" onClick="{{toPlay}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffd65a; color: #3a0b3f">Play my puzzle</button><button class="press" type="button" onClick="{{keep}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #8fe0c0; color: #3a0b3f">Save my puzzle</button><button class="press" type="button" onClick="{{fresh}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffffff; color: #3a0b3f">Start a new one</button><p aria-live="polite" style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.4">{{need}}</p></div>
+</div></sc-if>
+<sc-if value="{{notReady}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start; padding: 32px; border-radius: 6px 40px 6px 40px; background: #3a0b3f"><p style="margin: 0; font-size: 22px; line-height: 1.45; font-weight: 700">{{need}}</p><div style="display: flex; flex-wrap: wrap; gap: 14px"><button class="press" type="button" onClick="{{toMake}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffd65a; color: #3a0b3f">Put in my words</button><button class="press" type="button" onClick="{{practice}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #8fe0c0; color: #3a0b3f">Try a pretend one</button></div></div></sc-if>
+<sc-if value="{{ready}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 860px; margin: 0 auto">
+<p style="margin: 0; font-size: 19px; line-height: 1.5">{{intro}}</p>
+<sc-for list="{{solved}}" as="g" hint-placeholder-count="0"><div style="padding: 16px 20px; border-radius: 6px 30px 6px 30px; background: {{g.bg}}; color: #3a0b3f; text-align: center"><div style="font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; font-size: 28px; line-height: 1.15; overflow-wrap: anywhere">{{g.name}}</div><div style="font-size: 18px; line-height: 1.5; overflow-wrap: anywhere">{{g.list}}</div></div></sc-for>
+<div class="tiles"><sc-for list="{{tiles}}" as="x" hint-placeholder-count="16"><button class="press" type="button" onClick="{{x.tap}}" aria-pressed="{{x.on}}" style="min-height: 84px; min-width: 0; padding: 6px 4px; border: 0; border-radius: 6px 24px 6px 24px; background: {{x.bg}}; color: {{x.ink}}; box-shadow: {{x.ring}}; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere"><span class="{{x.size}}">{{x.word}}</span></button></sc-for></div>
+<p aria-live="polite" style="margin: 0; font-size: 22px; line-height: 1.4; font-weight: 700; min-height: 31px">{{status}}</p>
+<sc-if value="{{going}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><button class="press" type="button" onClick="{{check}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffd65a; color: #3a0b3f">Check my four</button><button class="press" type="button" onClick="{{shuffle}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #8fe0c0; color: #3a0b3f">Mix them up</button><button class="press" type="button" onClick="{{clear}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffffff; color: #3a0b3f">Clear</button><span style="font-size: 18px; font-weight: 700">{{left}}</span></div></sc-if>
+<sc-if value="{{over}}" hint-placeholder-val="{{ false }}"><button class="press" type="button" onClick="{{again}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffd65a; color: #3a0b3f; align-self: flex-start">Play again</button></sc-if>
+</div></sc-if>
+<div role="group" aria-label="Saved puzzles" style="display: flex; flex-direction: column; gap: 16px; padding: 28px clamp(18px, 3vw, 32px) 32px; border-radius: 6px 40px 6px 40px; background: #3a0b3f"><h3 style="font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; font-size: 34px; line-height: 1.1">Saved puzzles</h3>
+<p aria-live="polite" style="margin: 0; font-size: 18px; line-height: 1.5">{{shelfNote}}</p>
+<div class="shelf"><sc-for list="{{shelf}}" as="z" hint-placeholder-count="0"><div style="min-width: 0; padding: 18px 20px; border-radius: 6px 28px 6px 28px; background: #f3e6f5; color: #3a0b3f; display: flex; flex-direction: column; gap: 12px"><div style="font-size: 21px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere">{{z.title}}</div><div style="font-size: 17px; line-height: 1.4">{{z.about}}</div><div style="display: flex; flex-wrap: wrap; gap: 10px"><button class="press" type="button" onClick="{{z.play}}" aria-label="{{z.playLabel}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 4px 16px 4px 16px; font-weight: 700; font-size: 17px; background: #5a125f; color: #ffffff">Play</button><button class="press" type="button" onClick="{{z.edit}}" aria-label="{{z.editLabel}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 4px 16px 4px 16px; font-weight: 700; font-size: 17px; background: #8fe0c0; color: #3a0b3f">Change</button><button class="press" type="button" onClick="{{z.drop}}" aria-label="{{z.dropLabel}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 4px 16px 4px 16px; font-weight: 700; font-size: 17px; background: #ffffff; color: #3a0b3f">{{z.dropText}}</button></div></div></sc-for></div></div>
+</div></section></sc-if>
+<sc-if value="{{isDragonle}}" hint-placeholder-val="{{ false }}"><section aria-label="Dragonle" style="background: #1c1342; color: #ffffff; padding: 56px 0 64px"><div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<h2 style="font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; line-height: .95; font-size: clamp(46px, 6vw, 72px)">Dragonle</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 38em">Guess the secret dragon. Type a name and see what matches. Green means yes. An arrow points to an earlier or later book. A question mark means we haven't found out yet.</p>
+<label style="font-size: 18px; font-weight: 700; line-height: 1.7">What's the last book you finished?<select value="{{d.read}}" onChange="{{d.setRead}}" style="display: block; width: 100%; max-width: 360px; min-height: 52px; padding: 0 14px; border: 0; border-radius: 4px 14px 4px 14px; background: #ffffff; color: #24141c; font: inherit; font-size: 18px"><sc-for list="{{d.books}}" as="k" hint-placeholder-count="18"><option value="{{k.v}}">{{k.t}}</option></sc-for></select></label>
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0"><legend style="padding: 0; margin: 0 0 4px; font-size: 18px; font-weight: 700; line-height: 1.7">Have you read any of these too?</legend><div style="display: flex; flex-wrap: wrap; gap: 4px 32px"><sc-for list="{{d.extras}}" as="x" hint-placeholder-count="4"><label style="display: flex; gap: 12px; align-items: center; min-height: 44px; font-size: 18px; line-height: 1.4"><input type="checkbox" checked="{{x.on}}" onChange="{{x.go}}" style="width: 26px; height: 26px; margin: 0; flex: none; accent-color: #5fcf8a">{{x.name}}</label></sc-for></div></fieldset>
+<sc-if value="{{d.wait}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.45">{{d.wait}}</p></sc-if>
+<sc-if value="{{d.open}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 24px">
+<sc-if value="{{d.going}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 14px"><form onSubmit="{{d.send}}" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end"><label style="flex: 1 1 260px; max-width: 460px; font-size: 18px; font-weight: 700; line-height: 1.7">Type a dragon's name<input type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="24" value="{{d.typed}}" onChange="{{d.type}}" style="display: block; width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 16px; border: 0; border-radius: 4px 14px 4px 14px; background: #ffffff; color: #24141c; font: inherit; font-weight: 400; font-size: 20px"></label><button class="press" type="submit" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffd65a; color: #1c1342">Guess</button><button class="press" type="button" onClick="{{d.show}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #3a3068; color: #ffffff">Tell me the answer</button></form>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{d.names}}" as="n" hint-placeholder-count="0"><button class="press" type="button" onClick="{{n.go}}" style="min-height: 44px; padding: 0 18px; border: 2px solid #cfc7f5; border-radius: 4px 16px 4px 16px; background: #1c1342; color: #ffffff; font-size: 18px; font-weight: 700">{{n.name}}</button></sc-for></div></div></sc-if>
+<p aria-live="polite" style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.4">{{d.note}}</p>
+<sc-if value="{{d.canSend}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center"><button class="press" type="button" onClick="{{d.sendName}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #8fe0c0; color: #1c1342">Send us this name</button><span style="font-size: 18px; line-height: 1.45">Is it a real dragon from the books? Send it in and we'll check. Dragon names only, please.</span></div></sc-if>
+<sc-if value="{{d.over}}" hint-placeholder-val="{{ false }}"><button class="press" type="button" onClick="{{d.again}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffd65a; color: #1c1342; align-self: flex-start">New dragon</button></sc-if>
+<sc-if value="{{d.any}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 14px"><div class="nine top9" aria-hidden="true"><sc-for list="{{d.heads}}" as="h" hint-placeholder-count="9"><span style="font-size: 15px; font-weight: 700; text-align: center; color: #cfc7f5">{{h}}</span></sc-for></div>
+<sc-for list="{{d.rows}}" as="r" hint-placeholder-count="0"><div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; line-height: 1.3">{{r.name}}</h3><div class="nine"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="9"><div role="img" aria-label="{{c.label}}" style="position: relative; min-width: 0; min-height: 92px; box-sizing: border-box; padding: 20px 4px 10px; border-radius: 6px 20px 6px 20px; background: {{c.bg}}; box-shadow: {{c.line}}; color: {{c.ink}}; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; top: 8px; right: 10px"><path d="{{c.icon}}"></path></svg><span class="lbl">{{c.head}}</span><span class="val" style="font-weight: 700; line-height: 1.2">{{c.text}}</span><sc-if value="{{c.arrow}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{c.arrow}}"></path></svg></sc-if></div></sc-for></div><sc-if value="{{r.extraNote}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 18px; line-height: 1.45; color: #ffd65a">{{r.extraNote}}</p></sc-if></div></sc-for></div></sc-if>
+</div></sc-if>
+</div></section></sc-if>
+<sc-if value="{{isSudoku}}" hint-placeholder-val="{{ false }}"><section aria-label="Tribe sudoku" style="background: #0b4a4f; color: #ffffff; padding: 56px 0 64px"><div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<h2 style="font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; line-height: .95; font-size: clamp(46px, 6vw, 72px)">Tribe sudoku</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 40em">{{u.intro}} Every row, every column and every box of nine needs each one exactly once.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: flex-end"><label style="flex: 0 1 300px; font-size: 18px; font-weight: 700; line-height: 1.7">What's the last book you finished?<select value="{{d.read}}" onChange="{{d.setRead}}" style="display: block; width: 100%; min-height: 52px; padding: 0 14px; border: 0; border-radius: 4px 14px 4px 14px; background: #ffffff; color: #24141c; font: inherit; font-size: 18px"><sc-for list="{{d.books}}" as="k" hint-placeholder-count="18"><option value="{{k.v}}">{{k.t}}</option></sc-for></select></label>
+<div role="group" aria-label="Start a new puzzle" style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{u.levels}}" as="l" hint-placeholder-count="3"><button class="press" type="button" onClick="{{l.go}}" aria-pressed="{{l.on}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: {{l.bg}}; color: {{l.ink}}; box-shadow: inset 0 0 0 3px #ffd65a">{{l.name}}</button></sc-for></div></div>
+<div class="sud"><div class="board"><sc-for list="{{u.boxes}}" as="b" hint-placeholder-count="9"><div class="box9"><sc-for list="{{b.cells}}" as="c" hint-placeholder-count="9"><button class="cell" type="button" onClick="{{c.tap}}" aria-label="{{c.label}}" aria-pressed="{{c.on}}" style="background: {{c.bg}}"><sc-if value="{{c.img}}" hint-placeholder-val="{{ false }}"><img src="{{c.img}}" alt=""></sc-if><span class="edge" style="box-shadow: {{c.ring}}"></span></button></sc-for></div></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 18px; min-width: 0"><p aria-live="polite" style="margin: 0; min-height: 60px; font-size: 21px; font-weight: 700; line-height: 1.4">{{u.note}}</p>
+<div class="picks" role="group" aria-label="Pick a tribe"><sc-for list="{{u.picks}}" as="t" hint-placeholder-count="9"><button class="press pick" type="button" onClick="{{t.go}}" style="background: #ffffff; color: #0b3236; opacity: {{t.dim}}"><img src="{{t.img}}" alt=""><span>{{t.name}}</span></button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><button class="press" type="button" onClick="{{u.rub}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffffff; color: #0b3236">Rub out</button><button class="press" type="button" onClick="{{u.hint}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #8fe0c0; color: #0b3236">Give me a hint</button><button class="press" type="button" onClick="{{u.check}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffd65a; color: #0b3236">Check it</button></div></div></div>
+</div></section></sc-if>
+<section style="background: #e9f9ef; padding: 64px 0"><div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center"><img src="/_blob/874b56cd8858940b4629eb69e7de9c25" alt="" style="display: block; flex: 1 1 300px; min-width: 0; max-width: 460px; aspect-ratio: 1080 / 740; object-fit: contain"><div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start"><h2 style="font-family: 'Almendra', Georgia, serif; font-weight: 700; line-height: .95; margin: 0; font-size: clamp(42px, 5vw, 60px); color: #5a125f">More to do on the site</h2><p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 34em">Make your own dragon and save the picture. Or take a quiz on the books and the tribes.</p><div style="display: flex; flex-wrap: wrap; gap: 14px"><a class="press" href="More.dc.html#maker" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #5a125f; color: #ffffff; text-decoration: none">Dragon maker</a><span style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; border: 3px solid #5a125f; color: #5a125f">Quizzes, coming later</span></div></div></div></section>
+<footer style="background: #5a125f; color: #ffffff; padding: 56px 0 48px"><div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+<div style="flex: 2 1 340px; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: center; gap: 10px; font-family: 'Almendra', Georgia, serif; font-weight: 700; font-size: 34px; line-height: 1; color: #ffffff"><img src="/_blob/b29a470a90ff497ba34df314853ee5f1" alt="" style="display: block; width: 100px; height: 66px; flex: none">Talons United</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 60ch">This site is made by fans, for fans. It is not run or approved by Tui T. Sutherland or Scholastic. Wings of Fire belongs to them. All the dragons and words here are our own.</p></div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; font-size: 17px; font-weight: 700"><a href="#top" style="line-height: 44px">For grown-ups</a><a href="#top" style="line-height: 44px">Our rules</a><a href="#top" style="line-height: 44px">How we keep you safe</a><a href="Feedback.dc.html" style="line-height: 44px">Tell us what you think</a></div>
+</div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start": {"editor": "enum", "options": ["make", "play", "pretend", "ours", "dragonle", "dragonle-played", "sudoku"], "default": "make", "tsType": "string"}, "$preview": {"width": 1280, "height": 3210}}'>
+// Dragon facts for Dragonle. n name, t tribe, c continent, g gender, s status (a number is the book where they die), b first book, a debut, r role, y royal, p powers.
+// k is the book a fan must finish before the dragon shows up, x says which extra books it needs (d Darkstalker, s Dragonslayer, w the Winglets, g A Guide to the Dragon World, all four if nobody knows where it comes from), l is what a fan knows before a surprise book, note is a line shown under the dragon's row. ? means nobody has checked it yet.
+const DRAGONS = [{"n":"Clay","t":"MudWing","g":"male","r":"protagonist","y":"No","p":"Fireproof","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia"},
+{"n":"Crane","t":"MudWing","g":"female","r":"minor","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":1,"c":"Pyrrhia"},
+{"n":"Asha","t":"MudWing","g":"female","r":"minor","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":"dead","c":"Pyrrhia"},
+{"n":"Cattail","t":"MudWing","g":"female","r":"minor","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia"},
+{"n":"Crocodile","t":"MudWing","g":"female","r":"supporting","y":"No","p":"None","b":2,"a":"Arc 1","k":2,"s":2,"c":"Pyrrhia"},
+{"n":"Gharial","t":"MudWing","g":"male","r":"minor","y":"No","p":"None","b":14,"a":"Arc 3","k":14,"s":"alive","c":"Pyrrhia"},
+{"n":"Marsh","t":"MudWing","g":"male","r":"minor","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia"},
+{"n":"Mayfly","t":"MudWing","g":"female","r":"minor","y":"No","p":"None","b":7,"a":"Arc 2","k":7,"s":"alive","c":"Pyrrhia"},
+{"n":"Newt","t":"MudWing","g":"male","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Ochre","t":"MudWing","g":"male","r":"supporting","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Pheasant","t":"MudWing","g":"female","r":"minor","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia"},
+{"n":"Moorhen","t":"MudWing","g":"female","r":"minor","y":"Yes","p":"None","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia"},
+{"n":"Reed","t":"MudWing","g":"male","r":"supporting","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia"},
+{"n":"Sepia","t":"MudWing","g":"female","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Sora","t":"MudWing","g":"female","r":"supporting","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia"},
+{"n":"Swamp","t":"MudWing","g":"male","r":"minor","y":"No","p":"None","b":"Winglets","a":"Extra books","x":"w","k":0,"s":"alive","c":"Pyrrhia"},
+{"n":"Umber","t":"MudWing","g":"male","r":"protagonist","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia"},
+{"n":"Bullfrog","t":"MudWing","g":"male","r":"supporting","y":"No","p":"None","b":15,"a":"Arc 3","k":15,"s":"alive","c":"Pyrrhia"},
+{"n":"Olive","t":"MudWing","g":"female","r":"?","y":"Yes","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pyrrhia"},
+{"n":"Sawgrass","t":"MudWing","g":"male","r":"?","y":"Yes","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pyrrhia"},
+{"n":"Addax","t":"SandWing","g":"male","r":"minor","y":"No","p":"None","b":5,"a":"Arc 1","k":5,"s":"alive","c":"Pyrrhia"},
+{"n":"Agave","t":"SandWing","g":"female","r":"minor","y":"No","p":"None","b":10,"a":"Arc 2","k":10,"s":"alive","c":"Pyrrhia"},
+{"n":"Arid","t":"SandWing","g":"?","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Blaze","t":"SandWing","g":"female","r":"major","y":"Yes","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Blister","t":"SandWing","g":"female","r":"major","y":"Yes","p":"None","b":1,"a":"Arc 1","k":1,"s":5,"c":"Pyrrhia"},
+{"n":"Burn","t":"SandWing","g":"female","r":"major","y":"Yes","p":"None","b":1,"a":"Arc 1","k":1,"s":5,"c":"Pyrrhia"},
+{"n":"Camel","t":"SandWing","g":"male","r":"minor","y":"No","p":"None","b":5,"a":"Arc 1","k":5,"s":"alive","c":"Pyrrhia"},
+{"n":"Cereus","t":"SandWing","g":"female","r":"minor","y":"No","p":"None","b":"Dragonslayer","a":"Extra books","x":"s","k":0,"s":"alive","c":"Pyrrhia"},
+{"n":"Cobra","t":"SandWing","g":"female","r":"supporting","y":"No","p":"None","b":10,"a":"Arc 2","k":10,"s":"alive","c":"Pyrrhia"},
+{"n":"Dune","t":"SandWing","g":"male","r":"supporting","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":1,"c":"Pyrrhia"},
+{"n":"Horizon (SandWing)","t":"SandWing","g":"male","r":"minor","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":1,"c":"Pyrrhia"},
+{"n":"Jerboa","t":"SandWing","g":"female","r":"supporting","y":"No","p":"Animus","b":14,"a":"Arc 3","k":14,"s":"alive","c":"Pyrrhia","note":"She is alive, but buried underground and frozen in a block of ice."},
+{"n":"Jerboa II","t":"SandWing","g":"female","r":"minor","y":"No","p":"None","b":14,"a":"Arc 3","k":14,"s":"dead","c":"Pyrrhia"},
+{"n":"Jerboa III","t":"SandWing","g":"female","r":"supporting","y":"No","p":"Animus","b":9,"a":"Arc 2","k":9,"s":"alive","c":"Pyrrhia"},
+{"n":"Char","t":"SandWing","g":"male","r":"minor","y":"Yes","p":"None","b":"Winglets","a":"Extra books","x":"w","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Kindle","t":"SandWing","g":"female","r":"minor","y":"No","p":"None","b":"Winglets","a":"Extra books","x":"w","k":0,"s":"alive","c":"Pyrrhia"},
+{"n":"Meerkat","t":"SandWing","g":"male","r":"minor","y":"No","p":"None","b":7,"a":"Arc 2","k":7,"s":"alive","c":"Pyrrhia"},
+{"n":"Ocotillo","t":"SandWing","g":"male","r":"minor","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Ostrich","t":"SandWing","g":"female","r":"supporting","y":"No","p":"None","b":5,"a":"Arc 1","k":5,"s":"alive","c":"Pyrrhia"},
+{"n":"Palm","t":"SandWing","g":"female","r":"supporting","y":"No","p":"None","b":10,"a":"Arc 2","k":10,"s":"dead","c":"Pyrrhia"},
+{"n":"Parch","t":"SandWing","g":"male","r":"minor","y":"No","p":"None","b":10,"a":"Arc 2","k":10,"s":"alive","c":"Pyrrhia"},
+{"n":"Prickle","t":"SandWing","g":"female","r":"supporting","y":"No","p":"None","b":10,"a":"Arc 2","k":10,"s":"alive","c":"Pyrrhia"},
+{"n":"Pronghorn","t":"SandWing","g":"male","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Oasis","t":"SandWing","g":"female","r":"minor","y":"Yes","p":"None","b":5,"a":"Arc 1","k":5,"s":"dead","c":"Pyrrhia"},
+{"n":"Scorpion","t":"SandWing","g":"female","r":"minor","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Quicksand","t":"SandWing","g":"male","r":"minor","y":"No","p":"None","b":"Winglets","a":"Extra books","x":"w","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Rattlesnake","t":"SandWing","g":"female","r":"supporting","y":"No","p":"None","b":10,"a":"Arc 2","k":10,"s":"alive","c":"Pyrrhia"},
+{"n":"Saguaro","t":"SandWing","g":"male","r":"minor","y":"No","p":"None","b":"Winglets","a":"Extra books","x":"w","k":0,"s":"alive","c":"Pyrrhia"},
+{"n":"Sandstorm","t":"SandWing","g":"male","r":"minor","y":"No","p":"None","b":"Dragonslayer","a":"Extra books","x":"s","k":0,"s":5,"c":"Pyrrhia"},
+{"n":"Scald","t":"SandWing","g":"male","r":"minor","y":"Yes","p":"None","b":"Winglets","a":"Extra books","x":"w","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Singe","t":"SandWing","g":"male","r":"minor","y":"Yes","p":"None","b":"Winglets","a":"Extra books","x":"w","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Sirocco","t":"SandWing","g":"male","r":"minor","y":"No","p":"None","b":10,"a":"Arc 2","k":10,"s":"alive","c":"Pyrrhia"},
+{"n":"Six-Claws","t":"SandWing","g":"male","r":"protagonist","y":"No","p":"None","b":5,"a":"Arc 1","k":5,"s":"alive","c":"Pyrrhia"},
+{"n":"Smolder","t":"SandWing","g":"male","r":"supporting","y":"Yes","p":"None","b":5,"a":"Arc 1","k":5,"s":"alive","c":"Pyrrhia"},
+{"n":"Thorn","t":"SandWing","g":"female","r":"major","y":"Yes","p":"None","b":5,"a":"Arc 1","k":5,"s":"alive","c":"Pyrrhia"},
+{"n":"Torch","t":"SandWing","g":"male","r":"minor","y":"No","p":"None","b":10,"a":"Arc 2","k":10,"s":"alive","c":"Pyrrhia"},
+{"n":"Viper","t":"SandWing","g":"female","r":"supporting","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":4,"c":"Pyrrhia"},
+{"n":"Vulture","t":"SandWing","g":"male","r":"major","y":"No","p":"None","b":10,"a":"Arc 2","k":10,"s":"alive","c":"Pyrrhia"},
+{"n":"Qibli","t":"SandWing","g":"male","r":"protagonist","y":"No","p":"None","b":5,"a":"Arc 1","k":5,"s":"alive","c":"Pyrrhia"},
+{"n":"Armadillo","t":"SandWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pyrrhia"},
+{"n":"Capybara","t":"SandWing","g":"female","r":"minor","y":"No","p":"None","b":10,"a":"Arc 2","k":10,"s":"alive","c":"Pyrrhia"},
+{"n":"Needle","t":"SandWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pyrrhia"},
+{"n":"Tawny","t":"SandWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pyrrhia"},
+{"n":"Avalanche","t":"SkyWing","g":"female","r":"supporting","y":"No","p":"None","b":5,"a":"Arc 1","k":5,"s":"alive","c":"Pyrrhia"},
+{"n":"Carnelian","t":"SkyWing","g":"female","r":"supporting","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":6,"c":"Pyrrhia"},
+{"n":"Cliff","t":"SkyWing","g":"male","r":"protagonist","y":"Yes","p":"None","b":8,"a":"Arc 2","k":8,"s":"alive","c":"Pyrrhia"},
+{"n":"Flame","t":"SkyWing","g":"male","r":"supporting","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Garnet","t":"SkyWing","g":"female","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Hawk","t":"SkyWing","g":"male","r":"minor","y":"Yes","p":"None","b":8,"a":"Arc 2","k":8,"s":"alive","c":"Pyrrhia"},
+{"n":"Jasper","t":"SkyWing","g":"male","r":"protagonist","y":"No","p":"None","b":"Dragonslayer","a":"Extra books","x":"s","k":0,"s":"alive","c":"Pyrrhia"},
+{"n":"Kestrel","t":"SkyWing","g":"female","r":"supporting","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":1,"c":"Pyrrhia"},
+{"n":"Osprey","t":"SkyWing","g":"male","r":"minor","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":1,"c":"Pyrrhia"},
+{"n":"Peregrine","t":"SkyWing","g":"male","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Peril","t":"SkyWing","g":"female","r":"protagonist","y":"No","p":"Firescales","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia"},
+{"n":"Precipice","t":"SkyWing","g":"female","r":"major","y":"No","p":"Animus","b":16,"a":"Arc 4","k":16,"s":"dead","c":"Pyrrhia"},
+{"n":"Beryl","t":"SkyWing","g":"female","r":"major","y":"Yes","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"Pyrrhia"},
+{"n":"Carmine","t":"SkyWing","g":"female","r":"minor","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Ruby","t":"SkyWing","g":"female","r":"protagonist","y":"Yes","p":"None","b":7,"a":"Arc 2","k":7,"s":"alive","c":"Pyrrhia"},
+{"n":"Tourmaline","t":"SkyWing","g":"female","r":"minor","y":"Yes","p":"None","b":8,"a":"Arc 2","k":8,"s":"alive","c":"Pyrrhia","note":"She is counted as Ruby for all important moments."},
+{"n":"Pyrite","t":"SkyWing","g":"female","r":"supporting","y":"No","p":"Animus","b":7,"a":"Arc 2","k":7,"s":"was never a real dragon","c":"Pyrrhia"},
+{"n":"Scarlet","t":"SkyWing","g":"female","r":"major","y":"Yes","p":"None","b":1,"a":"Arc 1","k":1,"s":8,"c":"Pyrrhia","l":{"status":[5,"?"]}},
+{"n":"Summit","t":"SkyWing","g":"female","r":"supporting","y":"Yes","p":"None","b":16,"a":"Arc 4","k":16,"s":"dead","c":"Pyrrhia"},
+{"n":"Ravine","t":"SkyWing","g":"female","r":"minor","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"Pyrrhia"},
+{"n":"Sky","t":"SkyWing","g":"male","r":"supporting","y":"No","p":"None","b":"Dragonslayer","a":"Extra books","x":"s","k":0,"s":"alive","c":"Pyrrhia"},
+{"n":"Sunset","t":"SkyWing","g":"female","r":"minor","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Thrush","t":"SkyWing","g":"male","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Vermilion","t":"SkyWing","g":"male","r":"minor","y":"Yes","p":"None","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia"},
+{"n":"Cardinal","t":"SkyWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pyrrhia"},
+{"n":"Eagle","t":"SkyWing","g":"male","r":"minor","y":"No","p":"None","b":"Darkstalker","a":"Extra books","k":0,"x":"d","s":"alive","c":"Pyrrhia","note":"Eagle was alive in Darkstalker's time."},
+{"n":"Harrier","t":"SkyWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pyrrhia"},
+{"n":"Albatross","t":"SeaWing","g":"male","r":"major","y":"Yes","p":"Animus","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Anemone","t":"SeaWing","g":"female","r":"major","y":"Yes","p":"Animus","b":2,"a":"Arc 1","k":2,"s":"alive","c":"Pyrrhia"},
+{"n":"Auklet","t":"SeaWing","g":"female","r":"minor","y":"Yes","p":"None","b":2,"a":"Arc 1","k":2,"s":"alive","c":"Pyrrhia"},
+{"n":"Barracuda","t":"SeaWing","g":"?","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Cerulean","t":"SeaWing","g":"male","r":"minor","y":"Yes","p":"None","b":9,"a":"Arc 2","k":9,"s":"alive","c":"Pyrrhia"},
+{"n":"Clearpool","t":"SeaWing","g":"female","r":"minor","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Cowrie","t":"SeaWing","g":"male","r":"minor","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Current","t":"SeaWing","g":"male","r":"minor","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Eel","t":"SeaWing","g":"male","r":"minor","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Fathom","t":"SeaWing","g":"male","r":"protagonist","y":"Yes","p":"Animus","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Fin","t":"SeaWing","g":"male","r":"minor","y":"Yes","p":"None","b":9,"a":"Arc 2","k":9,"s":"alive","c":"Pyrrhia"},
+{"n":"Flounder","t":"SeaWing","g":"male","r":"minor","y":"No","p":"None","b":2,"a":"Arc 1","k":2,"s":"alive","c":"Pyrrhia"},
+{"n":"Gill","t":"SeaWing","g":"male","r":"supporting","y":"Yes","p":"None","b":1,"a":"Arc 1","k":1,"s":1,"c":"Pyrrhia","l":{"royal":[2,"No"]}},
+{"n":"Herring","t":"SeaWing","g":"male","r":"minor","y":"No","p":"None","b":2,"a":"Arc 1","k":2,"s":"alive","c":"Pyrrhia"},
+{"n":"Indigo","t":"SeaWing","g":"female","r":"major","y":"No","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Humpback","t":"SeaWing","g":"male","r":"minor","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Kelp","t":"SeaWing","g":"female","r":"minor","y":"No","p":"None","b":2,"a":"Arc 1","k":2,"s":"alive","c":"Pyrrhia"},
+{"n":"Manta","t":"SeaWing","g":"female","r":"minor","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Moray","t":"SeaWing","g":"female","r":"supporting","y":"Yes","p":"None","b":2,"a":"Arc 1","k":2,"s":"alive","c":"Pyrrhia"},
+{"n":"Nautilus","t":"SeaWing","g":"male","r":"supporting","y":"No","p":"None","b":2,"a":"Arc 1","k":2,"s":"alive","c":"Pyrrhia"},
+{"n":"Octopus","t":"SeaWing","g":"male","r":"minor","y":"Yes","p":"None","b":9,"a":"Arc 2","k":9,"s":"alive","c":"Pyrrhia"},
+{"n":"Orca","t":"SeaWing","g":"female","r":"supporting","y":"Yes","p":"Animus","b":2,"a":"Arc 1","k":2,"s":"dead","c":"Pyrrhia"},
+{"n":"Pike","t":"SeaWing","g":"male","r":"supporting","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Piranha","t":"SeaWing","g":"female","r":"minor","y":"No","p":"None","b":2,"a":"Arc 1","k":2,"s":"alive","c":"Pyrrhia"},
+{"n":"Coral","t":"SeaWing","g":"female","r":"supporting","y":"Yes","p":"None","b":2,"a":"Arc 1","k":2,"s":"alive","c":"Pyrrhia"},
+{"n":"Lagoon","t":"SeaWing","g":"female","r":"supporting","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Pearl","t":"SeaWing","g":"female","r":"supporting","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Reef","t":"SeaWing","g":"male","r":"minor","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Riptide","t":"SeaWing","g":"male","r":"supporting","y":"No","p":"None","b":2,"a":"Arc 1","k":2,"s":"alive","c":"Pyrrhia"},
+{"n":"Ripple","t":"SeaWing","g":"male","r":"minor","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Scallop","t":"SeaWing","g":"male","r":"minor","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Shark","t":"SeaWing","g":"male","r":"supporting","y":"Yes","p":"None","b":2,"a":"Arc 1","k":2,"s":"alive","c":"Pyrrhia"},
+{"n":"Snail","t":"SeaWing","g":"female","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Splash","t":"SeaWing","g":"female","r":"minor","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Squid","t":"SeaWing","g":"male","r":"supporting","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Tempest","t":"SeaWing","g":"female","r":"minor","y":"No","p":"None","b":"Winglets","a":"Extra books","x":"w","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Tortoise","t":"SeaWing","g":"female","r":"minor","y":"No","p":"None","b":2,"a":"Arc 1","k":2,"s":2,"c":"Pyrrhia"},
+{"n":"Tsunami","t":"SeaWing","g":"female","r":"protagonist","y":"Yes","p":"None","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia","l":{"royal":[2,"No"]}},
+{"n":"Turtle","t":"SeaWing","g":"male","r":"protagonist","y":"Yes","p":"Animus","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia","l":{"powers":[8,"None"]}},
+{"n":"Urchin","t":"SeaWing","g":"male","r":"minor","y":"No","p":"None","b":2,"a":"Arc 1","k":2,"s":"alive","c":"Pyrrhia"},
+{"n":"Webs","t":"SeaWing","g":"male","r":"supporting","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia"},
+{"n":"Wharf","t":"SeaWing","g":"male","r":"minor","y":"No","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Whirlpool","t":"SeaWing","g":"male","r":"supporting","y":"No","p":"None","b":2,"a":"Arc 1","k":2,"s":2,"c":"Pyrrhia"},
+{"n":"Abalone","t":"SeaWing","g":"male","r":"minor","y":"No","p":"None","b":9,"a":"Arc 2","k":9,"s":9,"c":"Pyrrhia"},
+{"n":"Snapper","t":"SeaWing","g":"male","r":"minor","y":"No","p":"None","b":9,"a":"Arc 2","k":9,"s":9,"c":"Pyrrhia"},
+{"n":"Sapphire","t":"SeaWing","g":"female","r":"minor","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Bromeliad","t":"RainWing","g":"female","r":"minor","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Boto","t":"RainWing","g":"male","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Chameleon","t":"RainWing","g":"male","r":"major","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Coconut","t":"RainWing","g":"male","r":"minor","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Dazzling","t":"RainWing","g":"female","r":"minor","y":"Yes","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Exquisite","t":"RainWing","g":"female","r":"minor","y":"Yes","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Fruit Bat","t":"RainWing","g":"female","r":"minor","y":"Yes","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Gibbon","t":"RainWing","g":"male","r":"minor","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Glory","t":"RainWing","g":"female","r":"protagonist","y":"Yes","p":"None","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia","l":{"royal":[3,"No"]}},
+{"n":"Grandeur","t":"RainWing","g":"female","r":"minor","y":"Yes","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Handsome","t":"RainWing","g":"male","r":"minor","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Heliconia","t":"RainWing","g":"female","r":"minor","y":"No","p":"None","b":7,"a":"Arc 2","k":7,"s":"alive","c":"Pyrrhia"},
+{"n":"Hibiscus","t":"RainWing","g":"female","r":"minor","y":"Yes","p":"None","b":16,"a":"Arc 4","k":16,"s":"dead","c":"Pyrrhia"},
+{"n":"Jambu","t":"RainWing","g":"male","r":"supporting","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Kinkajou","t":"RainWing","g":"female","r":"major","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Lemur","t":"RainWing","g":"male","r":"minor","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"dead","c":"Pyrrhia"},
+{"n":"Liana","t":"RainWing","g":"female","r":"minor","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Magnificent","t":"RainWing","g":"female","r":"supporting","y":"Yes","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Mango","t":"RainWing","g":"female","r":"minor","y":"No","p":"None","b":4,"a":"Arc 1","k":4,"s":"alive","c":"Pyrrhia"},
+{"n":"Mangrove","t":"RainWing","g":"male","r":"minor","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Orchid","t":"RainWing","g":"female","r":"minor","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Pineapple","t":"RainWing","g":"male","r":"supporting","y":"No","p":"None","b":14,"a":"Arc 3","k":14,"s":"alive","c":"Pyrrhia"},
+{"n":"Siamang","t":"RainWing","g":"?","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Splendor","t":"RainWing","g":"female","r":"minor","y":"Yes","p":"None","b":4,"a":"Arc 1","k":4,"s":"alive","c":"Pyrrhia"},
+{"n":"Tamarin","t":"RainWing","g":"female","r":"supporting","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Bright","t":"RainWing","g":"female","r":"minor","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":3,"c":"Pyrrhia"},
+{"n":"Loris","t":"RainWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pyrrhia"},
+{"n":"Orangutan","t":"RainWing","g":"male","r":"minor","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":3,"c":"Pyrrhia"},
+{"n":"Tapir","t":"RainWing","g":"female","r":"minor","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":3,"c":"Pyrrhia"},
+{"n":"Tualang","t":"RainWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pyrrhia"},
+{"n":"Alba","t":"IceWing","g":"female","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Changbai","t":"IceWing","g":"?","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Crystal","t":"IceWing","g":"female","r":"minor","y":"Yes","p":"None","b":14,"a":"Arc 3","k":14,"s":"alive","c":"Pyrrhia"},
+{"n":"Ermine","t":"IceWing","g":"?","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Fjord","t":"IceWing","g":"male","r":"minor","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":1,"c":"Pyrrhia"},
+{"n":"Frostbite","t":"IceWing","g":"female","r":"minor","y":"Yes","p":"Animus","b":7,"a":"Arc 2","k":7,"s":"dead","c":"Pyrrhia"},
+{"n":"Hailstorm","t":"IceWing","g":"male","r":"supporting","y":"Yes","p":"None","b":7,"a":"Arc 2","k":7,"s":"alive","c":"Pyrrhia"},
+{"n":"Hvitur","t":"IceWing","g":"male","r":"minor","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":1,"c":"Pyrrhia"},
+{"n":"Icicle","t":"IceWing","g":"female","r":"major","y":"Yes","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Icicle (the ancient queen)","t":"IceWing","g":"female","r":"minor","y":"Yes","p":"None","b":16,"a":"Arc 4","k":16,"s":"dead","c":"Pyrrhia"},
+{"n":"Ivory","t":"IceWing","g":"female","r":"minor","y":"No","p":"None","b":14,"a":"Arc 3","k":14,"s":"alive","c":"Pyrrhia"},
+{"n":"Lynx","t":"IceWing","g":"female","r":"supporting","y":"No","p":"None","b":7,"a":"Arc 2","k":7,"s":"alive","c":"Pyrrhia"},
+{"n":"Mink","t":"IceWing","g":"female","r":"supporting","y":"Yes","p":"None","b":14,"a":"Arc 3","k":14,"s":"alive","c":"Pyrrhia"},
+{"n":"Narwhal","t":"IceWing","g":"male","r":"supporting","y":"Yes","p":"None","b":7,"a":"Arc 2","k":7,"s":10,"c":"Pyrrhia"},
+{"n":"Opal","t":"IceWing","g":"female","r":"minor","y":"No","p":"Animus","b":14,"a":"Arc 3","k":14,"s":"dead","c":"Pyrrhia"},
+{"n":"Penguin","t":"IceWing","g":"?","r":"minor","y":"No","p":"Animus","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Permafrost","t":"IceWing","g":"male","r":"minor","y":"Yes","p":"None","b":14,"a":"Arc 3","k":14,"s":"alive","c":"Pyrrhia"},
+{"n":"Arctic","t":"IceWing","g":"male","r":"protagonist","y":"Yes","p":"Animus","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Diamond","t":"IceWing","g":"female","r":"supporting","y":"Yes","p":"Animus","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Glacier","t":"IceWing","g":"female","r":"supporting","y":"Yes","p":"None","b":4,"a":"Arc 1","k":4,"s":9,"c":"Pyrrhia"},
+{"n":"Snowfall","t":"IceWing","g":"female","r":"protagonist","y":"Yes","p":"None","b":7,"a":"Arc 2","k":7,"s":"alive","c":"Pyrrhia"},
+{"n":"Snowflake","t":"IceWing","g":"female","r":"protagonist","y":"No","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Snowfox","t":"IceWing","g":"female","r":"supporting","y":"Yes","p":"None","b":"Winglets","a":"Extra books","x":"w","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Tundra","t":"IceWing","g":"female","r":"supporting","y":"Yes","p":"None","b":7,"a":"Arc 2","k":7,"s":"alive","c":"Pyrrhia"},
+{"n":"Winter","t":"IceWing","g":"male","r":"protagonist","y":"Yes","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Caribou","t":"IceWing","g":"female","r":"minor","y":"No","p":"Animus","b":"The Guide","a":"Extra books","k":0,"s":"dead","c":"Pyrrhia","x":"g"},
+{"n":"Igloo","t":"IceWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pyrrhia"},
+{"n":"Snowstorm","t":"IceWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pyrrhia"},
+{"n":"Polar Bear","t":"IceWing","g":"male","r":"minor","y":"No","p":"None","b":14,"a":"Arc 3","k":14,"s":"alive","c":"Pyrrhia"},
+{"n":"Allknowing","t":"NightWing","g":"female","r":"minor","y":"No","p":"Visions","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Bigtail","t":"NightWing","g":"male","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":6,"c":"Pyrrhia"},
+{"n":"Bloodshed","t":"NightWing","g":"male","r":"minor","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"Pyrrhia"},
+{"n":"Clearsight","t":"NightWing","g":"female","r":"protagonist","y":"No","p":"Visions","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Deadlyclaws","t":"NightWing","g":"male","r":"minor","y":"No","p":"None","b":"Winglets","a":"Extra books","x":"w","k":0,"s":"alive","c":"Pyrrhia"},
+{"n":"Deathbringer","t":"NightWing","g":"male","r":"protagonist","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Discretion","t":"NightWing","g":"?","r":"minor","y":"No","p":"None","b":"Winglets","a":"Extra books","x":"w","k":0,"s":"alive","c":"Pyrrhia"},
+{"n":"Farsight","t":"NightWing","g":"female","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"dead","c":"Pyrrhia"},
+{"n":"Fatespeaker","t":"NightWing","g":"female","r":"supporting","y":"No","p":"None","b":3,"a":"Arc 1","k":3,"s":"alive","c":"Pyrrhia"},
+{"n":"Fearless","t":"NightWing","g":"female","r":"minor","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Fierceteeth","t":"NightWing","g":"female","r":"protagonist","y":"No","p":"None","b":4,"a":"Arc 1","k":4,"s":"alive","c":"Pyrrhia"},
+{"n":"Foeslayer","t":"NightWing","g":"female","r":"protagonist","y":"No","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"alive","c":"Pyrrhia","l":{"status":[7,"dead"]}},
+{"n":"Foreseer","t":"NightWing","g":"?","r":"minor","y":"No","p":"Visions","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Greatness","t":"NightWing","g":"female","r":"supporting","y":"Yes","p":"None","b":4,"a":"Arc 1","k":4,"s":"alive","c":"Pyrrhia"},
+{"n":"Listener","t":"NightWing","g":"female","r":"supporting","y":"No","p":"Mind reading","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Mastermind","t":"NightWing","g":"male","r":"supporting","y":"No","p":"None","b":4,"a":"Arc 1","k":4,"s":"alive","c":"Pyrrhia"},
+{"n":"Mightyclaws","t":"NightWing","g":"male","r":"minor","y":"No","p":"None","b":4,"a":"Arc 1","k":4,"s":"alive","c":"Pyrrhia"},
+{"n":"Mindreader","t":"NightWing","g":"female","r":"minor","y":"No","p":"Mind reading","b":4,"a":"Arc 1","k":4,"s":"alive","c":"Pyrrhia"},
+{"n":"Moonwatcher","t":"NightWing","g":"female","r":"protagonist","y":"No","p":"Mind reading and visions","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Morrowseer","t":"NightWing","g":"male","r":"major","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":4,"c":"Pyrrhia"},
+{"n":"Obsidian","t":"NightWing","g":"male","r":"minor","y":"No","p":"None","b":7,"a":"Arc 2","k":7,"s":"alive","c":"Pyrrhia"},
+{"n":"Preyhunter","t":"NightWing","g":"male","r":"minor","y":"No","p":"None","b":5,"a":"Arc 1","k":5,"s":5,"c":"Pyrrhia"},
+{"n":"Prudence","t":"NightWing","g":"female","r":"minor","y":"No","p":"None","b":"Winglets","a":"Extra books","x":"w","k":0,"s":"alive","c":"Pyrrhia"},
+{"n":"Battlewinner","t":"NightWing","g":"female","r":"major","y":"Yes","p":"None","b":4,"a":"Arc 1","k":4,"s":4,"c":"Pyrrhia"},
+{"n":"Retribution","t":"NightWing","g":"female","r":"minor","y":"Yes","p":"None","b":16,"a":"Arc 4","k":16,"s":"dead","c":"Pyrrhia"},
+{"n":"Vigilance","t":"NightWing","g":"female","r":"supporting","y":"Yes","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Quickstrike","t":"NightWing","g":"female","r":"supporting","y":"No","p":"None","b":"Winglets","a":"Extra books","x":"w","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Secretkeeper","t":"NightWing","g":"female","r":"supporting","y":"No","p":"None","b":6,"a":"Arc 2","k":6,"s":"alive","c":"Pyrrhia"},
+{"n":"Slaughter","t":"NightWing","g":"male","r":"minor","y":"No","p":"None","b":"Winglets","a":"Extra books","x":"w","k":0,"s":"alive","c":"Pyrrhia"},
+{"n":"Smokeseer","t":"NightWing","g":"?","r":"minor","y":"No","p":"None","b":10,"a":"Arc 2","k":10,"s":"alive","c":"Pyrrhia"},
+{"n":"Starclaws","t":"NightWing","g":"?","r":"minor","y":"No","p":"None","b":"Winglets","a":"Extra books","x":"w","k":0,"s":"alive","c":"Pyrrhia"},
+{"n":"Starflight","t":"NightWing","g":"male","r":"protagonist","y":"No","p":"None","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia"},
+{"n":"Stonemover","t":"NightWing","g":"male","r":"supporting","y":"No","p":"Animus","b":5,"a":"Arc 1","k":5,"s":"alive","c":"Pyrrhia"},
+{"n":"Strongwings","t":"NightWing","g":"male","r":"minor","y":"No","p":"None","b":4,"a":"Arc 1","k":4,"s":"alive","c":"Pyrrhia"},
+{"n":"Swiftwings","t":"NightWing","g":"female","r":"minor","y":"No","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Thoughtful","t":"NightWing","g":"male","r":"supporting","y":"No","p":"None","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Truthfinder","t":"NightWing","g":"female","r":"minor","y":"No","p":"Mind reading","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Vengeance","t":"NightWing","g":"male","r":"minor","y":"No","p":"None","b":4,"a":"Arc 1","k":4,"s":4,"c":"Pyrrhia"},
+{"n":"Eclipse","t":"NightWing","g":"female","r":"minor","y":"No","p":"The books don't say","b":"Darkstalker","a":"Extra books","k":0,"x":"d","s":"was never born","c":"Pyrrhia"},
+{"n":"Wisdom","t":"NightWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pyrrhia"},
+{"n":"Admiral","t":"SilkWing","g":"male","r":"supporting","y":"No","p":"Flamesilk","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Atala","t":"SilkWing","g":"female","r":"minor","y":"No","p":"None","b":14,"a":"Arc 3","k":14,"s":"alive","c":"Pantala"},
+{"n":"Blue","t":"SilkWing","g":"male","r":"protagonist","y":"No","p":"Flamesilk","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Burnet","t":"SilkWing","g":"female","r":"supporting","y":"No","p":"None","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Cinnabar","t":"SilkWing","g":"female","r":"supporting","y":"No","p":"None","b":12,"a":"Arc 3","k":12,"s":"alive","c":"Pantala"},
+{"n":"Clubtail","t":"SilkWing","g":"male","r":"minor","y":"No","p":"Flamesilk","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Danaid","t":"SilkWing","g":"female","r":"minor","y":"No","p":"Flamesilk","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Dusky","t":"SilkWing","g":"male","r":"supporting","y":"No","p":"None","b":15,"a":"Arc 3","k":15,"s":"alive","c":"Pantala"},
+{"n":"Festoon","t":"SilkWing","g":"male","r":"minor","y":"No","p":"Flamesilk","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Fritillary","t":"SilkWing","g":"male","r":"minor","y":"No","p":"Flamesilk","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Grayling","t":"SilkWing","g":"male","r":"supporting","y":"No","p":"None","b":13,"a":"Arc 3","k":13,"s":"alive","c":"Pantala"},
+{"n":"Heliconian","t":"SilkWing","g":"female","r":"minor","y":"No","p":"Flamesilk","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Io","t":"SilkWing","g":"female","r":"supporting","y":"No","p":"None","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Lappet","t":"SilkWing","g":"male","r":"minor","y":"No","p":"None","b":14,"a":"Arc 3","k":14,"s":"alive","c":"Pantala"},
+{"n":"Luna","t":"SilkWing","g":"female","r":"protagonist","y":"No","p":"Flamesilk","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Monarch","t":"SilkWing","g":"female","r":"supporting","y":"Yes","p":"None","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala","l":{"status":[16,"dead"],"role":[16,"minor"]}},
+{"n":"Morpho","t":"SilkWing","g":"male","r":"supporting","y":"No","p":"None","b":12,"a":"Arc 3","k":12,"s":"alive","c":"Pantala"},
+{"n":"Pierid","t":"SilkWing","g":"male","r":"minor","y":"No","p":"Flamesilk","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Silverspot","t":"SilkWing","g":"female","r":"minor","y":"No","p":"None","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Swordtail","t":"SilkWing","g":"male","r":"major","y":"No","p":"None","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Tau","t":"SilkWing","g":"female","r":"supporting","y":"No","p":"None","b":12,"a":"Arc 3","k":12,"s":"alive","c":"Pantala"},
+{"n":"Xenica","t":"SilkWing","g":"female","r":"minor","y":"No","p":"Flamesilk","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Argus","t":"SilkWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pantala"},
+{"n":"Clorinde","t":"SilkWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pantala"},
+{"n":"Diadem","t":"SilkWing","g":"female","r":"?","y":"Yes","p":"None","b":"?","a":"?","k":16,"x":"dswg","s":"dead","c":"Pantala"},
+{"n":"Glider","t":"SilkWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pantala"},
+{"n":"Silverwash","t":"SilkWing","g":"female","r":"?","y":"Yes","p":"None","b":"?","a":"?","k":16,"x":"dswg","s":"dead","c":"Pantala"},
+{"n":"Temora","t":"SilkWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pantala"},
+{"n":"Tussock","t":"SilkWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pantala"},
+{"n":"Whitespeck","t":"SilkWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pantala"},
+{"n":"Aphid","t":"HiveWing","g":"male","r":"minor","y":"No","p":"None","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Bloodworm","t":"HiveWing","g":"female","r":"minor","y":"No","p":"None","b":13,"a":"Arc 3","k":13,"s":"alive","c":"Pantala"},
+{"n":"Bombardier","t":"HiveWing","g":"male","r":"minor","y":"No","p":"None","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Bumblebee","t":"HiveWing","g":"female","r":"supporting","y":"No","p":"None","b":12,"a":"Arc 3","k":12,"s":"alive","c":"Pantala"},
+{"n":"Cadelle","t":"HiveWing","g":"female","r":"supporting","y":"No","p":"None","b":12,"a":"Arc 3","k":12,"s":"alive","c":"Pantala"},
+{"n":"Chafer","t":"HiveWing","g":"male","r":"minor","y":"No","p":"None","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Cicada","t":"HiveWing","g":"female","r":"minor","y":"No","p":"None","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Cochineal","t":"HiveWing","g":"female","r":"minor","y":"Yes","p":"None","b":12,"a":"Arc 3","k":12,"s":"dead","c":"Pantala"},
+{"n":"Cricket","t":"HiveWing","g":"female","r":"protagonist","y":"No","p":"None","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Earthworm","t":"HiveWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pantala"},
+{"n":"Glowworm","t":"HiveWing","g":"female","r":"minor","y":"No","p":"None","b":13,"a":"Arc 3","k":13,"s":"alive","c":"Pantala"},
+{"n":"Glowworm (Monarch's partner)","t":"HiveWing","g":"male","r":"supporting","y":"Yes","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"Pantala"},
+{"n":"Hawker","t":"HiveWing","g":"male","r":"minor","y":"No","p":"None","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Inchworm","t":"HiveWing","g":"male","r":"minor","y":"No","p":"None","b":13,"a":"Arc 3","k":13,"s":"alive","c":"Pantala"},
+{"n":"Katydid","t":"HiveWing","g":"female","r":"supporting","y":"No","p":"None","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Jewel","t":"HiveWing","g":"female","r":"supporting","y":"Yes","p":"None","b":12,"a":"Arc 3","k":12,"s":"alive","c":"Pantala"},
+{"n":"Malachite","t":"HiveWing","g":"male","r":"supporting","y":"No","p":"None","b":12,"a":"Arc 3","k":12,"s":"alive","c":"Pantala"},
+{"n":"Wasp","t":"HiveWing","g":"female","r":"major","y":"Yes","p":"Mind control","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Sandfly","t":"HiveWing","g":"female","r":"minor","y":"No","p":"None","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Scarab","t":"HiveWing","g":"female","r":"supporting","y":"No","p":"None","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Treehopper","t":"HiveWing","g":"male","r":"minor","y":"No","p":"None","b":12,"a":"Arc 3","k":12,"s":"alive","c":"Pantala"},
+{"n":"Tsetse","t":"HiveWing","g":"female","r":"minor","y":"No","p":"None","b":12,"a":"Arc 3","k":12,"s":"alive","c":"Pantala"},
+{"n":"Vinegaroon","t":"HiveWing","g":"female","r":"minor","y":"No","p":"None","b":12,"a":"Arc 3","k":12,"s":"alive","c":"Pantala"},
+{"n":"Weevil","t":"HiveWing","g":"male","r":"minor","y":"No","p":"None","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala"},
+{"n":"Belladonna","t":"LeafWing","g":"female","r":"supporting","y":"No","p":"Leafspeak","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala","l":{"powers":[13,"?"]}},
+{"n":"Bryony","t":"LeafWing","g":"female","r":"supporting","y":"No","p":"None","b":13,"a":"Arc 3","k":13,"s":"alive","c":"Pantala"},
+{"n":"Byblis","t":"LeafWing","g":"female","r":"minor","y":"No","p":"None","b":13,"a":"Arc 3","k":13,"s":"alive","c":"Pantala"},
+{"n":"Cobra Lily","t":"LeafWing","g":"female","r":"supporting","y":"No","p":"None","b":13,"a":"Arc 3","k":13,"s":"alive","c":"Pantala"},
+{"n":"Hawthorn","t":"LeafWing","g":"male","r":"major","y":"No","p":"Leafspeak","b":13,"a":"Arc 3","k":13,"s":13,"c":"Pantala"},
+{"n":"Hazel","t":"LeafWing","g":"female","r":"supporting","y":"Yes","p":"None","b":13,"a":"Arc 3","k":13,"s":"alive","c":"Pantala"},
+{"n":"Hemlock","t":"LeafWing","g":"male","r":"supporting","y":"No","p":"Leafspeak","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala","l":{"powers":[13,"?"]}},
+{"n":"Linden","t":"LeafWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pantala"},
+{"n":"Magnolia","t":"LeafWing","g":"female","r":"minor","y":"Yes","p":"None","b":16,"a":"Arc 4","k":16,"s":"dead","c":"Pantala"},
+{"n":"Mandrake","t":"LeafWing","g":"male","r":"supporting","y":"No","p":"Leafspeak","b":13,"a":"Arc 3","k":13,"s":"alive","c":"Pantala"},
+{"n":"Nettle","t":"LeafWing","g":"female","r":"minor","y":"No","p":"None","b":13,"a":"Arc 3","k":13,"s":"alive","c":"Pantala"},
+{"n":"Odollam","t":"LeafWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pantala"},
+{"n":"Pokeweed","t":"LeafWing","g":"male","r":"minor","y":"No","p":"None","b":13,"a":"Arc 3","k":13,"s":"alive","c":"Pantala"},
+{"n":"Sequoia","t":"LeafWing","g":"female","r":"supporting","y":"Yes","p":"None","b":13,"a":"Arc 3","k":13,"s":"alive","c":"Pantala"},
+{"n":"Sorrel","t":"LeafWing","g":"male","r":"minor","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"Pantala"},
+{"n":"Sundew","t":"LeafWing","g":"female","r":"protagonist","y":"No","p":"Leafspeak","b":11,"a":"Arc 3","k":11,"s":"alive","c":"Pantala","l":{"powers":[13,"?"]}},
+{"n":"Willow","t":"LeafWing","g":"female","r":"supporting","y":"No","p":"None","b":12,"a":"Arc 3","k":12,"s":"alive","c":"Pantala"},
+{"n":"Wolfsbane","t":"LeafWing","g":"male","r":"supporting","y":"No","p":"None","b":13,"a":"Arc 3","k":13,"s":"alive","c":"Pantala"},
+{"n":"Zelkova","t":"LeafWing","g":"?","r":"?","y":"?","p":"?","b":"?","a":"?","k":16,"x":"dswg","s":"?","c":"Pantala"},
+{"n":"Darkling","t":"BeetleWing","g":"female","r":"minor","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"dead","c":"Pantala"},
+{"n":"Euphoria","t":"BeetleWing","g":"female","r":"minor","y":"Yes","p":"None","b":16,"a":"Arc 4","k":16,"s":"dead","c":"Pantala"},
+{"n":"Sunstreak","t":"BeetleWing","g":"male","r":"minor","y":"No","p":"None","b":11,"a":"Arc 3","k":15,"s":"dead","c":"Pantala"},
+{"n":"Sunny","t":"Sand-Night hybrid","g":"female","r":"protagonist","y":"Yes","p":"None","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia","l":{"royal":[5,"No"],"tribe":[5,"SandWing"]}},
+{"n":"Darkstalker","t":"Night-Ice hybrid","g":"male","r":"protagonist","y":"Yes","p":"Animus, mind reading and visions","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"alive","c":"Pyrrhia","m":{"b":6,"a":"Arc 2","r":[[6,"minor"],[8,"supporting"],[9,"villain"]],"early":[8,"NightWing","No"]}},
+{"n":"Whiteout","t":"Night-Ice hybrid","g":"female","r":"major","y":"Yes","p":"Mind reading and visions","b":"Darkstalker","a":"Extra books","x":"d","k":0,"s":"dead","c":"Pyrrhia"},
+{"n":"Peacemaker","t":"Night-Rain hybrid","g":"male","r":"supporting","y":"No","p":"None","b":10,"a":"Arc 2","k":10,"s":"alive","c":"Pyrrhia"},
+{"n":"Typhoon","t":"Ice-Sea hybrid","g":"male","r":"supporting","y":"No","p":"None","b":10,"a":"Arc 2","k":10,"s":"alive","c":"Pyrrhia"},
+{"n":"Aurora","t":"Ice-Sky hybrid","g":"female","r":"supporting","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Borealis","t":"Ice-Sky hybrid","g":"male","r":"supporting","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Crescent","t":"Night-Silk hybrid","g":"female","r":"minor","y":"No","p":"Mind reading","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Harmony","t":"Beetle-Leaf-Rain-Sea hybrid","g":"female","r":"supporting","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Horizon (the hybrid)","t":"Sky-Sea hybrid","g":"male","r":"supporting","y":"Yes","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Snakeroot","t":"Leaf-Night hybrid","g":"male","r":"major","y":"Yes","p":"Visions","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Mulberry","t":"Sky-Leaf-Night hybrid","g":"male","r":"major","y":"Yes","p":"Dragonspeak","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Raspberry","t":"Hive-Leaf-Rain hybrid","g":"male","r":"minor","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Royal","t":"Hive-Silk hybrid","g":"male","r":"supporting","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Corella","t":"?","g":"?","r":"minor","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Freedom","t":"None","g":"female","r":"supporting","y":"No","p":"Leafspeak","b":15,"a":"Arc 3","k":15,"s":"dead","c":"Pantala","note":"She lived before the tribes existed."},
+{"n":"Scorpionfish","t":"?","g":"female","r":"minor","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Dugong","t":"MudWing hybrid","g":"male","r":"supporting","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Goana","t":"WildWing","g":"female","r":"minor","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Pademelon","t":"WildWing","g":"female","r":"minor","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Paua","t":"WildWing","g":"female","r":"supporting","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Platypus","t":"WildWing","g":"female","r":"supporting","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Quokka","t":"WildWing","g":"female","r":"supporting","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Quoll","t":"WildWing","g":"male","r":"minor","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Taipan","t":"WildWing","g":"male","r":"major","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Tuatara","t":"WildWing","g":"female","r":"supporting","y":"Yes","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"},
+{"n":"Wollemi","t":"WildWing","g":"male","r":"supporting","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"alive","c":"The Dungeon Isle"}];
+const HEADS = ['Tribe', 'Continent', 'Gender', 'Status', 'Book', 'Debut', 'Role', 'Royal', 'Powers'];
+const LONG = { t: 'tribe', y: 'royal', p: 'powers', s: 'status', r: 'role' };
+// Only what a fan knows after finishing this book.
+// m is how a dragon from the extra books looks to a fan who has only met them in the main books: the book they turn up in, then their role from each book on.
+const known = (d0, read, extra) => { const m = d0.m && !extra.includes('d') && read >= d0.m.b ? d0.m : null, d = m ? { ...d0, b: m.b, a: m.a, r: m.r.filter((x) => x[0] <= read).pop()[1], ...(read < m.early[0] ? { t: m.early[1], y: m.early[2] } : {}) } : d0; const at = (k) => { const l = d.l && d.l[LONG[k]]; return l && read < l[0] ? l[1] : d[k]; }; const st = at('s'); return [at('t'), d.c, d.g, typeof st === 'number' ? (st <= read ? 'dead' : 'alive') : st, d.b, d.a, at('r'), at('y'), at('p')]; };
+// Silk, Hive and Leaf dragons have k of 11 or more, so they stay out until book 11 is finished. BeetleWings wait for book 15.
+// Names that are really another dragon: who to suggest, and the book a fan must finish first.
+const REALLY = { soar: ['Chameleon', 8], cirrus: ['Chameleon', 8], shapeshifter: ['Chameleon', 8], bog: ['Chameleon', 10] };
+// extra holds the letters of the extra books a fan has read.
+const EXTRAS = [['d', 'Darkstalker (Legends)'], ['s', 'Dragonslayer (Legends)'], ['w', 'The Winglets'], ['g', 'A Guide to the Dragon World']];
+const pool = (read, extra) => read < 1 ? [] : DRAGONS.filter((d) => d.k <= read && (!d.x || [...d.x].every((l) => extra.includes(l)) || (d.m && read >= d.m.b)));
+// The secret dragon is always one with every fact filled in.
+// Names players send in. For now they stay in this browser. How they reach the site's owner is still to be decided.
+const SENT = 'talons-united-dragonle-names';
+const cleanName = (v) => v.trim().replace(/\s+/g, ' ').slice(0, 24);
+const okName = (v) => /^[\p{L}][\p{L}' -]{1,23}$/u.test(v);
+const readSent = () => { try { const a = JSON.parse(localStorage.getItem(SENT)); return Array.isArray(a) ? a.filter((x) => typeof x === 'string' && okName(x)) : []; } catch (e) { return []; } };
+const any = (read, extra, not) => { const all = pool(read, extra).filter((d) => !known(d, read, extra).includes('?')), some = all.filter((d) => d.n !== not), from = some.length ? some : all; return from.length ? from[Math.floor(Math.random() * from.length)].n : null; };
+// Tribe sudoku. A puzzle is 81 squares holding 0 to 8, or -1 when empty. The first seven pictures are the Pyrrhia tribes.
+// LeafWings fill the last place after book 11, and BeetleWings the one before it after book 15. Until then, the three moons and a scroll stand in for them.
+const SEVEN = [["MudWing", "/_blob/59217cb6e48ae4d2b435501e349fd9c5"], ["SandWing", "/_blob/ddebc6adee4059f958406a84e7df2ff7"], ["SkyWing", "/_blob/c78c3d4887f99d4813c44171ca78d429"], ["SeaWing", "/_blob/c52245c83cb9b78f54a6ad76c50e7f7d"], ["RainWing", "/_blob/f90ee3600b9b8a9cce6e92a189b3feaa"], ["IceWing", "/_blob/6f0dadc5ef864c00d46b743d4b9f5556"], ["NightWing", "/_blob/e12b65fec4cbf0cf764edc2ac22dea0e"]];
+const THIRD = [["BeetleWing", "/_blob/4ba95d90fe84f4b6f20e5a6d77cf9b89"], ["LeafWing", "/_blob/3cc64faa10e1da520a06b948f5c69e64"]];
+const STAND_IN = [["Scroll", "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 176 176%22%3E%3Crect width=%22176%22 height=%22176%22 fill=%22%237a1f2b%22/%3E%3Crect x=%2246%22 y=%2236%22 width=%2284%22 height=%22104%22 fill=%22%23fbeecb%22/%3E%3Cpath d=%22M60 62h56M60 80h56M60 98h56M60 116h34%22 stroke=%22%239a6b32%22 stroke-width=%226%22 stroke-linecap=%22round%22/%3E%3Crect x=%2230%22 y=%2222%22 width=%22116%22 height=%2222%22 rx=%2211%22 fill=%22%23e3bd74%22 stroke=%22%236b4315%22 stroke-width=%224%22/%3E%3Crect x=%2230%22 y=%22132%22 width=%22116%22 height=%2222%22 rx=%2211%22 fill=%22%23e3bd74%22 stroke=%22%236b4315%22 stroke-width=%224%22/%3E%3C/svg%3E"], ["Three moons", "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 176 176%22%3E%3Crect width=%22176%22 height=%22176%22 fill=%22%23101b3d%22/%3E%3Ccircle cx=%2260%22 cy=%2264%22 r=%2234%22 fill=%22%23fff6d6%22/%3E%3Ccircle cx=%22122%22 cy=%2258%22 r=%2219%22 fill=%22%23d5e2ff%22/%3E%3Ccircle cx=%22110%22 cy=%22122%22 r=%2227%22 fill=%22%23ffe3a3%22/%3E%3Ccircle cx=%2252%22 cy=%2256%22 r=%227%22 fill=%22%23e6d8a8%22/%3E%3Ccircle cx=%2268%22 cy=%2276%22 r=%225%22 fill=%22%23e6d8a8%22/%3E%3C/svg%3E"]];
+const SUDOKU = 'talons-united-sudoku', LEVELS = [['easy', 'New easy one', 45], ['medium', 'New medium one', 36], ['hard', 'New hard one', 29]];
+const boxOf = (i) => Math.floor(i / 27) * 3 + Math.floor((i % 9) / 3);
+const shuf = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+// Counts answers, stopping at two, so every puzzle made has exactly one.
+const answers = (cells) => {
+  const g = cells.slice(), row = Array(9).fill(0), col = Array(9).fill(0), box = Array(9).fill(0); let n = 0;
+  g.forEach((v, i) => { if (v >= 0) { row[Math.floor(i / 9)] |= 1 << v; col[i % 9] |= 1 << v; box[boxOf(i)] |= 1 << v; } });
+  const go = () => {
+    let at = -1, best = 10, free = 0;
+    for (let i = 0; i < 81; i++) if (g[i] < 0) { const f = 511 & ~(row[Math.floor(i / 9)] | col[i % 9] | box[boxOf(i)]); let c = 0; for (let x = f; x; x &= x - 1) c++; if (c < best) { best = c; at = i; free = f; if (c < 2) break; } }
+    if (at < 0) { n++; return; }
+    for (let v = 0; v < 9 && n < 2; v++) if (free & (1 << v)) { const b = 1 << v, y = Math.floor(at / 9), x = at % 9, q = boxOf(at); g[at] = v; row[y] |= b; col[x] |= b; box[q] |= b; go(); g[at] = -1; row[y] &= ~b; col[x] &= ~b; box[q] &= ~b; }
+  };
+  go(); return n;
+};
+const makeSudoku = (level) => {
+  const lines = () => shuf([0, 1, 2]).flatMap((b) => shuf([0, 1, 2]).map((k) => b * 3 + k)), R = lines(), C = lines(), V = shuf([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+  const sol = Array.from({ length: 81 }, (_, i) => { const y = R[Math.floor(i / 9)], x = C[i % 9]; return V[(y * 3 + Math.floor(y / 3) + x) % 9]; });
+  const given = sol.slice(); let left = 81; const keep = LEVELS.find((l) => l[0] === level)[2];
+  for (const i of shuf([...Array(81).keys()])) { if (left <= keep) break; const v = given[i]; given[i] = -1; if (answers(given) === 1) left--; else given[i] = v; }
+  return { level, sol, given, cells: given.slice() };
+};
+const okSudoku = (d) => !!d && LEVELS.some((l) => l[0] === d.level) && ['sol', 'given', 'cells'].every((k) => Array.isArray(d[k]) && d[k].length === 81 && d[k].every((v) => Number.isInteger(v) && v >= -1 && v < 9)) && d.sol.every((v) => v >= 0);
+let FIRST = null;
+const firstSudoku = () => FIRST || (FIRST = makeSudoku('easy'));
+// Squares that repeat a picture in their row, column or box.
+const clashes = (cells) => { const bad = new Set(); for (let i = 0; i < 81; i++) if (cells[i] >= 0) for (let j = i + 1; j < 81; j++) if (cells[i] === cells[j] && (Math.floor(i / 9) === Math.floor(j / 9) || i % 9 === j % 9 || boxOf(i) === boxOf(j))) { bad.add(i); bad.add(j); } return bad; };
+const COLORS = ['#ffd65a', '#8fe0c0', '#ffb8d8', '#a9d8f5'];
+const BLANK = [0, 1, 2, 3].map(() => ({ name: '', words: ['', '', '', ''] }));
+// A pretend puzzle, only for trying the game out. Real puzzles are typed in by the site's own puzzle writer.
+const PRETEND = [{ name: 'Fruit', words: ['Apple', 'Pear', 'Grape', 'Plum'] }, { name: 'Colors', words: ['Red', 'Blue', 'Green', 'Pink'] }, { name: 'Weather', words: ['Rain', 'Snow', 'Wind', 'Fog'] }, { name: 'Things that fly', words: ['Kite', 'Plane', 'Bee', 'Bat'] }];
+// Puzzles written by the site's own puzzle writer. book is the last book a fan must have finished before the puzzle shows up.
+const OURS = [{ id: 'book-1', title: 'Book 1 puzzle', book: 1, mine: [
+  { name: 'Dragons who fought in the arena', words: ['Horizon', 'Gill', 'Peril', 'Fjord'] },
+  { name: "Clay's siblings", words: ['Marsh', 'Pheasant', 'Sora', 'Crane'] },
+  { name: 'SandWing royals', words: ['Blister', 'Blaze', 'Burn', 'Oasis'] },
+  { name: 'Dragonets who saw the arena', words: ['Glory', 'Starflight', 'Tsunami', 'Clay'] }] }];
+const START = [5, 12, 0, 9, 14, 3, 8, 6, 1, 11, 4, 15, 10, 2, 13, 7];
+const KEY = 'talons-united-connections', SHELF = 'talons-united-connections-saved';
+const okPuzzle = (d) => !!d && Array.isArray(d.mine) && d.mine.length === 4 && d.mine.every((g) => g && typeof g.name === 'string' && Array.isArray(g.words) && g.words.length === 4 && g.words.every((w) => typeof w === 'string'));
+const readShelf = () => { try { const a = JSON.parse(localStorage.getItem(SHELF)); return Array.isArray(a) ? a.filter((d) => okPuzzle(d) && typeof d.id === 'string' && typeof d.title === 'string') : []; } catch (e) { return []; } };
+const mix = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const FAIL = "Saving didn't work in this browser, so your puzzle is still in the boxes.";
+const NEW = { picked: [], found: [], misses: 0, note: '', tried: [] };
+class Component extends DCLogic {
+  state = { game: null, read: null, secret: null, guesses: null, typed: '', told: false, oops: '', unknown: '', extra: '', su: null, sel: null, say: '', wrong: [], view: null, pretend: null, mine: BLANK, book: '0', title: '', cur: null, shelf: [], shelfSay: '', dropping: null, order: START, ...NEW };
+  componentDidMount() {
+    try { const d = JSON.parse(localStorage.getItem(SUDOKU)); if (okSudoku(d)) this.setState({ su: d }); } catch (e) {}
+    const shelf = readShelf(); this.setState({ shelf });
+    try { const d = JSON.parse(localStorage.getItem(KEY)); if (okPuzzle(d)) this.setState({ mine: d.mine, book: String(d.book || '0'), title: String(d.title || ''), cur: shelf.some((x) => x.id === d.cur) ? d.cur : null }); } catch (e) {}
+  }
+  // The puzzle being typed is kept as you go. Finished ones go on the saved list. Both stay in this browser only.
+  save(mine, book, title = this.state.title, cur = this.state.cur) { this.setState({ mine, book, title, cur, shelfSay: '', dropping: null, ...NEW }); try { localStorage.setItem(KEY, JSON.stringify({ mine, book, title, cur })); } catch (e) {} }
+  write(shelf) { try { localStorage.setItem(SHELF, JSON.stringify(shelf)); this.setState({ shelf }); return true; } catch (e) { return false; } }
+  // Puts the typed puzzle on the saved list. Returns its name, '' when there is nothing to save, or null when saving failed.
+  keep() {
+    const s = this.state; if (!s.title.trim() && s.mine.every((g) => !g.name.trim() && g.words.every((w) => !w.trim()))) return '';
+    const shelf = readShelf(), old = shelf.some((x) => x.id === s.cur); let n = 1; while (shelf.some((x) => x.id !== s.cur && x.title === 'Puzzle ' + n)) n++;
+    const id = old ? s.cur : 'p' + Date.now() + Math.floor(Math.random() * 1e6), title = s.title.trim() || 'Puzzle ' + n, one = { id, title, mine: s.mine, book: s.book };
+    if (!this.write(old ? shelf.map((x) => x.id === id ? one : x) : [one, ...shelf])) return null;
+    this.save(s.mine, s.book, title, id); return title;
+  }
+  // Saves what is typed first, so opening another puzzle never loses it.
+  swap(to, view) {
+    const was = this.keep(); if (was === null) { this.setState({ shelfSay: FAIL }); return; }
+    const d = to ? readShelf().find((x) => x.id === to) : { mine: BLANK, book: '0', title: '', id: null }; if (!d) return;
+    this.save(d.mine, d.book, d.title, d.id); this.setState({ view, pretend: false, ours: null, order: mix(START), shelfSay: !to && was ? '"' + was + '" is saved. The boxes are empty for a new puzzle.' : '' });
+  }
+  need(mine) {
+    const words = mine.flatMap((g) => g.words.map((w) => w.trim())), empty = words.filter((w) => !w).length, names = mine.filter((g) => !g.name.trim()).length;
+    const seen = {}, twice = words.find((w) => { const k = w.toLowerCase(); if (!k) return false; if (seen[k]) return true; seen[k] = 1; return false; });
+    if (twice) return 'You used "' + twice + '" twice. Change one of them.';
+    if (empty === 16 && names === 4) return 'Your puzzle is empty. Type in your words to start.';
+    if (empty) return empty === 1 ? 'One more word to go.' : empty + ' more words to go.';
+    if (names) return 'Now say what goes together in every group.';
+    return '';
+  }
+  check() {
+    const s = this.state;
+    if (s.picked.length < 4) { this.setState({ note: 'Pick four words first.' }); return; }
+    const id = s.picked.slice().sort((a, b) => a - b).join();
+    if (s.tried.includes(id)) { this.setState({ note: 'You already tried those four.' }); return; }
+    const count = [0, 0, 0, 0]; s.picked.forEach((i) => count[Math.floor(i / 4)]++);
+    const top = Math.max(...count);
+    if (top === 4) { this.setState({ found: [...s.found, count.indexOf(4)], picked: [], note: 'Yes! You found a group.' }); return; }
+    this.setState({ misses: s.misses + 1, tried: [...s.tried, id], note: top === 3 ? 'So close! Three of those go together.' : 'Not those four. Try again.' });
+  }
+  dragonle() {
+    const s = this.state, demo = this.props.start === 'dragonle-played' && s.read === null;
+    const read = demo ? '10' : s.read ?? (this.props.start === 'sudoku' ? '15' : this.props.start === 'ours' ? '1' : ''), num = Number(read) || 0, secret = demo ? 'Narwhal' : s.secret, guesses = demo ? ['Qibli', 'Gill', 'Narwhal'] : s.guesses ?? [];
+    const extra = demo ? '' : s.extra, all = pool(num, extra), won = guesses.includes(secret), over = won || s.told, open = num > 0;
+    const answer = DRAGONS.find((d) => d.n === secret), goal = answer && known(answer, num, extra);
+    const fresh = (r, not, ex = extra) => ({ read: r, extra: ex, secret: any(Number(r) || 0, ex, not), guesses: [], typed: '', told: false, oops: '', unknown: '' });
+    const guess = (name) => this.setState({ guesses: [...guesses, name], typed: '', oops: '', unknown: '' });
+    const typed = s.typed.trim().toLowerCase(), left = all.filter((d) => !guesses.includes(d.n)), other = Object.hasOwn(REALLY, typed) ? REALLY[typed] : null, instead = other && num >= other[1] ? other[0] : '';
+    const hits = instead ? left.filter((d) => d.n === instead) : typed ? [...left.filter((d) => d.n.toLowerCase().startsWith(typed)), ...left.filter((d) => d.n.toLowerCase().indexOf(typed) > 0)].slice(0, 6) : [];
+    const send = (e) => { e.preventDefault(); if (!typed) { this.setState({ oops: 'Type a name first.' }); return; } if (other) { this.setState({ oops: !instead ? "That name isn't in the game. Try another one." : guesses.includes(instead) ? "That name isn't in the game. You already guessed " + instead + '.' : "That name isn't in the game. Try " + instead + ' instead!', unknown: '' }); return; } const same = all.find((d) => d.n.toLowerCase() === typed); if (same && guesses.includes(same.n)) { this.setState({ oops: 'You already guessed ' + same.n + '.' }); return; } const pick = same || (hits.length === 1 ? hits[0] : null); if (pick) guess(pick.n); else if (hits.length) this.setState({ oops: 'Pick one of the names below the box.', unknown: '' }); else { const name = cleanName(s.typed); this.setState({ oops: "That name isn't in the game. Try another one.", unknown: okName(name) ? name : '' }); } };
+    const sendName = () => { const list = readSent(), name = s.unknown; let ok = true; if (!list.some((x) => x.toLowerCase() === name.toLowerCase())) { try { localStorage.setItem(SENT, JSON.stringify([...list, name].slice(-200))); } catch (e) { ok = false; } } this.setState(ok ? { oops: 'Thank you! "' + name + '" is on our list to check.', unknown: '', typed: '' } : { oops: "Sending didn't work. Try again later." }); };
+    return {
+      extras: EXTRAS.map(([l, name]) => ({ name, on: extra.includes(l), go: () => this.setState(fresh(read, null, extra.includes(l) ? extra.replace(l, '') : extra + l)) })), read, setRead: (e) => this.setState(fresh(e.target.value)), books: [{ v: '', t: 'Pick one' }, { v: '0', t: "I'm still on my first one" }, ...Array.from({ length: 16 }, (_, i) => ({ v: String(i + 1), t: 'Book ' + (i + 1) }))],
+      wait: read === '' ? 'Pick your book first, so nothing gets spoiled.' : num ? '' : 'Finish your first book, then come back and play!', open, going: !over, over, any: guesses.length > 0, heads: HEADS,
+      typed: s.typed, canSend: !over && !!s.unknown, sendName, type: (e) => this.setState({ typed: e.target.value, oops: '', unknown: '' }), send, names: hits.map((d) => ({ name: d.n, go: () => guess(d.n) })), show: () => this.setState({ told: true, oops: '', unknown: '' }), again: () => this.setState(fresh(read, secret)),
+      note: won ? 'You got it! It was ' + secret + '. ' + (guesses.length === 1 ? 'Just one guess!' : guesses.length + ' guesses.') : s.told ? 'The secret dragon was ' + secret + '.' + (answer.note ? ' ' + answer.note : '') : s.oops || (guesses.length ? '' : 'What is your first guess?'),
+      rows: goal ? guesses.map((name, i) => { const mine = known(DRAGONS.find((d) => d.n === name), num, extra); return { name: (i + 1) + '. ' + name, extraNote: DRAGONS.find((d) => d.n === name).note || '', cells: mine.map((v, j) => { const yes = v === goal[j], up = j === 4 && !yes && typeof v === 'number' && typeof goal[4] === 'number' ? goal[4] > v : null, un = v === '?'; return { head: HEADS[j], text: String(v), bg: yes ? '#5fcf8a' : un ? '#1c1342' : '#3a3068', line: un ? 'inset 0 0 0 2px #6a5fa3' : 'none', ink: yes ? '#0d2a18' : '#ebe6fb', icon: yes ? 'M2 8L5.5 11.5L12 3' : un ? 'M0 0' : 'M3 3L11 11M11 3L3 11', arrow: up === null ? '' : up ? 'M10 17V3M4 9L10 3L16 9' : 'M10 3V17M4 11L10 17L16 11', label: un ? HEADS[j] + ': not known yet' : HEADS[j] + ': ' + v + ', ' + (yes ? 'match' : up === null ? 'no match' : up ? 'no match, the answer is a later book' : 'no match, the answer is an earlier book') }; }) }; }) : [],
+    };
+  }
+  sudoku(read) {
+    const s = this.state, su = s.su || firstSudoku(), T = [...SEVEN, (read >= 15 ? THIRD : STAND_IN)[0], (read >= 11 ? THIRD : STAND_IN)[1]], sel = s.sel;
+    const put = (next, more) => { this.setState({ su: next, wrong: [], say: '', ...more }); try { localStorage.setItem(SUDOKU, JSON.stringify(next)); } catch (e) {} };
+    const set = (i, v, more) => put({ ...su, cells: su.cells.map((x, k) => k === i ? v : x) }, more);
+    const bad = clashes(su.cells), empty = su.cells.filter((v) => v < 0).length, won = !empty && !bad.size, same = sel !== null ? su.cells[sel] : -1;
+    const free = sel !== null && su.given[sel] < 0;
+    const cell = (i) => { const v = su.cells[i], fixed = su.given[i] >= 0, on = sel === i, off = bad.has(i) || s.wrong.includes(i), twin = same >= 0 && v === same && !on; return { img: v >= 0 ? T[v][1] : '', on, bg: on ? '#ffd65a' : v >= 0 ? '#d7efe9' : '#fffdf4', ring: off ? 'inset 0 0 0 4px #e0262f' : on ? 'inset 0 0 0 5px #0b3236' : twin ? 'inset 0 0 0 4px #ffffff' : 'none', label: 'Row ' + (Math.floor(i / 9) + 1) + ', column ' + (i % 9 + 1) + ', ' + (v >= 0 ? T[v][0] : 'empty') + (fixed ? ', part of the puzzle' : '') + (off ? ', does not fit' : ''), tap: () => this.setState({ sel: i, say: '' }) }; };
+    const pick = (v) => { if (won) return; if (!free) { this.setState({ say: sel === null ? 'Tap an empty square first.' : 'That square came with the puzzle. Tap an empty one.' }); return; } set(sel, v); };
+    return {
+      intro: read >= 15 ? "Fill the board with the nine tribes from Clearsight and Darkstalker's time." : read >= 11 ? 'Fill the board with the dragon tribes and a scroll.' : 'Fill the board with the dragon tribes, a scroll and the three moons.',
+      levels: LEVELS.map((l) => ({ name: l[1], on: su.level === l[0], bg: su.level === l[0] ? '#ffd65a' : '#0b4a4f', ink: su.level === l[0] ? '#0b3236' : '#ffffff', go: () => put(makeSudoku(l[0]), { sel: null, say: 'Here is a new puzzle!' }) })),
+      boxes: Array.from({ length: 9 }, (_, b) => ({ cells: Array.from({ length: 9 }, (_, k) => cell(Math.floor(b / 3) * 27 + (b % 3) * 3 + Math.floor(k / 3) * 9 + k % 3)) })),
+      picks: T.map((t, v) => ({ name: t[0], img: t[1], dim: su.cells.filter((x) => x === v).length >= 9 ? 0.45 : 1, go: () => pick(v) })),
+      note: won ? 'You did it! Every tribe is in its place.' : s.say || (bad.size ? 'Two of the same are in one line or box. Look for the red squares.' : sel === null ? 'Tap an empty square, then tap a picture to put there.' : empty === 1 ? 'One square to go!' : empty + ' squares to go.'),
+      rub: () => { if (free && su.cells[sel] >= 0) set(sel, -1); else this.setState({ say: 'Tap a square you filled in first.' }); },
+      hint: () => { if (won) return; const off = su.cells.map((v, i) => i).filter((i) => su.cells[i] !== su.sol[i]), i = off.includes(sel) ? sel : off[Math.floor(Math.random() * off.length)]; set(i, su.sol[i], { sel: i, say: 'That one is the ' + T[su.sol[i]][0] + '.' }); },
+      check: () => { const w = su.cells.map((v, i) => i).filter((i) => su.cells[i] >= 0 && su.cells[i] !== su.sol[i]); this.setState({ wrong: w, say: w.length ? (w.length === 1 ? 'One square is wrong. It has a red edge.' : w.length + ' squares are wrong. They have red edges.') : 'Everything so far is right!' }); },
+    };
+  }
+  renderVals() {
+    const s = this.state, start = this.props.start ?? 'make';
+    const view = s.view ?? (start === 'play' || start === 'pretend' || start === 'ours' ? 'play' : 'make'), pretend = s.pretend ?? start === 'pretend';
+    const last = Number(s.read ?? (start === 'ours' ? 1 : 0)) || 0, oursId = s.ours === undefined ? (start === 'ours' ? 'book-1' : null) : s.ours, one = view === 'play' && OURS.find((x) => x.id === oursId && x.book <= last);
+    const making = view === 'make', need = one ? '' : this.need(s.mine), can = !!one || pretend || !need, puzzle = one ? one.mine : pretend ? PRETEND : s.mine;
+    const openOurs = OURS.filter((x) => x.book <= last);
+    const won = s.found.length === 4, lost = s.misses >= 4, over = won || lost;
+    const edit = (g, f) => s.mine.map((x, i) => i === g ? f(x) : x);
+    const shown = lost ? [...s.found, ...[0, 1, 2, 3].filter((g) => !s.found.includes(g))] : s.found;
+    const left = 4 - s.misses;
+    const game = s.game ?? (start.startsWith('dragonle') ? 'dragonle' : start === 'sudoku' ? 'sudoku' : 'connections');
+    const games = [['connections', 'Find the connections', 'c4df64dfc1e226ca2c443ef0284d5202', '#5a125f', '#d9f7e4'], ['dragonle', 'Dragonle', 'd3a109d1a7eda9cf941f14aa57556bdd', '#1c1342', '#b9a6ee'], ['sudoku', 'Tribe sudoku', '63df6ae4acd015990ba940218bda8a50', '#0b4a4f', '#c8eeee']].map((x) => ({ name: x[1], img: '/_blob/' + x[2], bg: x[3], sky: x[4], on: x[0] === game, ring: x[0] === game ? '0 0 0 4px #8fe0c0, 0 0 0 9px #5a125f' : 'none', pick: () => this.setState({ game: x[0] }) }));
+    const drop = (z) => { if (s.dropping !== z.id) { this.setState({ dropping: z.id, shelfSay: '' }); return; } if (!this.write(readShelf().filter((x) => x.id !== z.id))) { this.setState({ shelfSay: "That didn't work. Try again." }); return; } if (s.cur === z.id) this.save(BLANK, '0', '', null); this.setState({ dropping: null, shelfSay: '"' + z.title + '" is deleted.' }); };
+    return {
+      title: s.title, setTitle: (e) => this.save(s.mine, s.book, e.target.value), fresh: () => this.swap(null, 'make'),
+      keep: () => { const t = this.keep(); this.setState({ shelfSay: t === null ? FAIL : t ? '"' + t + '" is saved.' : 'Type in some words first.' }); },
+      shelfNote: s.shelfSay || (s.shelf.length ? 'These are saved in this browser, on this computer or phone.' : 'No puzzles here yet. Make one, then press Save my puzzle.'),
+      shelf: s.shelf.map((z) => ({ title: z.title, about: (this.need(z.mine) ? 'Not finished yet' : 'Ready to play') + (z.book !== '0' ? ', for book ' + z.book + ' and up' : ''), play: () => this.swap(z.id, 'play'), edit: () => this.swap(z.id, 'make'), drop: () => drop(z), dropText: s.dropping === z.id ? 'Yes, delete it' : 'Delete', playLabel: 'Play ' + z.title, editLabel: 'Change ' + z.title, dropLabel: (s.dropping === z.id ? 'Yes, delete ' : 'Delete ') + z.title })),
+      games, isConnections: game === 'connections', isDragonle: game === 'dragonle', isSudoku: game === 'sudoku', d: this.dragonle(), u: game === 'sudoku' ? this.sudoku(Number(s.read ?? (start === 'sudoku' ? 15 : 0)) || 0) : { levels: [], boxes: [], picks: [] },
+      making, playing: !making, notReady: !making && !can, ready: !making && can, going: !over, over,
+      makeBg: making ? '#ffd65a' : '#5a125f', makeInk: making ? '#3a0b3f' : '#ffffff', playBg: making ? '#5a125f' : '#ffd65a', playInk: making ? '#ffffff' : '#3a0b3f',
+      toMake: () => this.setState({ view: 'make', pretend: false, ours: null, ...NEW }), toPlay: () => this.setState({ view: 'play', pretend: false, ours: null, order: mix(START), ...NEW }), practice: () => this.setState({ view: 'play', pretend: true, ours: null, order: mix(START), ...NEW }),
+      need: need || (making ? 'Your puzzle is ready!' : ''), book: s.book,
+      books: Array.from({ length: 17 }, (_, i) => ({ v: String(i), t: i ? 'Book ' + i : 'None, anyone can play' })), setBook: (e) => this.save(s.mine, e.target.value),
+      groups: s.mine.map((g, i) => ({ title: 'Group ' + (i + 1), bg: COLORS[i], name: g.name, setName: (e) => this.save(edit(i, (x) => ({ ...x, name: e.target.value })), s.book), words: g.words.map((w, j) => ({ label: 'Word ' + (j + 1), val: w, set: (e) => this.save(edit(i, (x) => ({ ...x, words: x.words.map((y, k) => k === j ? e.target.value : y) })), s.book) })) })),
+      ours: openOurs.map((x) => ({ title: x.title, on: !!one && one.id === x.id, about: 'For fans who finished book ' + x.book, playLabel: 'Play ' + x.title, play: () => this.setState({ view: 'play', pretend: false, ours: x.id, order: mix(START), ...NEW }) })),
+      oursNote: openOurs.length ? '' : s.read === '0' ? 'Finish your first book, then come back and play!' : 'Pick your book first, so nothing gets spoiled.',
+      intro: (one ? one.title + '. ' : pretend ? 'This is a pretend puzzle, just for trying out. ' : s.book !== '0' ? 'For fans who finished book ' + s.book + '. ' : '') + 'Find four words that go together, then check them.',
+      solved: shown.map((g) => ({ name: puzzle[g].name, list: puzzle[g].words.join(', '), bg: COLORS[g] })),
+      tiles: s.order.filter((i) => !shown.includes(Math.floor(i / 4))).map((i) => { const word = puzzle[Math.floor(i / 4)].words[i % 4].trim(), on = s.picked.includes(i), long = Math.max(...word.split(' ').map((x) => x.length)); return { word, on, size: long > 9 || word.length > 14 ? 'small' : long > 6 ? 'mid' : 'big', bg: on ? '#ffd65a' : '#f3e6f5', ink: '#3a0b3f', ring: on ? '0 0 0 4px #ffffff' : 'none', tap: () => { if (on) this.setState({ picked: s.picked.filter((x) => x !== i), note: '' }); else if (s.picked.length < 4) this.setState({ picked: [...s.picked, i], note: '' }); } }; }),
+      status: won ? (s.misses ? 'You found all four groups!' : 'You found all four groups with no mistakes!') : lost ? 'No tries left. Here are the answers.' : s.note || (s.picked.length ? s.picked.length + ' of 4 picked.' : 'Tap four words.'),
+      left: left === 1 ? '1 try left' : left + ' tries left',
+      check: () => this.check(), shuffle: () => this.setState({ order: mix(s.order) }), clear: () => this.setState({ picked: [], note: '' }), again: () => this.setState({ order: mix(START), ...NEW }),
+    };
+  }
+}
+</script>
+</body>
+</html>
