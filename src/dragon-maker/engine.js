@@ -478,7 +478,7 @@ function horns(s,A,g){const f=[],n=[],hl=A.horn,H=(p,r,l,m=2,z=12)=>{const o=s.h
 const faceAt=(m,t,x,n)=>m===5?.36+.6*ss(-34,44,x+5*n):m===0?.36*ss(.80,.97,t+.012*n):0;
 // two strong colors can turn gray halfway between them: this keeps the middle of the fade bright
 const sat=c=>Math.max(...c)-Math.min(...c),fade=(a,b,t)=>{const o=mix(a,b,t),g=(o[0]+o[1]+o[2])/3,want=lerp(sat(a),sat(b),t),k=Math.min(1.7,Math.max(1,want/Math.max(.001,sat(o))));return o.map(v=>g+(v-g)*k)};
-function patternFn(s,c,loc){const P=each(c.pat,c.bp),Q=each(c.wpat,c.bq,3),P2=each(c.pat2,c.b2,3),p=s.pattern,big={small:.7,medium:1,large:1.4}[s.patSize]||1,calm=s.tribe==='rain'&&['stripes','bands','diamonds','zigzag'].includes(p);return(col,d)=>{const{u,v,t,b,m,n,n2,n9}=d;col=mix(col,c.deep,ss(.5,2.2,n)*.05);const back=m===0?ss(-.34,-.2,v):1;
+function patternFn(s,c,loc){const P=each(c.pat,c.bp),Q=each(c.wpat,c.bq,3),P2=each(c.pat2,c.b2,3),p=s.pattern,big={small:.7,medium:1,large:1.4}[s.patSize]||1,rain=s.tribe==='rain',calm=rain&&['stripes','bands','diamonds','zigzag'].includes(p);return(col,d)=>{const{u,v,t,b,m,n,n2,n9}=d;col=mix(col,c.deep,ss(.5,2.2,n)*.05);const back=m===0?ss(-.34,-.2,v):1;
   if(c.backC)col=mix(col,c.backC,(m===0?ss(.18,.72,v):m===5?(q=>ss(-6,-16,q[1]-q[0]*.16)*ss(72,40,q[0]))(loc(d.x,d.y)):0)*.95);
   if(c.tailC&&m===0)col=mix(col,c.tailC,ss(.36,.10,t+.02*n)*.95);const fc=c.faceC?faceAt(m,t,m===5?loc(d.x,d.y)[0]:0,n):0;d.f=fc;if(fc)col=fade(col,c.faceC,fc);
   if(m===5&&s.plainHead)return col; // the fan left the pattern off the head
@@ -488,12 +488,12 @@ function patternFn(s,c,loc){const P=each(c.pat,c.bp),Q=each(c.wpat,c.bq,3),P2=ea
   case'stripes':{const f=Math.abs(mod(u/(40*big)+.05*n+.05*n9,1)-.5)*2,w=m===0?lerp(-.05,.52,ss(-.35,.9,v)):.34;col=mix(col,P(u/(40*big)+.05*n+.05*n9),ss(w+.05,w-.05,f)*.94*back);break}
   case'bands':{const f=Math.abs(mod(u/(76*big),1)-.5)*2;col=mix(col,P(u/(76*big)),ss(.56,.48,f)*.92*back);break}
   case'spots':{const k=21*big,a=u/k,e=b/k+.5*mod(Math.floor(a),2),i=Math.floor(a),j=Math.floor(e),r=.22+.2*hash(i,j),dd=Math.hypot(a-i-.5-.16*(hash(j,i)-.5),e-j-.5)+.035*n9;col=mix(col,P(tile(i,j)),ss(r+.045,r-.045,dd)*.95*back);if(big>1)col=mix(col,Q(tile(i,j)),ss(r*.5+.04,r*.5-.04,dd)*back);break}
-  case'diamonds':if(m===0){const per=54*big,f=Math.abs(mod(u/per,1)-.5)*2,dd=(1-f)/.70+Math.abs(v-.40)/.46,o=u/per,z=u/27/big;col=mix(col,P(o),ss(1.02,.94,dd));col=mix(col,Q(o),ss(.72,.64,dd));col=mix(col,P(o),ss(.24,.16,dd));const zz=-.16+.13*(1-2*Math.abs(mod(u/27/big,1)-.5));col=mix(col,Q(z),ss(.085,.055,Math.abs(v-zz)));col=mix(col,P(z),ss(.06,.035,Math.abs(v-zz+.13)));col=mix(col,Q(o+.5),ss(5.4,4.2,Math.hypot(f*per/2,(v-.6)*26)))}
+  case'diamonds':if(m===0){const per=54*big,f=Math.abs(mod(u/per,1)-.5)*2,dd=(1-f)/.70+Math.abs(v-.40)/.46,o=u/per+.5,z=u/27/big;col=mix(col,P(o),ss(1.02,.94,dd));col=mix(col,Q(o),ss(.72,.64,dd));col=mix(col,P(o),ss(.24,.16,dd));const zz=-.16+.13*(1-2*Math.abs(mod(u/27/big,1)-.5));col=mix(col,Q(z),ss(.085,.055,Math.abs(v-zz)));col=mix(col,P(z),ss(.06,.035,Math.abs(v-zz+.13)));col=mix(col,Q(o-.5),ss(5.4,4.2,Math.hypot(f*per/2,(v-.6)*26)))}
     else if(m===1){const o=u/34/big+.34*Math.abs(v),q=mod(o,1);col=mix(col,P(o),ss(.40,.44,q)*ss(.90,.86,q));col=mix(col,Q(o),ss(.53,.57,q)*ss(.77,.73,q))}
     else if(m===5){const[lx,ly]=loc(d.x,d.y),o=(lx+.55*Math.abs(ly+4))/27,q=mod(o,1),on=clamp(ss(30,22,lx)+ss(62,70,lx));col=mix(col,P(o),ss(.42,.47,q)*ss(.94,.89,q)*on);col=mix(col,Q(o),ss(.56,.61,q)*ss(.80,.75,q)*on)}break;
   case'speckles':col=mix(col,P(d.id*997),ss(1-.26*big,1-.26*big+.03,d.id)*.92*back);break;
   case'edges':col=mix(col,P(d.id*997),ss(.27,.18,d.e)*.97*back);col=mix(col,c.deep,ss(.085,.035,d.e)*.75*back);break; // a clear outline round every scale, on bigger scales (see cell below)
-  case'saddle':if(m===5){const[lx,ly]=loc(d.x,d.y);col=mix(col,P(lx/26),ss(-6,-15,ly-lx*.16+2*n)*.9)}else if(m===0)col=mix(col,P(u/(44*big)),ss(.18,.5,v+.08*n)*.92);break;
+  case'saddle':if(m===5){const[lx,ly]=loc(d.x,d.y);col=mix(col,P(rain?0:lx/26),ss(-6,-15,ly-lx*.16+2*n)*.9)}else if(m===0)col=mix(col,P(u/(44*big)),ss(.18,.5,v+.08*n)*.92);break;
   case'fade':{const q=m===0?ss(.42*big,.02,t+.02*n):m===1?ss(.45,.9,t):0;col=mix(col,c.pat,q*.95);break}
   case'splotch':case'bigsplotch':{const B=p==='bigsplotch',k=(B?88:33)*big,aa=B?.011:.025,a=d.x/k,e=d.y/k,i0=Math.floor(a),j0=Math.floor(e);for(let i=i0-1;i<=i0+1;i++)for(let j=j0-1;j<=j0+1;j++){const h=hash(i,j);if(h<(B?.12:.2))continue;const h2=hash(j+7,i),h3=hash(i+31,j-5),x=a-i-.2-.6*h2,y=e-j-.2-.6*h3,q=Math.atan2(y,x),R=B?.25+.15*h:.15+.17*h,f=R*(1+.20*Math.sin(2*q+h2*6.3)+.11*Math.sin(3*q+h3*6.3)+.09*Math.sin(5*q+h*40)+.06*Math.sin(8*q+h2*30));
     let o=ss(f+aa,f-aa,Math.hypot(x,y));for(let w=0;w<(B?2:3);w++){const g=h*20+w*2.2+h2,l=R*((B?1.38:1.55)+(B?.2:.5)*hash(i+w,j)),z=.030+.035*hash(j,i+w);o=Math.max(o,ss(z+aa*.8,z-aa*.8,Math.hypot(x-Math.cos(g)*l,y-Math.sin(g)*l)))}if(o)col=mix(col,h3>.55?P2(tile(i,j)):P(tile(i,j)),o*.95*back)}break}
@@ -524,7 +524,7 @@ function patternFn(s,c,loc){const P=each(c.pat,c.bp),Q=each(c.wpat,c.bq,3),P2=ea
     const zz=(q,p)=>1-2*Math.abs(mod(q/p,1)-.5)*2;if(m===0){const p=38*big,z=zz(u,p)*.17;col=mix(col,P(u/p),ss(.125,.095,Math.abs(v-.52-z))*.96);col=mix(col,P2(u/p),ss(.075,.048,Math.abs(v-.16-z))*.96)}
     else if(m===1){const o=(u+7*zz(b,Math.max(d.r,6)*1.1))/(34*big),q=mod(o,1);col=mix(col,P(o),ss(.30,.34,q)*ss(.58,.54,q)*.95);col=mix(col,P2(o),ss(.70,.73,q)*ss(.86,.83,q)*.95)}
     else if(m===5){const[lx,ly]=loc(d.x,d.y),y=ly+15-lx*.10,z=zz(lx,26)*5;col=mix(col,P(lx/26),ss(4.4,3.4,Math.abs(y+4-z))*ss(80,72,lx)*.96);col=mix(col,P2(lx/26),ss(2.4,1.6,Math.abs(y-7-z))*ss(80,72,lx)*ss(-2,2,Math.abs(lx-41)-18)*.96)}break}
-  case'sections':if(d.leg)col=mix(col,c.leg,.97);else if(m===5){const[lx,ly]=loc(d.x,d.y),q=ly-lx*.16+1.5*n;col=mix(col,P(lx/30),ss(-9,-11.5,q)*.97);col=mix(col,P2(lx/30),ss(-21,-23,q)*.97)}
+  case'sections':if(d.leg)col=mix(col,c.leg,.97);else if(m===5){const[lx,ly]=loc(d.x,d.y),q=ly-lx*.16+1.5*n;col=mix(col,P(rain?0:lx/30),ss(-9,-11.5,q)*.97);col=mix(col,P2(rain?0:lx/30),ss(-21,-23,q)*.97)}
     else if(m===0){const w=v+.018*n;col=mix(col,P(u/60),ss(.26,.30,w)*.97);col=mix(col,P2(u/60),ss(.72,.76,w)*.97)}else col=mix(col,P(u/60),.97);break;
   }return col}}
 // ---------- wing patterns ----------
