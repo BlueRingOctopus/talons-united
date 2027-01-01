@@ -19,7 +19,7 @@ function open(saved={}){
   const document={getElementById:id=>els[id]||(els[id]=el(id)),createElement:()=>el('new'),querySelector:()=>null,documentElement:el('html'),activeElement:null};
   // the drawing worker: note what it is asked to draw, and answer at once with a tiny picture
   class Worker{postMessage(m){drawn.push(m.spec);queueMicrotask(()=>this.onmessage({data:{id:m.id,w:1,h:1,data:new Uint8ClampedArray(4),feet:[],S:1}}))}}
-  const box={document,Worker,console,queueMicrotask,devicePixelRatio:1,CSS:{escape:x=>x},ImageData:class{},Image:class{},ResizeObserver:class{observe(){}},setTimeout:()=>0,clearTimeout(){},
+  const box={document,Worker,console,queueMicrotask,devicePixelRatio:1,CSS:{escape:x=>x},ImageData:class{},Image:class{},ResizeObserver:class{observe(){}},setTimeout:()=>0,requestAnimationFrame:()=>0,clearTimeout(){},
     localStorage:{getItem:k=>kept.has(k)?kept.get(k):null,setItem:(k,v)=>kept.set(k,String(v))}};box.window=box;vm.createContext(box);
   vm.runInContext(['../js/progress.js','tribes.js','names.js','engine.js','app.js'].map(read).join('\n;\n'),box,{filename:'maker'});
   const now=()=>JSON.parse(kept.get('tu-maker-now')),body=document.getElementById('body');
@@ -92,3 +92,17 @@ test('gold scales stay hidden before book 11, and Surprise me picks real wing pa
 test('feet and claws stay inside the picture in every pose',()=>{
   for(const t of Object.keys(TRIBES))for(const pose of POSES)for(const[w,h,pad]of[[300,206,.05],[240,180,.05]]){const r=ENGINE.drawDragon({tribe:t,...TRIBES[t],webbed:t!=='sky',age:'grown',pose},{w,h,pad,foot:pad});
     for(let x=0;x<w;x++)assert(r.data[((h-1)*w+x)*4+3]<60,`${t} ${pose} touches the bottom edge`)}});
+
+/* scenes with more than one dragon */
+const PIC='data:image/webp;base64,AA==',inScene=(s,scene='sky')=>({g:{scene,time:'',list:[{s:{tribe:'sky'},x:.3,y:.9,k:.5},{s,x:.7,y:.9,k:.5}]},pic:PIC});
+test('a dragon that cannot fly is landed when a kept scene opens',async()=>{
+  for(const s of[{tribe:'silk',age:'hatchling',pose:'fly',wings:'butterfly'},{tribe:'sky',pose:'swoop',wingState:'none'},{tribe:'sky',pose:'dive',wingState:'ripped'}]){
+    const m=open({'tu-maker-shelf':[inScene(s)]});m.drawn.length=0;m.press('open',0);await new Promise(r=>setImmediate(r));
+    assert(m.drawn.some(d=>d.tribe===s.tribe&&cannotFly(d)),'the scene is drawn');for(const d of m.drawn)if(cannotFly(d))assert.ok(!AIR.includes(d.pose),d.pose)}
+});
+test('scenes with a tribe or place from after book 11 stay hidden until then',()=>{
+  const shelf=[inScene({tribe:'hive'}),inScene({tribe:'sea'},'hives'),inScene({tribe:'sea'})],shown=n=>{const m=open({'talons-united-read':n,'tu-maker-shelf':shelf});m.step(4);return m.body.innerHTML};
+  const before=shown(10),after=shown(11);
+  assert.strictEqual(before.split('data-act="open"').length-1,1);assert.strictEqual(after.split('data-act="open"').length-1,3);
+  for(const k of['hives','webs','poison']){assert.ok(!before.includes(`data-val="${k}"`),k);assert.ok(after.includes(`data-val="${k}"`),k)}
+});

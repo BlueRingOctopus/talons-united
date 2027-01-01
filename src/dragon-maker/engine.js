@@ -97,7 +97,7 @@ function solid(C,tubes,pal,mats,o={}){
   const{amb=.24,contrast=1,pattern=null,decal=null,shadow=.45}=o;tubes=tubes.filter(Boolean);if(!tubes.length)return;
   const all=[];for(const t of tubes){t.rm=0;for(let i=0;i<t.n;i++)if(t.R[i]>t.rm)t.rm=t.R[i];for(let i=0;i<t.n;i+=4)all.push([t.X[i],t.Y[i]]);all.push(t.p(t.n-1))}
   const Bx=box(C,all,Math.max(...tubes.map(t=>t.rm))+14);if(!Bx)return;const{w:W,h:H,S}=Bx,N=W*H,wx=Bx.wx,wy=Bx.wy;
-  const F=()=>new Float32Array(N),z=F().fill(-60),sd=F().fill(60),best=F().fill(-1e3),U=F(),V=F(),T=F(),RR=F().fill(1),CEL=F().fill(1),M=new Int8Array(N).fill(-1),TI=new Int16Array(N).fill(-1);
+  const F=()=>new Float32Array(N),z=F().fill(-60),sd=F().fill(60),best=F().fill(-1e3),U=F(),V=F(),T=F(),RR=F().fill(1),CEL=F().fill(1),M=new Int8Array(N).fill(-1),TI=new Int16Array(N).fill(-1),BV=F().fill(-9);
   const cand=new Int32Array(4096);
   tubes.forEach((t,ti)=>{const km=Math.max(...t.k),pad=t.rm+km+3,fl=t.flat||1;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<t.n;i++){a=Math.min(a,t.X[i]);c=Math.max(c,t.X[i]);b=Math.min(b,t.Y[i]);d=Math.max(d,t.Y[i])}
     const x0=Math.max(0,Math.floor((a-pad-wx)*S)),x1=Math.min(W,Math.ceil((c+pad-wx)*S)),y0=Math.max(0,Math.floor((b-pad-wy)*S)),y1=Math.min(H,Math.ceil((d+pad-wy)*S)),G=8,st=8,hd=G*.7072/S+.5;
@@ -105,7 +105,7 @@ function solid(C,tubes,pal,mats,o={}){
       dm=Math.sqrt(dm);if(dm>pad+hd+st)continue;const lim=(dm+2*hd+st)**2;let nc=0;for(let i=st/2|0;i<t.n+st/2;i+=st){const q=Math.min(i,t.n-1);if((t.X[q]-cx)**2+(t.Y[q]-cy)**2<=lim)cand[nc++]=i-(st/2|0)}
       const ye=Math.min(by+G,y1),xe=Math.min(bx+G,x1);
       for(let y=by;y<ye;y++)for(let x=bx;x<xe;x++){const px=wx+(x+.5)/S,py=wy+(y+.5)/S;let bd=1e12,bi=0;for(let q=0;q<nc;q++)for(let i=cand[q],e=Math.min(i+st,t.n);i<e;i++){const dx=t.X[i]-px,dy=t.Y[i]-py,g=dx*dx+dy*dy;if(g<bd){bd=g;bi=i}}
-        const ds=Math.sqrt(bd);if(ds>pad)continue;const r=t.R[bi],rx=px-t.X[bi],ry=py-t.Y[bi],side=rx*t.TY[bi]-ry*t.TX[bi],al=rx*t.TX[bi]+ry*t.TY[bi],k=even(t.T[bi],t.k),sdi=ds-r,rs=Math.max(r,.3);
+        const ds=Math.sqrt(bd);if(ds>pad)continue;const r=t.R[bi],rx=px-t.X[bi],ry=py-t.Y[bi],side=rx*t.TY[bi]-ry*t.TX[bi],al=rx*t.TX[bi]+ry*t.TY[bi],k=even(t.T[bi],t.k),sdi=ds-r,rs=Math.max(r,.3);if(t.trunk&&sdi<0)BV[y*W+x]=side/rs;if(t.hip&&t.T[bi]<t.hip&&BV[y*W+x]>-.30)continue; // a leg starts at the top of the underbelly
         const zi=(sdi<0?Math.sqrt(Math.max(0,1-(ds/rs)**2))*r*fl:-sdi*(1+14/Math.max(k,1)))+even(t.T[bi],t.z),j=y*W+x;
         let h=Math.max(0,k-Math.abs(z[j]-zi))/k;z[j]=Math.max(z[j],zi)+h*h*k*.25;h=Math.max(0,k-Math.abs(sd[j]-sdi))/k;sd[j]=Math.min(sd[j],sdi)-h*h*k*.25;
         if(zi>best[j]){best[j]=zi;U[j]=t.U[bi]+al;V[j]=clamp(side/rs,-1,1);T[j]=t.T[bi];RR[j]=r;M[j]=t.m;TI[j]=ti;CEL[j]=t.cell||clamp(r*.27,2.6,9)}}}});
@@ -265,12 +265,15 @@ function build(s){ // turn choices into joints
   let q0=1,tc=0;if(ct){const tot=cum[cum.length-1],tt=i=>cum[i*16]/tot,m=P.hip-1,th=tt(ct.n),tb=tt(ct.n-1),rb=P.prof[m-1][2]*1.24;tc=tt(ct.roll-1);let o=0;const w=crom(sp,16);for(let i=1;i<w.length;i++)o+=len(sub(w[i],w[i-1]));q0=o/tot;
     pr=[[0,3],[tc*.12,6],[tc*.5,8.6],[tc,11],[lerp(tc,tb,.5),Math.max(13,rb*.8)],[tb,rb]].map(([t,r])=>[t,r*A.R]).concat(pr.slice(P.hip))}
   const hd=nk([P.head[0],P.head[1]]),W=q=>{const f=p=>add(P.Sh,mul(sub(p,P.Sh),ws));return{...q,e:f(q.e),w:f(q.w),tips:q.tips.map(f),h:mixp(q.so,q.h,Math.min(1,.45+.55*ws))}};
+  const B=lin(ct?[...ct.now,...sp.slice(P.hip)]:sp,pr,16,{m:0,k:[10,14],z:[0,0,0,0,0,0,0,-2,-22],trunk:1});
+  // the near legs start at the top of the underbelly, so slide their top joints down to it
+  const low=p=>{let b=1e9,i=0;for(let j=0;j<B.n;j++){const d=(B.X[j]-p[0])**2+(B.Y[j]-p[1])**2;if(d<b){b=d;i=j}}const n=B.nn(i),v=((p[0]-B.X[i])*n[0]+(p[1]-B.Y[i])*n[1])/B.R[i];return v>-.42?sub(p,mul(n,(v+.42)*B.R[i])):p},down=L=>[L[0].map((p,i)=>i<2?low(p):p),L[1],L[2]];
   const bl=q=>q&&q.map(([a,b,w])=>[a,add(a,mul(sub(b,a),ws)),w]);
-  return{P,A,bk,ws,sp,pr,at,B:lin(ct?[...ct.now,...sp.slice(P.hip)]:sp,pr,16,{m:0,k:[10,14],z:[0,0,0,0,0,0,0,-2,-22]}),HC:hd,HS:1.40*A.head,HA:P.head[2]*Math.PI/180,near:W(P.near),far:W(P.far),bf:bl(P.bf),bn:bl(P.bn),ct,on:t=>1-(1-t)*q0,off:t=>Math.max(0,1-(1-t)/q0),t0:ct?tc*1.6:at(...P.t0)}}
+  return{P:{...P,H1:down(P.H1),F1:down(P.F1)},base:P,A,bk,ws,sp,pr,at,B,HC:hd,HS:1.40*A.head,HA:P.head[2]*Math.PI/180,near:W(P.near),far:W(P.far),bf:bl(P.bf),bn:bl(P.bn),ct,on:t=>1-(1-t)*q0,off:t=>Math.max(0,1-(1-t)/q0),t0:ct?tc*1.6:at(...P.t0)}}
 function blade([a,b,wk],bf){const d=sub(b,a),L=len(d),u=mul(d,1/L),K=L/400,wd=(bf?225:118)*wk*Math.min(1.1,K);let nn=[u[1],-u[0]];if(nn[1]>0)nn=mul(nn,-1);
       const q=(t,v)=>add(add(a,mul(d,t)),mul(nn,v*wd)),out=(bf?[[0,.02],[.2,.2],[.5,.42],[.82,.5],[1,.34],[1.03,.08],[.95,-.2],[.97,-.42],[.82,-.62],[.66,-.62],[.52,-.8],[.34,-.66],[.14,-.3]]:[[0,.03],[.25,.2],[.6,.36],[.9,.34],[1.03,.08],[.95,-.25],[.74,-.5],[.45,-.52],[.18,-.28]]).map(p=>q(...p));return{L,K,q,out}}
 /* the IceWing tail: goes on from the end of the body as a long thin whip */
-function whip(g){const B=g.B,E=B.p(0),td=mul(B.t(0),-1),tn=mul(B.nn(0),[POSES.sit,POSES.sniff,POSES.rear,POSES.crouch,POSES.sleep].includes(g.P)?-1:1),k=g.A.tail*1.05,f=(a,b)=>add(E,add(mul(td,a*k),mul(tn,b*k))),line=crom([f(-26,0),f(0,0),f(36,-7),f(74,-4),f(106,12),f(128,34),f(140,60)],8),n=line.length,tip=line[n-1],d=unit(sub(tip,line[n-5]));return{line,tip,d,u:[-d[1],d[0]],k}}
+function whip(g){const B=g.B,E=B.p(0),td=mul(B.t(0),-1),tn=mul(B.nn(0),[POSES.sit,POSES.sniff,POSES.rear,POSES.crouch,POSES.sleep].includes(g.base)?-1:1),k=g.A.tail*1.05,f=(a,b)=>add(E,add(mul(td,a*k),mul(tn,b*k))),line=crom([f(-26,0),f(0,0),f(36,-7),f(74,-4),f(106,12),f(128,34),f(140,60)],8),n=line.length,tip=line[n-1],d=unit(sub(tip,line[n-5]));return{line,tip,d,u:[-d[1],d[0]],k}}
 /* wingbuds: young dragons with butterfly wings have these small curled-up beginnings of wings instead */
 const budding=s=>s.wings==='butterfly'&&(s.age==='hatchling'||s.age==='dragonet');
 /* THE RULE: a dragon with wingbuds, or with no wings, never flies or swoops. It stands instead.
@@ -330,7 +333,7 @@ function drawDragon(s,fr){
     {c:mix(d,[.42,.10,.14],.6),tex:'skin',hi:[.7,.3,.32],lo:scale(d,.4),spec:.05},
     {c:mix(c.memb,d,.35*f),end:mix(c.wpat,d,.35*f),e0:.5,top:mix(c.pat,d,.1+.3*f),topa:.6,tex:'skin',hi:mix(c.memb,WHITE,.55),lo:mix(scale(c.memb,.5),d,.35),spec:.22*q},...(c.bone?[boneMat(f,0),boneMat(f,1)]:[])]};
   const pattern=patternFn(s,c,loc),boneMat=(f,skin)=>{const k=f?mix(c.bone,c.deep,.3):c.bone,d=mix(scale(c.bone,.38),c.deep,.3);return{c:k,top:mix(k,d,.5),topa:.3,end:skin?mix(k,d,.25):null,e0:.3,tex:skin?'skin':'scale',hi:mix(k,WHITE,.4),lo:d,spec:.16*(f?.5:1),amp:.24}},farPattern=s.pattern==='sections'?patternFn(s,{...c,leg:mix(c.leg,c.deep,.3)},loc):pattern,feet=[];if(s.pattern==='edges')pattern.cell={small:1.5,medium:2,large:2.7}[s.patSize]||2;
-  const leg=(q,f)=>{const pts=q[0].map((p,i)=>!i&&!f?mixp(p,q[0][1],.16):p),sc=q[2]*1.28*A.foot,k0=[f?1.3:1.10,f?1.5:1.42,1.72,1.72,1.6],rr=q[1].map((r,i)=>r*k0[i]*(i<2?bk:1)*A.leg*lerp(1,A.R,.7)),z=f?0:28,o=[lin(pts,rr,16,{m:1,k:[3,6,10,6],z:f?[0]:[38,34,30,28],cell:5.2*sc})];
+  const leg=(q,f)=>{const pts=q[0].map((p,i)=>p),sc=q[2]*1.28*A.foot,k0=[f?1.3:1.10,f?1.5:1.42,1.72,1.72,1.6],rr=q[1].map((r,i)=>r*k0[i]*(i<2?bk:1)*A.leg*lerp(1,A.R,.7)),z=f?0:28,o=[lin(pts,rr,16,{m:1,k:[3,6,10,6],z:f?[0]:[38,34,30,28],cell:5.2*sc,hip:f?0:.5})];
     const an=pts[4],pv=pts[3],d=unit(sub(an,pv)),R=a=>[d[0]*Math.cos(a)-d[1]*Math.sin(a),d[0]*Math.sin(a)+d[1]*Math.cos(a)],web=s.webbed,L=(web?31:25)*sc,ends=[];
     for(const a of web?[-.85,-.32,.18,.66]:[-.62,-.12,.4]){const a1=add(an,mul(R(a*.8),8*sc)),a2=add(add(an,mul(R(a),L*.62)),mul(R(a-1.57),3.5*sc*(d[0]>0?1:-1))),a3=add(add(an,mul(R(a*1.06),L)),[0,2]);
       o.push(lin([sub(an,mul(d,5*sc)),a1,a2,a3],[7*sc,5.4*sc,4.7*sc,3.6*sc],10,{m:1,k:[7,3],z:[z,z+3],cell:3.2*sc}));const e=unit(sub(a3,a2));ends.push(a3);let dn=[-e[1],e[0]];if(dn[1]<0)dn=mul(dn,-1);
@@ -575,7 +578,7 @@ function scarLines(s,g_,g,gj){const{B,P,A}=g_,o=[],on=g_.on,E=A.eye,left=s.facin
   if(s.scJaw)o.push([[gj(36,24),gj(47,30),gj(61,37)],2.1,5],[[gj(43,35),gj(50,30),gj(55,24)],1.6,5]);
   if(s.scFace)o.push(...talonprint((x,y)=>g(-4+x*.92+y*.38,1+y*.92-x*.38),25,5));
   if(s.scBody){const q=body(.60,.16);o.push(...talonprint(q.at,.70,0).map(l=>[l[0],l[1]*q.R,l[2],l[3]]))}
-  if(s.scThigh){const r=P.H1[1][0]*A.leg,at=limb(P.H1,.24,0);o.push(...talonprint((x,y)=>at(y,-x),r*1.1,1))}
+  if(s.scThigh){const r=P.H1[1][0]*A.leg,at=limb(P.H1,.33,0);o.push(...talonprint((x,y)=>at(y,-x),r*.86,1))}
   if(s.scNeck){const q=body(.83,.20);for(const k of[-1,1])for(let i=0;i<5;i++){const a=(i-2)*.36,x=Math.sin(a)*.72,y=k*(.12+Math.cos(a)*.32),z=.07+.02*(i%2);o.push([[q.at(x,y-z),q.at(x*1.04,y+z)],q.R*.085,0,1])}}
   if(s.scClaws){const q=body(.475,.20);[-.36,0,.36].forEach((x,i)=>o.push([[q.at(x+.30,-.52+.06*i),q.at(x+.10,-.05),q.at(x-.22,.46-.05*i)],q.R*.062,-1]))}
   if(s.scBolt){const q=body(.715,.16);o.push([[[.34,-.5],[.02,-.16],[.26,-.06],[-.08,.2],[.12,.28],[-.2,.62]].map(p=>q.at(...p)),q.R*.05,0,2])}

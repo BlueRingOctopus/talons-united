@@ -5,6 +5,7 @@ const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>`
 // every place: its picture, its shadow color, and the time of day the first picture shows. Other times are art/t-place-time.webp
 const TIMES=[['sunrise','Sunrise'],['day','Day'],['sunset','Sunset'],['night','Night']],PLACES={};for(const k in TRIBES)PLACES[k]={pic:TRIBES[k].scene,deep:TRIBES[k].ui[0],own:{sky:'sunset',night:'night'}[k]||'day'};
 Object.assign(PLACES,{cave:{pic:'scene-cave.webp',deep:'#2c2150',own:'day'},berg:{pic:'scene-berg.webp',deep:'#1d4a7d',own:'day'},oasis:{pic:'scene-oasis.webp',deep:'#5e3212',own:'day'}});
+for(const[k,deep]of Object.entries({skypal:'#5e2430',seapal:'#17506f',summer:'#284a7c',mudpal:'#42200f',sandpal:'#6a3c1a',icepal:'#2b5f92',nightpal:'#1f1546',village:'#1f4a2c',hives:'#4a2812',webs:'#5a3a7c',poison:'#0f3034',school:'#33463f',volcano:'#241828',beach:'#8a5a28',clouds:'#4a5a94'}))PLACES[k]={pic:`scene-${k}.webp`,deep,own:'day'};
 const timeOf=(id,t)=>TIMES.some(x=>x[0]===t)?t:PLACES[id].own,picOf=(id,t)=>(t=timeOf(id,t))===PLACES[id].own?PLACES[id].pic:`t-${id}-${t}.webp`,deepOf=(id,t)=>timeOf(id,t)==='night'?'#120d2c':PLACES[id].deep;
 const STEPS=['Tribe','Age','Pose','Customize','Finish'];
 const AGE=[['hatchling','Hatchling','Just out of the egg'],['dragonet','Dragonet','Young and growing'],['grown','Grown-up','Full size'],['elder','Elder','Long horns, worn wings']];
@@ -38,7 +39,7 @@ const fresh=()=>({tribe:'sky',tribe2:'',age:'grown',pose:'fly',facing:'right',sc
 // ---------- what we remember (only in this browser) ----------
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
 // Three tribes, their places and the features that come from them stay out of sight, with no hint, until a fan has finished book 11
-const LATEBOOK=11,LATE=['silk','hive','leaf'],BOOKS=16,LATELOOK={wings:['butterfly','clear'],horns:['feelers','wood'],wingPattern:['veins'],tail:['leaf'],pattern:['saddle'],...Object.fromEntries(GOLD.map(e=>[e[0],[true]])),line:[true]};
+const LATEBOOK=11,LATE=['silk','hive','leaf','hives','webs','poison'],BOOKS=16,LATELOOK={wings:['butterfly','clear'],horns:['feelers','wood'],wingPattern:['veins'],tail:['leaf'],pattern:['saddle'],...Object.fromEntries(GOLD.map(e=>[e[0],[true]])),line:[true]};
 let read=Progress.get()??0;   // shared with the rest of the site
 const canSee=t=>read>=LATEBOOK||!LATE.includes(t),canUse=(k,v)=>read>=LATEBOOK||!LATELOOK[k]?.includes(v),late=s=>!!s&&([s.tribe,s.tribe2,s.scene].some(t=>!canSee(t))||Object.keys(LATELOOK).some(k=>!canUse(k,s[k]))),open10=()=>Object.keys(TRIBES).filter(canSee);
 const allowed=new Map([['age',AGE],['pose',POSE],['facing',FACING],...Object.values(TABS).filter(Boolean).flat().map(g=>[g[0],g[3]])]);
@@ -65,9 +66,10 @@ const cv=$('cv'),cx=cv.getContext('2d'),pics={};let last=null,turn=0;
 function scene(id,time,cb){const src=picOf(id,time),p=pics[src]||(pics[src]=new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{delete pics[src];ok(null)};i.src='../art/'+src}));p.then(cb);return p}
 function compose(ctx,W,H,img,r,dragon,deep){ // place, shadow, dragon
   ctx.clearRect(0,0,W,H);if(img){const iw=img.naturalWidth||1600,ih=img.naturalHeight||900,k=Math.max(W/iw,H/ih);ctx.drawImage(img,(W-iw*k)/2,H-ih*k,iw*k,ih*k)}else{ctx.fillStyle='#cfe3ee';ctx.fillRect(0,0,W,H)}
-  if(!dragon)return;const q=W/r.w;if(r.ground&&!r.close){ctx.save();ctx.fillStyle=deep;const y=Math.max(...r.feet.map(f=>f[1]));const sh=(x,y,a,b,o)=>{for(let i=4;i>0;i--){ctx.globalAlpha=o/4;ctx.beginPath();ctx.ellipse(x*q,y*q,a*q*(.55+i*.15),b*q*(.55+i*.15),0,0,7);ctx.fill()}};
-    sh(r.mid,y-8*r.S,r.wide*.36,17*r.S,.30);for(const f of r.feet)sh(f[0],f[1]-2*r.S,40*r.S,8*r.S,.36);ctx.restore()}
+  if(!dragon)return;shade(ctx,r,deep,W/r.w);
   ctx.imageSmoothingQuality='high';ctx.drawImage(dragon,0,0,W,H)}
+function shade(ctx,r,deep,q){if(r.ground&&!r.close){ctx.save();ctx.fillStyle=deep;const y=Math.max(...r.feet.map(f=>f[1]));const sh=(x,y,a,b,o)=>{for(let i=4;i>0;i--){ctx.globalAlpha=o/4;ctx.beginPath();ctx.ellipse(x*q,y*q,a*q*(.55+i*.15),b*q*(.55+i*.15),0,0,7);ctx.fill()}};
+    sh(r.mid,y-8*r.S,r.wide*.36,17*r.S,.30);for(const f of r.feet)sh(f[0],f[1]-2*r.S,40*r.S,8*r.S,.36);ctx.restore()}}
 function paintStage(){if(!last)return;const t=turn;scene(last.scene,last.time,img=>{if(t===turn)compose(cx,cv.width,cv.height,img,last.r,last.c,deepOf(last.scene,last.time))})}
 function frameFor(w,h,close){return close?{w,h,view:'head'}:{w,h,pad:.045,foot:.075,top:h/w>.75?.12:.07}}
 function draw(){const b=$('view').getBoundingClientRect();if(b.width<10)return;const k=Math.min(devicePixelRatio||1,2,1500/b.width),W=Math.round(b.width*k),H=Math.round(b.height*k),t=++turn,sc=S.scene,tm=S.time,cl=closer;
@@ -117,11 +119,13 @@ Customize(){let h=`<h2>Make it yours</h2><div class="row" role="group" aria-labe
   return h+`<div class="row"><button type="button" class="chip" data-act="reset">Put the tribe's own look back</button></div>`},
 Finish(){const all=nameIdeas(S.tribe,S.tribe2),n=S.tribe2?4:6,p=ideas*n%(Math.ceil(all.length/n)*n),list=all.slice(p,p+n);
   return`<h2>Name your dragon</h2><label for="nm">Make up a dragon name, not your real name.</label><input type="text" id="nm" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(S.name)}"><h3>Stuck? Try one of these</h3><p>${S.tribe2?'They are colors, animals and plants that fit your two tribes.':'They are colors, animals and plants that fit this tribe.'}</p><div class="row">${list.map(n=>btn('chip','name',n,S.name===n,n)).join('')}<button type="button" class="chip" data-act="ideas">More ideas</button></div>
-  <h3>Where is your dragon?</h3><div class="grid scenes">${Object.keys(PLACES).filter(canSee).map(k=>btn('opt','scene',k,S.scene===k,`<img src="../art/${picOf(k,S.time)}" alt="">${PLACE[k]}`)).join('')}</div><h3>What time of day is it?</h3><div class="row">${TIMES.map(([k,n])=>btn('chip','time',k,timeOf(S.scene,S.time)===k,n)).join('')}</div>
+  <h3>Where is your dragon?</h3>${GROUPS.map(([h,l])=>`<p><b>${h}</b></p><div class="grid scenes">${l.filter(canSee).map(k=>btn('opt','scene',k,S.scene===k,`<img loading="lazy" decoding="async" src="../art/${picOf(k,S.time)}" alt="">${PLACE[k]}`)).join('')}</div>`).join('')}<h3>What time of day is it?</h3><div class="row">${TIMES.map(([k,n])=>btn('chip','time',k,timeOf(S.scene,S.time)===k,n)).join('')}</div>
   <label class="tick" for="tagged"><input type="checkbox" id="tagged"${S.tagged?' checked':''}>Write the name on the picture</label>
   <button type="button" class="go" data-act="save" style="flex:none">Save my picture</button><button type="button" class="go" data-act="keep" style="flex:none;background:var(--tint);color:var(--deep)">Keep on my shelf</button>
-  <h2 style="margin-top:12px">My shelf</h2><p>${shelf.some(d=>!late(d.s))?'Tap a dragon to open it again.':'Dragons you keep will wait here.'} The shelf stays in this browser on this device. Nobody else can see it.</p>${shelf.some(d=>!late(d.s))?`<div class="grid shelf">${shelf.map((d,i)=>late(d.s)?'':`<div>${btn('opt','open',i,false,`<img src="${d.pic}" alt="">${esc(d.s.name||'No name yet')}`)}<button type="button" class="bye" data-act="bye" data-val="${i}" aria-label="Take ${esc(d.s.name||'this dragon')} off the shelf">${bye===i?'Sure?':'Remove'}</button></div>`).join('')}</div>`:''}`}};
-const PLACE={sky:'Mountains',sea:'Under the sea',rain:'Rainforest',sand:'Desert',mud:'Swamp',ice:'Glacier',night:'Pine hills',silk:'Flower field',hive:'Savannah',leaf:'Jungle',cave:'Crystal cave',berg:'Icy ocean',oasis:'Desert oasis'};let bye=-1;
+  <button type="button" class="go" data-act="arrange" style="flex:none;background:var(--tint);color:var(--deep)">Move, resize or add more dragons</button>
+  <h2 style="margin-top:12px">My shelf</h2><p>${shelf.some(d=>!hid(d))?'Tap a dragon or a scene to open it again. Tap Add my dragon to put the dragon you just made in the same picture.':'Dragons and scenes you keep will wait here.'} The shelf stays in this browser on this device. Nobody else can see it.</p>${shelf.some(d=>!hid(d))?`<div class="grid shelf">${shelf.map((d,i)=>{if(hid(d))return'';const n=d.g?`Scene with ${d.g.list.length} dragon${d.g.list.length>1?'s':''}`:d.s.name||'No name yet';return`<div>${btn('opt','open',i,false,`<img src="${d.pic}" alt="">${esc(n)}`)}${btn('chip','add',i,false,'Add my dragon',`Add my dragon to ${n}`).replace(' aria-pressed="false"','')}<button type="button" class="bye" data-act="bye" data-val="${i}" aria-label="Take ${esc(n)} off the shelf">${bye===i?'Sure?':'Remove'}</button></div>`}).join('')}</div>`:''}`}};
+const PLACE={sky:'Mountains',sea:'Under the sea',rain:'Rainforest',sand:'Desert',mud:'Swamp',ice:'Glacier',night:'Pine hills',silk:'Flower field',hive:'Savannah',leaf:'Jungle',cave:'Crystal cave',berg:'Icy ocean',oasis:'Desert oasis',skypal:'SkyWing palace',seapal:'SeaWing deep palace',summer:'SeaWing summer palace',mudpal:'MudWing palace',sandpal:'SandWing palace',icepal:'IceWing palace',nightpal:'NightWing palace',village:'RainWing village',hives:'The hives',webs:'SilkWing webs',poison:'Poison jungle',school:'Mountain school',volcano:'Volcano island',beach:'Beach',clouds:'Above the clouds'},
+  GROUPS=[['Where the tribes live',Object.keys(TRIBES)],['Palaces, villages and hives',['skypal','seapal','summer','mudpal','sandpal','icepal','nightpal','village','hives','webs']],['More places',['cave','berg','oasis','beach','clouds','school','volcano','poison']]];let bye=-1;
 let shown='';
 function render(){dropThumbs();const B=$('body'),key=step+tab+mixing,top=key===shown?B.scrollTop:0,f=document.activeElement,fk=f&&B.contains(f)?(f.id?'#'+f.id:`[data-act="${f.dataset.act}"][data-val="${CSS.escape(f.dataset.val||'')}"]`):'';shown=key;
   $('steps').innerHTML=STEPS.map((s,i)=>`<button type="button" data-step="${i}"${i===step?' aria-current="step"':''}><i>${i+1}</i>${s}</button>`).join('');
@@ -143,10 +147,13 @@ age(v){set({age:v})},pose(v){set({pose:v})},tab(v){tab=v;render()},slot(v){slot=
 // an eye scar is on one side of the face, so picking it turns the dragon to show that side
 scar(v){const on=!S[v],o={[v]:on};if(on&&v==='scEyeR')o.facing='right';if(on&&v==='scEyeL')o.facing='left';set(o)},noscars(){set(Object.fromEntries(SCAR.map(([k])=>[k,false])))},face(v){set({facing:v})},
 reset(){set(lookOf(S.tribe,S.tribe2))},name(v){set({name:v})},ideas(){ideas++;render()},scene(v){set({scene:v})},time(v){set({time:v})},
-open(v){const d=shelf[v];if(d&&!late(d.s)){set(clean(d.s));mixing=!!S.tribe2;say(describe());render()}},
+open(v){const d=shelf[v];if(!d||hid(d))return;if(d.g)stageScene(d.g,d);else{set(clean(d.s));mixing=!!S.tribe2;say(describe());render()}},
 bye(v){v=+v;if(bye===v){shelf.splice(v,1);bye=-1;keepShelf()}else bye=v;render()},
 keep(){ask('',1,S,{w:240,h:180,pad:.05,foot:.05},r=>{const pic=toCanvas(r).toDataURL('image/webp',.8);shelf.unshift({s:{...S},pic});shelf=shelf.slice(0,24);if(keepShelf())say('Kept on your shelf');render();document.querySelector('.shelf')?.scrollIntoView({block:'nearest'})})},
-save(){picture()}};
+save(){picture()},
+arrange(){stageScene({scene:S.scene,time:S.time,list:[spot(S,.5)]})},
+// the dragon being made joins a scene from the shelf. A single dragon on the shelf becomes a new scene, and stays on the shelf too
+add(v){const d=shelf[v];if(!d||hid(d))return;const g=d.g?{...d.g,list:[...d.g.list]}:{scene:d.s.scene,time:d.s.time,list:[{...spot(d.s,.28),k:.62}]};if(g.list.length>=MOST)return say('This scene is full');g.list.push({...spot(S,d.g?.5:.73),k:.62});stageScene(g,d.g?d:null,true)}};
 $('body').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const[a,k]=b.dataset.act.split(':');if(a==='set')set({[k]:b.dataset.val});else{if(a!=='bye')bye=-1;act[a](b.dataset.val)}});
 $('body').addEventListener('change',e=>{if(e.target.id==='book')setRead(+e.target.value)});
 let typing=0;
@@ -160,17 +167,61 @@ $('surprise').onclick=surprise;$('close').onclick=()=>{closer=!closer;$('close')
 // ---------- saving the picture ----------
 let blob=null;
 const downloads={save({filename,data}){const a=document.createElement('a'),u=URL.createObjectURL(data);a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),10000)}};
-const fileName=()=>(S.name.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'my-dragon')+'.png';
+let picName='';const fileName=()=>(picName.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'my-dragon')+'.png';
 function how(){$('picsave').hidden=!downloads||!blob;$('pichow').textContent=!blob?'Painting your dragon…':downloads?'':'To save it, right-click the picture, or press and hold it on a phone or tablet.'}
-function picture(){const W=1600,H=1000,s={...S};blob=null;$('picimg').removeAttribute('src');$('picimg').alt=describe();how();$('pic').showModal();
+function picture(){const W=1600,H=1000,s={...S};blob=null;picName=S.name;$('pich').textContent='Your dragon picture';$('picimg').removeAttribute('src');$('picimg').alt=describe();how();$('pic').showModal();
   ask('pic',0,s,{w:W,h:H,pad:.045,foot:s.tagged&&s.name?.09:.075,top:.02},r=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');Promise.all([scene(s.scene,s.time,()=>{}),document.fonts?.load('700 60px Almendra')]).then(([img])=>{compose(x,W,H,img,r,toCanvas(r),deepOf(s.scene,s.time));
     if(s.tagged&&s.name.trim()){const n=s.name.trim();x.font='700 62px Almendra, Georgia, serif';const w=x.measureText(n).width+64,X=W-w-34,Y=34,h=88;x.fillStyle='#fff';x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,[8,34,8,34]):x.rect(X,Y,w,h);x.fill();x.fillStyle=TRIBES[s.tribe].ui[0];x.textBaseline='middle';x.fillText(n,X+32,Y+h/2+3)}
     c.toBlob(b=>{blob=b;$('picimg').src=c.toDataURL('image/png');how();say('Your picture is ready')},'image/png')})})}
 $('picsave').onclick=async()=>{if(!downloads||!blob)return;try{await downloads.save({filename:fileName(),data:blob});$('pichow').textContent='Saved.'}catch(e){$('pichow').textContent="It didn't save this time. You can try again, or right-click the picture to save it. On a phone or tablet, press and hold it."}};
 $('picclose').onclick=()=>$('pic').close();
 
+// ---------- a scene with one or more dragons ----------
+// g = {scene, time, list:[{s: the dragon, x, y: where its feet are (0 to 1 across and down), k: its size}]}
+const MOST=8,SW=1600,SH=1000,num=(v,a,b,d)=>typeof v==='number'&&isFinite(v)?Math.min(b,Math.max(a,v)):d,spot=(s,x)=>({s:{...s},x,y:AIR.includes(s.pose)?.80:.92,k:.8});
+function cleanScene(g){g=g&&typeof g==='object'?g:{};return{scene:typeof g.scene==='string'&&Object.hasOwn(PLACES,g.scene)?g.scene:'sky',time:TIMES.some(x=>x[0]===g.time)?g.time:'',list:(Array.isArray(g.list)?g.list:[]).filter(d=>d&&d.s).slice(0,MOST).map(d=>({s:clean(d.s),x:num(d.x,0,1,.5),y:num(d.y,.1,1.1,.92),k:num(d.k,.2,1.6,.8)}))}}
+const hid=d=>d.g?!canSee(d.g.scene)||d.g.list.some(x=>late(x.s)):late(d.s);
+let G=null,pick1=0,from=null,kept=true,leaving=false,sprites=new Map(),gframe=0;
+const gname=d=>{const nm=q=>q.s.name.trim()||TRIBES[q.s.tribe].name,n=nm(d),same=G?G.list.filter(q=>nm(q)===n):[];return same.length>1?`${n} ${same.indexOf(d)+1}`:n};
+function stageScene(g,item,changed){G={...g,list:g.list.map(d=>({...d}))};from=item||null;pick1=G.list.length-1;kept=!changed&&!!item;leaving=false;$('sc').showModal();scenePanel();sceneDraw();if(changed)say('Your dragon is in the scene. Drag it to move it.')}
+// every dragon is painted once, then only moved and stretched
+function sprite(d,w,pri,cb){const key=JSON.stringify(d.s)+w;const p=sprites.get(key);if(p){if(!p.busy)cb(p);else p.wait.push(cb);return}const n={busy:true,wait:[cb]};sprites.set(key,n);if(sprites.size>40)sprites.delete(sprites.keys().next().value);
+  ask('',pri,d.s,{w,h:Math.round(w*SH/SW),pad:.045,foot:.075,top:.02},r=>{n.c=toCanvas(r);n.r=r;n.base=r.low??r.h;n.mid=r.mid??r.w/2;n.busy=false;n.wait.forEach(f=>f(n));n.wait=0})}
+const put1=(d,p,W,H)=>{const q=W/p.c.width*d.k;return{q,x:d.x*W-p.mid*q,y:d.y*H-p.base*q}};
+function paintScene(ctx,W,H,img,L){compose(ctx,W,H,img);for(const[d,p]of L){if(!p||!p.c)continue;const o=put1(d,p,W,H);ctx.save();ctx.translate(o.x,o.y);shade(ctx,p.r,deepOf(G.scene,G.time),o.q);ctx.imageSmoothingQuality='high';ctx.drawImage(p.c,0,0,p.c.width*o.q,p.c.height*o.q);ctx.restore()}}
+const live=d=>{const p=sprites.get(JSON.stringify(d.s)+900);return p&&!p.busy?p:null};
+function outline(p){if(p.box)return p.box;const w=p.c.width,h=p.c.height,a=p.c.getContext('2d').getImageData(0,0,w,h).data;let x0=w,y0=h,x1=0,y1=0;for(let y=0;y<h;y+=3)for(let x=0;x<w;x+=3)if(a[(y*w+x)*4+3]>40){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}p.a=a;return p.box=[x0,y0,x1,y1]}
+function sceneDraw(){if(!G||gframe)return;gframe=1;requestAnimationFrame(()=>{gframe=0;if(!G)return;const c=$('sccv'),x=c.getContext('2d'),g=G;scene(G.scene,G.time,img=>{if(G!==g)return;const L=G.list.map(d=>[d,live(d)]);paintScene(x,SW,SH,img,L);
+  const d=G.list[pick1],p=d&&live(d);if(p){const o=put1(d,p,SW,SH),b=outline(p);x.save();x.lineWidth=5;x.setLineDash([18,12]);for(const[col,off]of[['#24141c',0],['#fff',15]]){x.strokeStyle=col;x.lineDashOffset=off;x.beginPath();x.rect(o.x+b[0]*o.q-10,o.y+b[1]*o.q-10,(b[2]-b[0])*o.q+20,(b[3]-b[1])*o.q+20);x.stroke()}x.restore()}
+  $('scbusy').hidden=L.every(q=>q[1])})});for(const d of G.list)if(!sprites.has(JSON.stringify(d.s)+900))sprite(d,900,0,sceneDraw)}
+function scenePanel(){const d=G.list[pick1],o=(l,v)=>l.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${esc(n)}</option>`).join(''),more=[['me',S,''],...shelf.map((q,i)=>!q.g&&!hid(q)?[i,q.s,q.pic]:0).filter(Boolean)];
+  $('scbody').innerHTML=`${d?`<h3>Which dragon?</h3><div class="row">${G.list.map((q,i)=>btn('chip','pick',i,i===pick1,esc(gname(q)))).join('')}</div>
+  <label for="scsize"><b>Size</b></label><div class="size"><span aria-hidden="true">Small</span><input type="range" id="scsize" min="20" max="160" step="1" value="${Math.round(d.k*100)}" aria-label="Size of ${esc(gname(d))}"><span aria-hidden="true">Big</span></div>
+  <div class="row">${btn('chip','turn','',0,'Turn around')}${G.list.length>1?btn('chip','front','',0,'Bring to the front'):''}${btn('chip','out','',0,'Take out')}</div>`.replaceAll(' aria-pressed="false" data',' data'):'<p>There are no dragons in this scene. Add one below.</p>'}
+  <h3>Add a dragon</h3>${G.list.length>=MOST?`<p>This scene is full. It holds ${MOST} dragons.</p>`:`<div class="grid">${more.map(([k,q,pic])=>btn('opt','join',k,false,`${pic?`<img src="${pic}" alt="">`:`<canvas id="scme" width="240" height="180"></canvas>`}${k==='me'?'The one I am making':esc(q.name||'No name yet')}`)).join('')}</div>`}
+  <div class="two"><label for="scplace"><b>Place</b><select id="scplace">${GROUPS.map(([h,l])=>`<optgroup label="${h}">${o(l.filter(canSee).map(k=>[k,PLACE[k]]),G.scene)}</optgroup>`).join('')}</select></label><label for="sctime"><b>Time of day</b><select id="sctime">${o(TIMES,timeOf(G.scene,G.time))}</select></label></div>`;
+  const m=$('scme');if(m&&G.list.length<MOST){m.style.background=TRIBES[S.tribe].ui[1];thumb(m,S,'all')}$('scquit').textContent=leaving?'Leave without keeping it?':'Back to my dragon'}
+function sceneSet(o,quiet){if(!G)return;if(o)Object.assign(G.list[pick1],o);kept=false;if(leaving){leaving=false;quiet=false}if(!quiet)scenePanel();sceneDraw()}
+const sact={pick(v){pick1=+v;scenePanel();sceneDraw()},turn(){const d=G.list[pick1];sceneSet({s:{...d.s,facing:d.s.facing==='left'?'right':'left'}})},front(){G.list.push(...G.list.splice(pick1,1));pick1=G.list.length-1;sceneSet()},
+  out(){G.list.splice(pick1,1);pick1=Math.max(0,G.list.length-1);sceneSet()},join(v){if(G.list.length>=MOST)return;const s=v==='me'?S:shelf[v]?.s;if(!s||late(s))return;G.list.push({...spot(s,[.3,.7,.5,.2,.8,.4,.6,.5][G.list.length]),k:.55});pick1=G.list.length-1;sceneSet()}};
+$('scbody').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&G)sact[b.dataset.act](b.dataset.val)});
+$('scbody').addEventListener('input',e=>{if(e.target.id==='scsize')sceneSet({k:num(+e.target.value/100,.2,1.6,.8)},true)});
+$('scbody').addEventListener('change',e=>{const t=e.target;if(t.id==='scplace'){G.scene=t.value;sceneSet()}if(t.id==='sctime'){G.time=t.value;sceneSet()}});
+let drag=null;const at=e=>{const b=$('sccv').getBoundingClientRect();return[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]};
+function under([x,y]){let near=-1;for(let i=G.list.length-1;i>=0;i--){const d=G.list[i],p=live(d);if(!p)continue;const o=put1(d,p,SW,SH),b=outline(p),u=(x*SW-o.x)/o.q|0,v=(y*SH-o.y)/o.q|0;if(u<b[0]||u>b[2]||v<b[1]||v>b[3])continue;if(p.a[(v*p.c.width+u)*4+3]>40)return i;if(near<0||i===pick1)near=i}return near}
+$('sccv').addEventListener('pointerdown',e=>{if(!G||drag)return;const q=at(e),i=under(q);if(i<0)return;if(i!==pick1){pick1=i;scenePanel()}const d=G.list[i];drag={id:e.pointerId,dx:d.x-q[0],dy:d.y-q[1]};$('sccv').setPointerCapture(e.pointerId);sceneDraw()});
+$('sccv').addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const q=at(e);sceneSet({x:num(q[0]+drag.dx,0,1,.5),y:num(q[1]+drag.dy,.1,1.1,.9)},true)});
+for(const t of['pointerup','pointercancel'])$('sccv').addEventListener(t,()=>{drag=null});
+$('sccv').addEventListener('keydown',e=>{const d=G?.list[pick1],m={ArrowLeft:[-.02,0],ArrowRight:[.02,0],ArrowUp:[0,-.02],ArrowDown:[0,.02]}[e.key];if(!d)return;if(m){e.preventDefault();sceneSet({x:num(d.x+m[0],0,1,.5),y:num(d.y+m[1],.1,1.1,.9)},true)}else if(e.key==='+'||e.key==='='||e.key==='-'){e.preventDefault();sceneSet({k:num(d.k+(e.key==='-'?-.05:.05),.2,1.6,.8)})}});
+// paint the scene without the dashed box. Each dragon is drawn at the size it has in the picture, so it stays sharp
+function sceneShot(W,H,sharp,cb){const g=cleanScene(G),L=[];let left=g.list.length;const done=()=>scene(g.scene,g.time,img=>{const c=document.createElement('canvas');c.width=W;c.height=H;if(G)paintScene(c.getContext('2d'),W,H,img,L);cb(c)});if(!left)return done();g.list.forEach((d,i)=>sprite(d,sharp?Math.round(Math.max(480,Math.min(2000,W*d.k))):900,0,p=>{L[i]=[d,p];if(!--left)done()}))}
+$('sckeep').onclick=()=>{if(!G?.list.length)return say('Add a dragon first');const g=cleanScene(G);sceneShot(320,200,false,c=>{const pic=c.toDataURL('image/webp',.82),i=from?shelf.indexOf(from):-1,it={g,pic};if(i>=0)shelf[i]=it;else{shelf.unshift(it);shelf=shelf.slice(0,24)}if(keepShelf()){from=it;kept=true;leaving=false;say('Kept on your shelf');$('sckeep').textContent='Kept!';setTimeout(()=>$('sckeep').textContent='Keep on my shelf',1600);if(G)scenePanel()}render()})};
+$('scsave').onclick=()=>{if(!G?.list.length)return say('Add a dragon first');blob=null;picName='dragon-scene';$('picimg').removeAttribute('src');$('picimg').alt=`A scene with ${G.list.length} dragon${G.list.length>1?'s':''}`;$('pich').textContent='Your scene';how();$('pic').showModal();sceneShot(1600,1000,true,c=>c.toBlob(b=>{blob=b;$('picimg').src=c.toDataURL('image/png');how();say('Your picture is ready')},'image/png'))};
+function sceneQuit(){if(!kept&&G?.list.length&&!leaving){leaving=true;$('scquit').textContent='Leave without keeping it?';say('You have not kept this scene yet');return false}G=null;drag=null;sprites=new Map();$('sc').close();return true}
+$('scquit').onclick=sceneQuit;$('sc').addEventListener('cancel',e=>{e.preventDefault();sceneQuit()});
+
 // ---------- start ----------
 let sized=0;new ResizeObserver(()=>{if(!ready)return;clearTimeout(sized);sized=setTimeout(draw,120)}).observe($('view'));
-function start(d){if(ready)return;ready=true;d=d||{};S=settle(clean(d.S||store.get('tu-maker-now',null)));step=d.step|0;if(TABS[d.tab]!==undefined)tab=d.tab;mixing=!!S.tribe2;shelf=store.get('tu-maker-shelf',[]);if(!Array.isArray(shelf))shelf=[];shelf=shelf.filter(x=>x&&x.s&&/^data:image\/(webp|png);base64,[\w+/=]+$/.test(x.pic)).map(x=>({s:clean(x.s),pic:x.pic}));after()}
+function start(d){if(ready)return;ready=true;d=d||{};S=settle(clean(d.S||store.get('tu-maker-now',null)));step=d.step|0;if(TABS[d.tab]!==undefined)tab=d.tab;mixing=!!S.tribe2;shelf=store.get('tu-maker-shelf',[]);if(!Array.isArray(shelf))shelf=[];shelf=shelf.filter(x=>x&&(x.s||x.g)&&/^data:image\/(webp|png);base64,[\w+/=]+$/.test(x.pic)).map(x=>x.g?{g:cleanScene(x.g),pic:x.pic}:{s:clean(x.s),pic:x.pic}).filter(x=>!x.g||x.g.list.length);after()}
 start();
 }
