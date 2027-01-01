@@ -1,5 +1,6 @@
 // Words, colors and pictures for each tribe page.
 // "from" is the book a fan must finish before the tribe shows up anywhere on the site.
+// A power with a book number after it waits for that book. Until then, the page shows the pair that follows it.
 const TRIBES = {
  "sky": {
   "name": "SkyWings",
@@ -608,7 +609,7 @@ const TRIBES = {
     "Young ones can't fly until their wings grow."
    ]
   ],
-  "from": 15
+  "from": 11
  },
  "hive": {
   "name": "HiveWings",
@@ -685,7 +686,7 @@ const TRIBES = {
     "A few can make another dragon freeze in place."
    ]
   ],
-  "from": 15
+  "from": 11
  },
  "leaf": {
   "name": "LeafWings",
@@ -745,7 +746,12 @@ const TRIBES = {
    ],
    [
     "Leafspeak",
-    "A few have special power over plants."
+    "A few have special power over plants.",
+    13,
+    [
+     "Leafy wings",
+     "Their wings look a lot like leaves."
+    ]
    ]
   ],
   "more": [
@@ -762,6 +768,6 @@ const TRIBES = {
     "LeafWings take good care of growing things."
    ]
   ],
-  "from": 15
+  "from": 11
  }
 };

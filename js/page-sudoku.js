@@ -1,5 +1,5 @@
-// Tribe sudoku. BeetleWings and LeafWings take the last two places only after book 15.
-// Before that, a scroll and the three moons stand in for them, so nothing is given away.
+// Tribe sudoku. LeafWings take the last place after book 11, and BeetleWings the one before it after book 15.
+// Before that, the three moons and a scroll stand in for them, so nothing is given away.
 {
   const KEY = 'talons-united-sudoku', tile = (name, art) => [name, 'art/' + art];
   const SEVEN = ['Mud', 'Sand', 'Sky', 'Sea', 'Rain', 'Ice', 'Night'].map((n) => tile(n + 'Wing', 'tile-' + n.toLowerCase() + '.webp'));
@@ -13,7 +13,7 @@
     e.preventDefault(); const y = (Math.floor(i / 9) + step[0] + 9) % 9, x = (i % 9 + step[1] + 9) % 9; Site.focus('c' + (y * 9 + x));
   };
   Site.start(() => {
-    const { su, sel } = S, late = (Progress.get() ?? 0) >= 15, T = [...SEVEN, ...(late ? THIRD : STAND_IN)];
+    const { su, sel } = S, read = Progress.get() ?? 0, T = [...SEVEN, (read >= 15 ? THIRD : STAND_IN)[0], (read >= 11 ? THIRD : STAND_IN)[1]];
     const bad = Sudoku.clashes(su.cells), empty = su.cells.filter((v) => v < 0).length, won = !empty && !bad.size, same = sel === null ? -1 : su.cells[sel], free = sel !== null && su.given[sel] < 0;
     const cell = (i) => {
       const v = su.cells[i], off = bad.has(i) || S.wrong.includes(i);
@@ -27,7 +27,7 @@
     const note = won ? 'You did it! Every tribe is in its place.' : S.say || (bad.size ? 'Two of the same are in one line or box. Look for the red squares.' : sel === null ? 'Tap an empty square, then tap a picture to put there.' : empty === 1 ? 'One square to go!' : empty + ' squares to go.');
     return [h('div.sky', null, Site.header()),
       h('main.game', { id: 'main' }, h('div.wrap.stack', null, h('h1', null, 'Tribe sudoku'),
-        h('p.lead', null, (late ? "Fill the board with the nine tribes from Clearsight and Darkstalker's time." : 'Fill the board with the dragon tribes, a scroll and the three moons.') + ' Every row, every column and every box of nine needs each one exactly once.'),
+        h('p.lead', null, (read >= 15 ? "Fill the board with the nine tribes from Clearsight and Darkstalker's time." : read >= 11 ? 'Fill the board with eight dragon tribes and a scroll.' : 'Fill the board with the dragon tribes, a scroll and the three moons.') + ' Every row, every column and every box of nine needs each one exactly once.'),
         h('div.row', { style: 'align-items: flex-end; gap: 18px 28px' }, Site.bookPicker(), h('div.row', { role: 'group', 'aria-label': 'Start a new puzzle' }, Object.keys(Sudoku.LEVELS).map((l) => h('button.btn.toggle', { 'aria-pressed': String(su.level === l), onclick: () => put(Sudoku.make(l), { sel: null, say: 'Here is a new puzzle!' }) }, `New ${l} one`)))),
         h('div.sud', null, h('div.board', { onkeydown: move }, Array.from({ length: 9 }, (_, b) => h('div.box9', null, Array.from({ length: 9 }, (_, k) => cell(Math.floor(b / 3) * 27 + (b % 3) * 3 + Math.floor(k / 3) * 9 + k % 3))))),
           h('div.stack', { style: 'gap: 18px; min-width: 0' }, h('p.say', { 'aria-live': 'polite', style: 'min-height: 62px' }, note),
