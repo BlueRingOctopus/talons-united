@@ -117,3 +117,13 @@ test('a kept scene is never replaced by another one, even when keeping takes a w
   m=open({...me,'tu-maker-shelf':[{g:{scene:'sand',time:'',list:[{s:{tribe:'sand',pose:'sit'},x:.3,y:.9,k:.5}]},pic:PIC}]});m.press('add',0);m.button('sckeep');leave(m);m.press('open',0);await m.land();m.button('sckeep');await m.land();
   assert(held(m).includes('sand+mud'),held(m).join(' | '));
 });
+test('any part can be rainbow, and a saved rainbow dragon stays rainbow',()=>{
+  const m=open({});m.step(3);m.press('tab','Colors');
+  for(const k of['body','wing','belly','eye','horn']){m.press('slot',k);m.press('color','rainbow');assert.strictEqual(m.now()[k],'rainbow')}
+  const again=open({'tu-maker-now':m.now()});assert.strictEqual(again.now().body,'rainbow');
+  m.press('slot','body');m.press('color','#d93a1f');assert.strictEqual(m.now().body,'#d93a1f');
+  const bad=open({'tu-maker-now':{...m.now(),wing:'rainbows'}});assert.notStrictEqual(bad.now().wing,'rainbows')});
+test('a rainbow picture has many colors, and the same outline as a plain one',()=>{
+  const base={tribe:'sky',pose:'stand',age:'grown',...TRIBES.sky},f={w:200,h:140},a=ENGINE.drawDragon({...base,body:'rainbow'},f),b=ENGINE.drawDragon(base,f),hues=new Set();
+  for(let i=0;i<a.data.length;i+=4){assert(Math.abs(a.data[i+3]-b.data[i+3])<2);const[r,g,l]=a.data.subarray(i,i+3);if(a.data[i+3]>250&&Math.max(r,g,l)-Math.min(r,g,l)>70)hues.add(r>g?(g>l?'warm':'pink'):g>l?'green':'blue')}
+  assert(hues.size>=4,[...hues].join())});
