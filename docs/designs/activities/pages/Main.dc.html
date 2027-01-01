@@ -38,6 +38,8 @@ body{margin:0}
 .tu .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tu .pick{min-width:0;padding:0 0 8px;border:0;border-radius:4px 20px 4px 20px;overflow:hidden;font-size:16px;font-weight:700;line-height:1.2;display:flex;flex-direction:column;align-items:stretch;gap:7px;text-align:center}.tu .pick img{display:block;width:100%;aspect-ratio:1.45;object-fit:cover;object-position:center 45%}
 @media(max-width:900px){.tu .sud{grid-template-columns:minmax(0,1fr);gap:20px}.tu .board{gap:4px;padding:4px}.tu .box9{gap:1px}}
 @media(max-width:500px){.tu .pick{font-size:14px}.tu .picks{gap:8px}}
+.tu .games{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.tu .gname{font-size:25px}@media(max-width:1100px){.tu .games{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:820px){.tu .games{grid-template-columns:minmax(0,1fr);gap:16px}}
+.tu .quizzes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tu .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tu .answers button:focus-visible{box-shadow:0 0 0 7px #1a0d14}@media(max-width:820px){.tu .quizzes{grid-template-columns:repeat(2,minmax(0,1fr))}.tu .answers{grid-template-columns:minmax(0,1fr)}}
 </style>
 </helmet>
 <div class="tu" id="top" style="font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; color: #24141c; background: #ffffff; overflow: hidden">
@@ -53,7 +55,7 @@ body{margin:0}
 <img class="hang" src="/_blob/739ab0783fa53aea78dc90ac1048760c" alt="A RainWing hanging upside down from a branch by its tail">
 <div class="words" style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; width: 100%; position: relative; padding-top: 0; padding-bottom: 110px"><div style="max-width: 520px; display: flex; flex-direction: column; gap: 18px; color: #4a0d50"><h1 style="font-family: 'Almendra', Georgia, serif; font-weight: 700; line-height: .95; margin: 0; font-size: clamp(54px, 7vw, 88px)">Things to do</h1><p style="margin: 0; font-size: 21px; line-height: 1.45; max-width: 24em">Fun activities for Wings of Fire fans.</p></div></div>
 </section>
-<section aria-label="Pick a game" style="background: #8fe0c0; padding: 28px 0"><div class="games" style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box"><sc-for list="{{games}}" as="x" hint-placeholder-count="2"><button class="press" type="button" onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="padding: 0; border: 0; text-align: left; display: flex; align-items: center; overflow: hidden; border-radius: 6px 36px 6px 36px; background: {{x.bg}}; color: #ffffff; box-shadow: {{x.ring}}"><img src="{{x.img}}" alt="" style="display: block; width: 38%; height: 100%; min-height: 110px; object-fit: cover; object-position: center 30%; background: {{x.sky}}"><span style="padding: 14px 18px; min-width: 0; font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.1">{{x.name}}</span></button></sc-for></div></section>
+<section aria-label="Pick a game" style="background: #8fe0c0; padding: 28px 0"><div class="games" style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box"><sc-for list="{{games}}" as="x" hint-placeholder-count="2"><button class="press" type="button" onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="padding: 0; border: 0; text-align: left; display: flex; align-items: center; overflow: hidden; border-radius: 6px 36px 6px 36px; background: {{x.bg}}; color: #ffffff; box-shadow: {{x.ring}}"><img src="{{x.img}}" alt="" style="display: block; width: 38%; height: 100%; min-height: 110px; object-fit: cover; object-position: center 30%; background: {{x.sky}}"><span class="gname" style="padding: 14px 16px; min-width: 0; font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; line-height: 1.1">{{x.name}}</span></button></sc-for></div></section>
 <sc-if value="{{isConnections}}" hint-placeholder-val="{{ true }}"><section aria-label="Find the connections" style="background: #5a125f; color: #ffffff; padding: 56px 0 64px"><div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-end; justify-content: space-between"><h2 style="font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; line-height: .95; font-size: clamp(42px, 5vw, 60px)">Find the connections</h2>
 <div role="group" aria-label="Make or play" style="display: flex; gap: 10px"><button class="press" type="button" onClick="{{toMake}}" aria-pressed="{{making}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: {{makeBg}}; color: {{makeInk}}; box-shadow: inset 0 0 0 3px #ffd65a">Make it</button><button class="press" type="button" onClick="{{toPlay}}" aria-pressed="{{playing}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: {{playBg}}; color: {{playInk}}; box-shadow: inset 0 0 0 3px #ffd65a">Play it</button></div></div>
@@ -109,7 +111,24 @@ body{margin:0}
 <div class="picks" role="group" aria-label="Pick a tribe"><sc-for list="{{u.picks}}" as="t" hint-placeholder-count="9"><button class="press pick" type="button" onClick="{{t.go}}" style="background: #ffffff; color: #0b3236; opacity: {{t.dim}}"><img src="{{t.img}}" alt=""><span>{{t.name}}</span></button></sc-for></div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px"><button class="press" type="button" onClick="{{u.rub}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffffff; color: #0b3236">Rub out</button><button class="press" type="button" onClick="{{u.hint}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #8fe0c0; color: #0b3236">Give me a hint</button><button class="press" type="button" onClick="{{u.check}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffd65a; color: #0b3236">Check it</button></div></div></div>
 </div></section></sc-if>
-<section style="background: #e9f9ef; padding: 64px 0"><div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center"><img src="/_blob/874b56cd8858940b4629eb69e7de9c25" alt="" style="display: block; flex: 1 1 300px; min-width: 0; max-width: 460px; aspect-ratio: 1080 / 740; object-fit: contain"><div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start"><h2 style="font-family: 'Almendra', Georgia, serif; font-weight: 700; line-height: .95; margin: 0; font-size: clamp(42px, 5vw, 60px); color: #5a125f">More to do on the site</h2><p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 34em">Make your own dragon and save the picture. Or take a quiz on the books and the tribes.</p><div style="display: flex; flex-wrap: wrap; gap: 14px"><a class="press" href="More.dc.html#maker" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #5a125f; color: #ffffff; text-decoration: none">Dragon maker</a><span style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; border: 3px solid #5a125f; color: #5a125f">Quizzes, coming later</span></div></div></div></section>
+<sc-if value="{{isQuiz}}" hint-placeholder-val="{{ false }}"><section aria-label="Book quizzes" style="background: #6b1a2c; color: #ffffff; padding: 56px 0 64px"><div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<h2 style="font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; line-height: .95; font-size: clamp(46px, 6vw, 72px)">Book quizzes</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 40em">Every book has four quizzes, from easy to extreme. Each one has ten questions. You'll only see quizzes for books you have finished.</p>
+<label style="font-size: 18px; font-weight: 700; line-height: 1.7">What's the last book you finished?<select value="{{d.read}}" onChange="{{d.setRead}}" style="display: block; width: 100%; max-width: 360px; min-height: 52px; padding: 0 14px; border: 0; border-radius: 4px 14px 4px 14px; background: #ffffff; color: #24141c; font: inherit; font-size: 18px"><sc-for list="{{d.books}}" as="k" hint-placeholder-count="18"><option value="{{k.v}}">{{k.t}}</option></sc-for></select></label>
+<sc-if value="{{d.wait}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.45">{{d.wait}}</p></sc-if>
+<sc-if value="{{z.open}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 28px">
+<div role="group" aria-label="Pick a book" style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 18px; line-height: 1.4">Pick a book</h3><div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{z.books}}" as="b" hint-placeholder-count="1"><button class="press" type="button" onClick="{{b.go}}" aria-pressed="{{b.on}}" style="min-height: 48px; padding: 0 18px; border: 0; border-radius: 4px 16px 4px 16px; font-weight: 700; font-size: 18px; background: {{b.bg}}; color: {{b.ink}}; box-shadow: inset 0 0 0 3px #ffd65a">{{b.name}}</button></sc-for></div></div>
+<div role="group" aria-label="Pick a quiz" style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 18px; line-height: 1.4">Pick a quiz</h3><div class="quizzes"><sc-for list="{{z.levels}}" as="l" hint-placeholder-count="4"><button class="press" type="button" onClick="{{l.go}}" aria-pressed="{{l.on}}" style="min-width: 0; min-height: 84px; padding: 12px 16px; border: 0; border-radius: 6px 28px 6px 28px; text-align: left; background: {{l.bg}}; color: #3a0b18; box-shadow: {{l.ring}}"><span style="display: block; font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; font-size: 28px; line-height: 1.15">{{l.name}}</span><span style="display: block; font-size: 16px; line-height: 1.35">{{l.best}}</span></button></sc-for></div></div>
+<sc-if value="{{z.asking}}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="{{z.title}}" style="display: flex; flex-direction: column; gap: 20px; padding: 28px clamp(18px, 3vw, 36px) 32px; border-radius: 6px 40px 6px 40px; background: #420d1a"><div style="display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; font-size: 18px; font-weight: 700; line-height: 1.4; color: #ffd65a"><span>{{z.title}}</span><span>{{z.count}}</span></div>
+<h3 data-quiz-now tabindex="-1" style="outline: none; margin: 0; font-size: clamp(23px, 2.6vw, 30px); line-height: 1.3; max-width: 30em">{{z.ask}}</h3>
+<div class="answers"><sc-for list="{{z.answers}}" as="a" hint-placeholder-count="4"><button type="button" onClick="{{a.go}}" aria-label="{{a.label}}" aria-disabled="{{a.off}}" style="min-width: 0; min-height: 68px; padding: 12px 18px; border: 0; border-radius: 6px 24px 6px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-size: 19px; font-weight: 700; line-height: 1.3; background: {{a.bg}}; color: {{a.ink}}"><span style="min-width: 0; overflow-wrap: anywhere">{{a.text}}</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{a.icon}}"></path></svg></button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; min-height: 52px"><p aria-live="polite" style="margin: 0; font-size: 21px; font-weight: 700; line-height: 1.4">{{z.say}}</p><sc-if value="{{z.done}}" hint-placeholder-val="{{ false }}"><button class="press" type="button" onClick="{{z.next}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffd65a; color: #3a0b18">{{z.nextText}}</button></sc-if></div></div></sc-if>
+<sc-if value="{{z.over}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Your score" style="display: flex; flex-direction: column; gap: 20px; padding: 28px clamp(18px, 3vw, 36px) 32px; border-radius: 6px 40px 6px 40px; background: #420d1a"><div style="font-size: 18px; font-weight: 700; color: #ffd65a">{{z.title}}</div><h3 data-quiz-now tabindex="-1" style="outline: none; font-family: 'Almendra', Georgia, serif; font-weight: 700; margin: 0; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05">{{z.score}}</h3><p style="margin: 0; font-size: 20px; line-height: 1.45">{{z.cheer}}</p>
+<sc-if value="{{z.anyMissed}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 14px"><h4 style="margin: 0; font-size: 20px; line-height: 1.3">The ones you missed</h4><sc-for list="{{z.missed}}" as="m" hint-placeholder-count="0"><div style="font-size: 18px; line-height: 1.45"><div>{{m.ask}}</div><div style="font-weight: 700; color: #8fe0c0">{{m.right}}</div></div></sc-for></div></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><button class="press" type="button" onClick="{{z.again}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #ffd65a; color: #3a0b18">Try it again</button><sc-if value="{{z.harder}}" hint-placeholder-val="{{ false }}"><button class="press" type="button" onClick="{{z.goHarder}}" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #8fe0c0; color: #3a0b18">{{z.harder}}</button></sc-if></div></div></sc-if>
+</div></sc-if>
+</div></section></sc-if>
+<section style="background: #e9f9ef; padding: 64px 0"><div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center"><img src="/_blob/874b56cd8858940b4629eb69e7de9c25" alt="" style="display: block; flex: 1 1 300px; min-width: 0; max-width: 460px; aspect-ratio: 1080 / 740; object-fit: contain"><div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start"><h2 style="font-family: 'Almendra', Georgia, serif; font-weight: 700; line-height: .95; margin: 0; font-size: clamp(42px, 5vw, 60px); color: #5a125f">More to do on the site</h2><p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 34em">Make your own dragon and save the picture.</p><div style="display: flex; flex-wrap: wrap; gap: 14px"><a class="press" href="More.dc.html#maker" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px 20px 4px 20px; font-weight: 700; font-size: 18px; background: #5a125f; color: #ffffff; text-decoration: none">Dragon maker</a></div></div></div></section>
 <footer style="background: #5a125f; color: #ffffff; padding: 56px 0 48px"><div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
 <div style="flex: 2 1 340px; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: center; gap: 10px; font-family: 'Almendra', Georgia, serif; font-weight: 700; font-size: 34px; line-height: 1; color: #ffffff"><img src="/_blob/b29a470a90ff497ba34df314853ee5f1" alt="" style="display: block; width: 100px; height: 66px; flex: none">Talons United</div>
 <p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 60ch">This site is made by fans, for fans. It is not run or approved by Tui T. Sutherland or Scholastic. Wings of Fire belongs to them. All the dragons and words here are our own.</p></div>
@@ -117,7 +136,7 @@ body{margin:0}
 </div></footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"start": {"editor": "enum", "options": ["make", "play", "pretend", "ours", "dragonle", "dragonle-played", "sudoku"], "default": "make", "tsType": "string"}, "$preview": {"width": 1280, "height": 3210}}'>
+<script type="text/x-dc" data-dc-script data-props='{"start": {"editor": "enum", "options": ["make", "play", "pretend", "ours", "dragonle", "dragonle-played", "sudoku", "quiz"], "default": "make", "tsType": "string"}, "$preview": {"width": 1280, "height": 3210}}'>
 // Dragon facts for Dragonle. n name, t tribe, c continent, g gender, s status (a number is the book where they die), b first book, a debut, r role, y royal, p powers.
 // k is the book a fan must finish before the dragon shows up, x says which extra books it needs (d Darkstalker, s Dragonslayer, w the Winglets, g A Guide to the Dragon World, all four if nobody knows where it comes from), l is what a fan knows before a surprise book, note is a line shown under the dragon's row. ? means nobody has checked it yet.
 const DRAGONS = [{"n":"Clay","t":"MudWing","g":"male","r":"protagonist","y":"No","p":"Fireproof","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia"},
@@ -518,6 +537,716 @@ const OURS = [{ id: 'book-1', title: 'Book 1 puzzle', book: 1, mine: [
   { name: "Clay's siblings", words: ['Marsh', 'Pheasant', 'Sora', 'Crane'] },
   { name: 'SandWing royals', words: ['Blister', 'Blaze', 'Burn', 'Oasis'] },
   { name: 'Dragonets who saw the arena', words: ['Glory', 'Starflight', 'Tsunami', 'Clay'] }] }];
+// Book quizzes. Ten questions each, in order, because some lean on the one before. The right answer comes first here and is mixed in with the others on the page.
+// A quiz only shows up once its own book is finished.
+const QUIZ = {
+1: {easy: [
+["What tribe is Clay from?","MudWings","SkyWings","SeaWings","SandWings"],
+["Where do the five dragonets grow up?","In a cave under a mountain","In a palace","On an island","In a treehouse"],
+["Which queen captures the dragonets?","Scarlet","Coral","Glacier","Moorhen"],
+["What is special about Peril?","Her scales burn anything they touch","She can read minds","She can breathe underwater","She has no wings"],
+["Which dragonet is a RainWing?","Glory","Sunny","Tsunami","Starflight"],
+["Which three guardians raise the dragonets?","Kestrel, Webs and Dune","Kestrel, Osprey and Reed","Webs, Hvitur and Asha","Dune, Morrowseer and Burn"],
+["What group do the guardians work for?","The Talons of Peace","The Mountain Guard","The Peacekeepers","The Night Watch"],
+["Who orders the guardians to kill Glory?","Morrowseer","Burn","Scarlet","Blister"],
+["How does Queen Scarlet show Glory off?","As a piece of art on a tree","As a guard","As a dancer","As a fighter in the arena"],
+["What does Clay find out about his egg?","His mother’s sister gave it to the Talons, and his mother got paid","It was stolen by Burn","It was found in a river","It was swapped with Sunny’s egg"]],
+medium: [
+["What does Peril have to eat every day?","Black rocks","Cactus juice","Red berries","Fish bones"],
+["Who does Clay fight in the arena when black venom strikes?","Fjord","Horizon","Gill","Peril"],
+["Who does Tsunami face in the arena?","Gill","Fjord","Horizon","Osprey"],
+["Who is Peril’s mother?","Kestrel","Scarlet","Osprey","Asha"],
+["What does Clay’s blood-red egg mean?","Fire can’t hurt him","He can read minds","He will be king","He can see the future"],
+["Who tried to bring a SkyWing egg to the Talons but met Burn on the way?","Hvitur","Asha","Webs","Dune"],
+["Which MudWing took Clay’s egg to the Talons?","Asha","Cattail","Crane","Pheasant"],
+["What is Osprey’s job in Queen Scarlet’s palace?","Speaking up for prisoners at trials","Cooking the feasts","Guarding the treasure","Training the soldiers"],
+["What happens to Horizon in the arena?","He hugs Peril and burns up","He flies away","He beats Clay","He is set free"],
+["What burned food does Peril bring Clay while he is a prisoner?","A duck","A fish","A goat","A rabbit"]],
+hard: [
+["How does Tsunami stop Scarlet by the river?","She pins her tail down with a sword","She sprays water in her eyes","She ties her up","She breaks her wing"],
+["What was Cattail paid for Clay’s egg?","Two cows","A bag of gold","Three sheep","A scroll"],
+["What does Clay find out can heal him?","Mud","River water","Sunlight","Black rocks"],
+["What does Clay think are stars when he is deep underground?","Glowworms","Diamonds","Candles","Dragon eyes"],
+["What does Clay play on the wires above the arena?","The Dragonets’ Song","A SkyWing march","A lullaby","A warning signal"],
+["What rule does Peril use to save Kestrel at her trial?","The Champion’s Shield","The Queen’s Mercy","The Golden Rule","The Last Wish"],
+["How was Kestrel’s face scarred?","She was burned trying to escape with Peril","She fell in a fire","Scarlet punished her","She fought Burn"],
+["Which guardian does Scarlet kill?","Dune","Webs","Asha","Hvitur"],
+["Who kills Kestrel at the end of the book?","Blister","Burn","Scarlet","Morrowseer"],
+["Where does Glory’s venom hit Queen Scarlet?","Her face","Her tail","Her wing","Her claws"]],
+extreme: [
+["Which mountains are the dragonets hidden under?","The Claws of the Clouds Mountains","The Talon Mountains","The Ice Peaks","The Scorpion Hills"],
+["Where is Kestrel killed?","On an island in the Bay of a Thousand Scales","In the SkyWing arena","In the guardians’ cave","In the rainforest"],
+["Which SkyWing takes part in Kestrel’s trial along with Scarlet and Osprey?","Vermilion","Hawk","Avalanche","Flame"],
+["Why can’t Osprey save himself when Scarlet drops him?","His wings had been ripped off","He is tied up","He is asleep","He is blind"],
+["What was Clay really trying to do when he went for the other eggs after he hatched?","Help the others hatch","Eat them","Hide them","Keep them warm"],
+["What happened to the SkyWing egg that Hvitur was carrying?","Burn dropped it off a cliff","It hatched in his claws","It sank in a river","Scarlet took it back"],
+["Who leads Clay’s brothers and sisters because Clay wasn’t there?","Reed","Marsh","Umber","Pheasant"],
+["What color are Peril’s eyes?","Blue","Green","Yellow","Black"],
+["Whose death do the dragonets act out as a play?","Queen Oasis’s","Hvitur’s","Queen Scarlet’s","Asha’s"],
+["What does Tsunami pull off Kestrel when she bites her tail?","A scale","A spike","A ring","A claw"]]},
+2: {easy: [
+["Who tells this story?","Tsunami","Glory","Clay","Sunny"],
+["Who is Tsunami’s mother?","Queen Coral","Queen Scarlet","Queen Moorhen","Kestrel"],
+["What is Tsunami’s little sister called?","Anemone","Peril","Icicle","Moon"],
+["What tribe does Queen Coral rule?","SeaWings","SkyWings","IceWings","MudWings"],
+["Where do the SeaWings live?","In the sea and on islands","In the desert","In a volcano","In the clouds"],
+["Who is Riptide’s father?","Webs","Gill","Whirlpool","Shark"],
+["How does Queen Coral keep Anemone safe?","She keeps her on a harness","She hides her in a cave","She sends her away","She locks her in a tower"],
+["Who was Tsunami’s father?","Gill","Webs","Riptide","Whirlpool"],
+["What does Queen Coral love to do?","Write scrolls","Paint","Sing","Grow plants"],
+["What power does Anemone have?","Animus magic","Mind reading","Firescales","Venom"]],
+medium: [
+["What has been killing the eggs in the Royal Hatchery?","An enchanted statue","An eel","Whirlpool","A disease"],
+["Who made the statue in the hatchery dangerous?","Orca","Coral","Anemone","Blister"],
+["Who secretly attacked Tsunami?","Whirlpool","Riptide","Shark","Webs"],
+["What is the SeaWings’ city deep under the water called?","The Deep Palace","The Coral City","The Blue Cave","The Shark Den"],
+["Which SandWing sister is working with Queen Coral?","Blister","Blaze","Burn","Thorn"],
+["What is the name of the sister who hatches with Tsunami there to protect her?","Auklet","Abalone","Orca","Pearl"],
+["When does the statue come to life?","When the door is shut and nobody is in the room","Only at night","When someone sings","When Coral is asleep"],
+["What does Whirlpool fall into?","A pool of electric eels","A whirlpool","A volcano","A shark’s mouth"],
+["Which MudWing turns out to be a spy?","Crocodile","Reed","Asha","Moorhen"],
+["Who helps keep the last egg warm?","Sunny","Peril","Riptide","Starflight"]],
+hard: [
+["Which SeaWing leads the Talons of Peace?","Nautilus","Riptide","Urchin","Moray"],
+["How old was Orca when she challenged Queen Coral for the throne?","Seven","Three","Twelve","Twenty"],
+["What is the name of Tsunami’s favorite scroll?","The Missing Princess","The Lost Pearl","The Brave Queen","The Deep Sea War"],
+["Who was Orca?","Queen Coral’s oldest daughter","Queen Coral’s mother","Tsunami’s guard","Riptide’s sister"],
+["Which animal are SeaWings not allowed to eat?","Dolphins","Squid","Sharks","Seals"],
+["Who helps Webs escape?","Crocodile","Riptide","Moray","Whirlpool"],
+["What did Anemone enchant to find the dragon who attacked Tsunami?","A spear","A pearl","A harness","A scroll"],
+["Who stabs Webs with a poisoned tail?","Blister","Burn","Blaze","Crocodile"],
+["What is Queen Coral’s secret weapon?","Anemone’s magic","A giant squid","A poisoned spear","A hidden army"],
+["Who kills Crocodile with venom?","Glory","Blister","Sunny","Webs"]],
+extreme: [
+["What does Whirlpool want to become?","King","A scroll writer","A spy","Leader of the Talons of Peace"],
+["What does Queen Coral give Tsunami to wear?","A string of white pearls","A gold crown","A ruby ring","A shell armband"],
+["Which cousin tells Queen Coral about a dead SkyWing?","Moray","Urchin","Lagoon","Auklet"],
+["What does Tsunami jam into the statue’s mouth?","A spear","A rock","An anchor","Her harness"],
+["Why did Riptide join the Talons of Peace?","To find his father","To hide from Blister","To spy for Queen Coral","To learn to fight"],
+["What happens to Tortoise after the egg is broken?","Queen Coral kills her","She runs away","She is made a guard","She is sent to prison"],
+["Who does Blister meet with at the very end of the book?","Morrowseer","Nautilus","Burn","Queen Coral"],
+["How does Blister give away that she knows too much about Kestrel’s death?","She says her throat was slashed","She says it was raining","She is wearing her ring","She knows her last words"],
+["What do the SkyWings drop on the Summer Palace?","Firebombs","Boulders","Nets","Cactus spikes"],
+["What do the dragonets put on top of the SkyWing soldier on the beach?","A fallen tree","A net","A pile of sand","A boat"]]},
+3: {easy: [
+["Who tells this story?","Glory","Clay","Tsunami","Kinkajou"],
+["What tribe lives in the rainforest treetops?","RainWings","SkyWings","IceWings","SandWings"],
+["What does Glory become at the end?","Queen of the RainWings","A guardian","A teacher","A prisoner"],
+["What can RainWings do with their scales?","Change color","Catch fire","Freeze things","Glow in the dark"],
+["Which NightWing assassin does Glory meet?","Deathbringer","Morrowseer","Mastermind","Stonemover"],
+["What is sun time?","When RainWings nap in the sun","A summer party","A race","A kind of school"],
+["Who is Glory’s half-brother?","Jambu","Mangrove","Kinkajou","Bromeliad"],
+["Which dragons have been taking the missing RainWings?","NightWings","SandWings","SkyWings","IceWings"],
+["What is Mangrove searching for?","Orchid, his missing partner","A crown","His brother","A magic fruit"],
+["How did RainWing queens share the job before Glory?","They took turns","They all voted on everything","They fought every week","They drew straws"]],
+medium: [
+["How many events are in the contest for the throne?","Five","Two","Three","Ten"],
+["Which of Glory’s teammates is blind?","Tamarin","Jambu","Mangrove","Kinkajou"],
+["Where do the NightWings really live?","On a volcano island","In the Ice Kingdom","Under the sea","On one of the moons"],
+["What does Deathbringer like to throw?","Silver discs","Spears","Rocks","Nets"],
+["What hides the way to the NightWing island?","A boulder","A waterfall of ice","A locked gate","A pile of fruit"],
+["Who rules the RainWings when Glory first arrives?","Queen Magnificent","Queen Grandeur","Queen Dazzling","Queen Exquisite"],
+["Whose venom helps prove that Glory is royal?","Grandeur’s","Jambu’s","Kinkajou’s","Orchid’s"],
+["How old is Kinkajou?","Three","One","Six","Ten"],
+["What does Blaze say will fix a wound from a SandWing’s tail?","Cactus juice","Black rocks","Snow","Coconut milk"],
+["Which of these is one of the contest events?","A flower hunt","A singing contest","A swimming race","A tower climb"]],
+hard: [
+["What kind of animal is Silver?","A sloth","A monkey","A toucan","A frog"],
+["Which RainWing finds the dragonets along with Jambu?","Liana","Orchid","Bromeliad","Tamarin"],
+["Why doesn’t Kinkajou have her mouth tied shut on the NightWing island?","Her venom is weak","She is too fast","She promised to be good","She is the queen’s daughter"],
+["What name does Glory use when she pretends to be an IceWing?","Storm","Snowflake","Hail","Frost"],
+["Who does Deathbringer try to kill in the Ice Kingdom?","Blaze","Burn","Glacier","Mangrove"],
+["Who wins the flower hunt for Glory’s team?","Tamarin","Jambu","Liana","Kinkajou"],
+["What color does Jambu like to be?","Raspberry pink","Sky blue","Bright yellow","Dark green"],
+["Which queen gives up so Glory can win?","Grandeur","Magnificent","Dazzling","Exquisite"],
+["Who visits Glory in a dream?","Scarlet","Blister","Morrowseer","Kestrel"],
+["How does Glory plan to find out who is taking the RainWings?","By using herself as bait","By setting a fire","By asking the queen","By hiding in the sand"]],
+extreme: [
+["How long has Orchid been missing when Glory meets Mangrove?","Three weeks","Three days","One year","One night"],
+["Where does the first tunnel lead?","The Sand Kingdom","The Sea Kingdom","The Sky Kingdom","The Mud Kingdom"],
+["Which queen uses sloths to cheat in the tree race?","Exquisite","Dazzling","Grandeur","Magnificent"],
+["By how many points does Mangrove win the fruit hunt?","One","Two","Five","Ten"],
+["Which queen cheats in the fruit hunt?","Dazzling","Exquisite","Grandeur","Splendor"],
+["Which RainWing teaches dragonets to use venom?","Bromeliad","Liana","Handsome","Orchid"],
+["Who does Deathbringer hit by mistake when he is aiming at Blaze?","Tsunami","Glory","Clay","Jambu"],
+["What does Fatespeaker say the false dragonets will be given to eat?","A walrus","A whale","A camel","A cow"],
+["What does Kinkajou protect with her wing in the last contest?","A sloth","A flower","Glory","An egg"],
+["Who goes off alone to the Ice Kingdom to look for Orchid?","Mangrove","Jambu","Clay","Liana"]]},
+4: {easy: [
+["Who tells this story?","Starflight","Clay","Sunny","Glory"],
+["What tribe is Starflight from?","NightWings","SeaWings","IceWings","MudWings"],
+["What is wrong with the NightWings’ home?","The volcano could erupt","It is too cold","It is sinking in sand","It is full of bees"],
+["What does Starflight love most?","Scrolls","Fighting","Swimming","Gold"],
+["Which dragonet calls herself a NightWing who sees the future?","Fatespeaker","Kinkajou","Peril","Anemone"],
+["Who is Starflight’s father?","Mastermind","Morrowseer","Deathbringer","Stonemover"],
+["Who is Starflight’s half-sister?","Fierceteeth","Fatespeaker","Greatness","Moon"],
+["What is the truth about the dragonet prophecy?","It was made up","It was written in Coral’s scroll","It was stolen from the SeaWings","It was about other dragons"],
+["What do the NightWings want to take over?","The rainforest","The Sky Kingdom","The Scorpion Den","The Ice Palace"],
+["What happens to Starflight’s eyes?","They are burned, so he can’t see","They turn blue","They start to glow","They freeze"]],
+medium: [
+["Where does Queen Battlewinner hide?","In a pool of lava","In a cave of ice","In a treetop","In the library"],
+["Who speaks for Queen Battlewinner?","Greatness","Morrowseer","Fierceteeth","Vengeance"],
+["What hurt Queen Battlewinner long ago?","IceWing frostbreath","RainWing venom","SandWing poison","A rockfall"],
+["Which of these is one of the backup dragonets?","Flame","Reed","Jambu","Anemone"],
+["What does Mastermind do with the captured RainWings?","Experiments on them","Teaches them","Sells them","Hides them from the queen"],
+["Who is the backup MudWing dragonet?","Ochre","Squid","Viper","Sora"],
+["Who scars Flame’s face?","Viper","Morrowseer","Ochre","Starflight"],
+["What does a dreamvisitor look like?","A sapphire","A pearl","A gold coin","A black feather"],
+["How does Queen Battlewinner die?","She freezes","She drowns","She is struck by lightning","She falls from a cliff"],
+["Who is holding Scarlet prisoner at the very end?","Burn","Blister","Coral","Ruby"]],
+hard: [
+["Who makes a surprise attack at the start of the book, when Reed and his family are on patrol?","IceWings","SeaWings","SkyWings","NightWings"],
+["What happens to Vengeance?","He is thrown into lava","He escapes","He is sent to the rainforest","He becomes king"],
+["What color do Orchid and Mangrove glow when they find each other?","Pink","Blue","Gray","Green"],
+["Which false dragonet does Morrowseer send away?","Squid","Ochre","Flame","Viper"],
+["Where do Starflight and his friends find Deathbringer?","In the dungeon","On the beach","In the library","In the tunnel"],
+["What is the door to Queen Battlewinner’s secret room hidden behind?","A map","A waterfall","A statue","A shelf of scrolls"],
+["What does Sunny say they should use in the battle?","Sleeping darts","Nets","Cactus bombs","Mud"],
+["When are the NightWings planning to attack the rainforest?","At midnight","At sunrise","At noon","On the brightest night"],
+["What happens to Viper?","She falls into lava","She drowns","She runs away","She joins the RainWings"],
+["Who carries Starflight to safety when the volcano erupts?","Clay","Tsunami","Deathbringer","Fatespeaker"]],
+extreme: [
+["Who dies when the volcano erupts?","Morrowseer","Mastermind","Greatness","Fierceteeth"],
+["Where does Starflight find Orchid?","In Mastermind’s lab","In the treasury","On the beach","In the queen’s secret room"],
+["Who does Starflight say he loves before the battle?","Sunny","Fatespeaker","Glory","Tsunami"],
+["Who made up the prophecy with Morrowseer?","Queen Battlewinner","Mastermind","Blister","Greatness"],
+["Where does Starflight find the dreamvisitor?","In the old treasury","Under his bed","In Mastermind’s lab","In the forest"],
+["Whose dream does Starflight visit first?","Kinkajou’s","Glory’s","Sunny’s","Clay’s"],
+["What excuse do Starflight and Fatespeaker use to get past the guards?","Flame’s scratch","A message from the queen","A hunting trip","A lost scroll"],
+["How many of the false dragonets hatched on the brightest night?","None","One","Two","All of them"],
+["Who do the NightWings have to accept as their queen so they can live in the rainforest?","Glory","Greatness","Grandeur","Fierceteeth"],
+["Which queen does Morrowseer want the SkyWing outpost to support?","Blister","Burn","Blaze","Scarlet"]]},
+5: {easy: [
+["Who tells this story?","Sunny","Glory","Starflight","Clay"],
+["Who is Sunny’s mother?","Thorn","Blaze","Kestrel","Coral"],
+["What do the dragonets want to end?","The war","The winter","The school","The races"],
+["Who becomes queen of the SandWings?","Thorn","Blister","Blaze","Burn"],
+["What do the dragonets plan to start after the war?","A school","A shop","A new tribe","An army"],
+["Who is Sunny’s father?","Stonemover","Morrowseer","Smolder","Six-Claws"],
+["What makes Sunny different from other SandWings?","She is half NightWing","She is half SkyWing","She can change color","She can breathe ice"],
+["Where does Thorn lead the Outclaws?","The Scorpion Den","Possibility","The Ice Palace","The Summer Palace"],
+["What kills Burn?","A dragonbite viper","Peril’s fire","A spear","Cactus flames"],
+["Who saves Clay after he is bitten?","Peril","Sunny","Webs","Thorn"]],
+medium: [
+["What is the SandWings’ magic treasure called?","The Eye of Onyx","The Obsidian Mirror","The dreamvisitor","The skyfire"],
+["Who killed Queen Oasis?","Scavengers","Burn","Blister","SkyWings"],
+["What is Smolder’s pet scavenger called?","Flower","Bandit","Holler","Rose"],
+["What is happening to Stonemover?","He is turning to stone","He is going blind","He is losing his memory","He is shrinking"],
+["What happens to Blister at the end?","The Eye of Onyx kills her","She runs away","She is put in prison","She joins the school"],
+["Which three NightWings grab Sunny?","Fierceteeth, Strongwings and Preyhunter","Mastermind, Greatness and Moon","Deathbringer, Viper and Flame","Morrowseer, Vengeance and Fatespeaker"],
+["Where was the Eye of Onyx hidden?","In Queen Oasis’s grave","In Burn’s tower","In the Scorpion Den","In the rainforest"],
+["Whose daughter does Addax threaten so he can take Sunny?","Six-Claws’s","Thorn’s","Smolder’s","Webs’s"],
+["Who took Sunny’s egg from where it was hidden?","Dune","Webs","Kestrel","Hvitur"],
+["What does Burn keep in her weirdling tower?","Strange and unusual things","Her gold","Her eggs","Food for the winter"]],
+hard: [
+["What does the Obsidian Mirror let dragons do?","Spy on others","See the future","Change shape","Visit dreams"],
+["Which NightWing does Thorn kill?","Preyhunter","Strongwings","Fierceteeth","Mastermind"],
+["What does Blister give Burn?","A gift box with snakes inside","A poisoned cake","A cursed crown","A fake map"],
+["How many dragonbite vipers are there?","Two","One","Four","Seven"],
+["What does Clay have after the snake bite?","A limp","A missing claw","A broken wing","A scar on his face"],
+["Which young SandWing looks after Sunny in the Scorpion Den?","Qibli","Ostrich","Addax","Smolder"],
+["Who shows Sunny where the Eye of Onyx is?","Flower","Smolder","Thorn","Blaze"],
+["What does the Eye of Onyx do to Blister when she grabs it?","It shocks her to death","It freezes her","It turns her into a lizard","It makes her fall asleep"],
+["Who made the magic tunnels to the rainforest?","Stonemover","Darkstalker","Mastermind","Orca"],
+["Who lets Queen Scarlet out?","Peril","Burn","Kestrel","Sunny"]],
+extreme: [
+["Which tribe is the stuffed dragon in Burn’s collection from?","NightWings","IceWings","RainWings","MudWings"],
+["Who locks Sunny and Thorn in the library?","Smolder","Burn","Addax","Blister"],
+["What are the two scavengers called who Sunny meets in their den?","Fluffy and Holler","Flower and Bandit","Rose and Sandy","Squeaky and Snap"],
+["Who helps hold Clay down while Peril burns the venom away?","Thorn","Smolder","Burn","Blaze"],
+["Who does Sunny steal the Obsidian Mirror from?","The NightWings who grabbed her","Burn","Queen Moorhen","The Outclaws"],
+["Who is holding the Eye of Onyx when Blister snatches it?","Thorn","Sunny","Smolder","Flower"],
+["Where do the dragonets go to visit Stonemover?","Jade Mountain","The Scorpion Den","The volcano island","Burn’s stronghold"],
+["Who goes with Sunny into Queen Moorhen’s dream?","Clay","Tsunami","Glory","Starflight"],
+["What false news gets Thorn to leave, so Addax can take Sunny?","A dragonbite viper is loose","The stronghold is on fire","Burn is coming","The Eye of Onyx has been found"],
+["Which false dragonet guides Tsunami and Sunny to the Talons of Peace?","Ochre","Flame","Squid","Fatespeaker"]]},
+6: {easy: [
+["Who tells this story?","Moon","Winter","Peril","Qibli"],
+["What can Moon do?","Read minds and see the future","Breathe ice","Breathe underwater","Change color"],
+["What is the school called?","Jade Mountain Academy","Rainforest Academy","The Cave School","The Ice School"],
+["Which RainWing shares a cave with Moon?","Kinkajou","Tamarin","Jambu","Glory"],
+["What tribe is Winter from?","IceWings","SkyWings","SeaWings","MudWings"],
+["Whose voice does Moon hear in her head?","Darkstalker’s","Morrowseer’s","Scarlet’s","Clearsight’s"],
+["What does Moon picture to block out other dragons’ thoughts?","Raindrops","Stars","Snow","Leaves"],
+["Who is Winter’s sister?","Icicle","Lynx","Snowfall","Tundra"],
+["What is the name of Winter’s pet scavenger?","Bandit","Flower","Snowball","Pebble"],
+["Which SeaWing prince is in the Jade Winglet?","Turtle","Riptide","Fjord","Gill"]],
+medium: [
+["What is Moon’s mother called?","Secretkeeper","Fierceteeth","Greatness","Foeslayer"],
+["Who is the SkyWing who shares Moon’s cave?","Carnelian","Peril","Flame","Ruby"],
+["Why is Icicle helping Scarlet?","To save her brother Hailstorm","To become queen","To win a prize","To get a scroll"],
+["Which MudWing wants revenge on Icicle?","Sora","Umber","Clay","Marsh"],
+["Which scroll does Moon learn about Darkstalker from?","The Animus Histories","Tales of the NightWings","The Missing Princess","The Winter War"],
+["Which two students die in the explosion?","Carnelian and Bigtail","Tamarin and Flame","Sora and Umber","Onyx and Pike"],
+["What was used to make the explosion?","A dragonflame cactus","Skyfire","Lava","Lightning"],
+["What color did Moon’s egg turn?","Silver","Gold","Red","Black"],
+["Who did Icicle kill in the war, making Sora so angry?","Crane","Reed","Pheasant","Marsh"],
+["Who rescues Tamarin from the burning cave?","Clay","Winter","Peril","Tsunami"]],
+hard: [
+["How many brothers does Tsunami find out she has?","32","3","12","100"],
+["How many moons were full when Moon hatched?","Two","None","One","Three"],
+["Who was Moon’s father?","Morrowseer","Mastermind","Stonemover","Deathbringer"],
+["What stone stops mind readers from hearing your thoughts?","Skyfire","Onyx","Sapphire","Jade"],
+["What woke Darkstalker up?","A comet","An earthquake","A song","Moon’s voice"],
+["What nearly falls on Icicle?","A stalactite","A bookshelf","A lantern","A tree"],
+["Who is Icicle trying to kill in the library?","Starflight","Moon","Sora","Clay"],
+["Who knocks Icicle on the head to save Moon?","Winter","Qibli","Clay","Turtle"],
+["Who is Sora’s brother at the school?","Umber","Marsh","Ochre","Pike"],
+["Whose arrival makes everyone think Queen Scarlet has come?","Peril’s","Ruby’s","Flame’s","Carnelian’s"]],
+extreme: [
+["Which RainWing shares a cave with Onyx?","Tamarin","Kinkajou","Jambu","Coconut"],
+["What does Moon have next to each eye?","A silver scale","A black stripe","A small scar","A gold ring"],
+["Which SandWing student wears skyfire?","Onyx","Qibli","Ostrich","Smolder"],
+["Who does Moon ask about NightWing powers?","Mightyclaws","Bigtail","Fearless","Strongwings"],
+["What instrument can Qibli play?","The drums","The flute","The harp","The bells"],
+["Where do NightWing powers come from?","The three moons","A magic scroll","The volcano","Their food"],
+["How long before the story did the comet pass?","Six months","One week","Two years","100 years"],
+["Which winglet is Anemone in?","Silver","Gold","Jade","Quartz"],
+["What does Anemone not have to wear at school?","Her harness","Her pearls","A crown","A skyfire bracelet"],
+["What was keeping Darkstalker asleep?","A bracelet","A crown","A potion","A chain"]]},
+7: {easy: [
+["Who tells this story?","Winter","Moon","Qibli","Turtle"],
+["Who is Winter trying to rescue?","His brother Hailstorm","His mother","Queen Glacier","Kinkajou"],
+["What tribe does Winter belong to?","IceWings","NightWings","SandWings","RainWings"],
+["Which SandWing travels with Winter?","Qibli","Thorn","Smolder","Onyx"],
+["What is the Ice Kingdom like?","Cold and snowy","Hot and sandy","Wet and swampy","Full of volcanoes"],
+["What do IceWings call their ranking system?","The circles","The ladders","The winglets","The rings of fire"],
+["Which town do the friends take Kinkajou to when she is badly hurt?","Possibility","The Scorpion Den","The Ice Palace","The Summer Palace"],
+["What is the name of Hailstorm’s SkyWing disguise?","Pyrite","Soar","Ruby","Cliff"],
+["Which queen rules the IceWings?","Glacier","Snowfall","Opal","Tundra"],
+["What kept Hailstorm in disguise?","An enchanted necklace","A coat of paint","A mask","A potion"]],
+medium: [
+["How many circles are there?","Seven","Three","Five","Ten"],
+["What is the dangerous test Winter has to take?","The Diamond Trial","The Ice Race","The Moon Trial","The Frozen Hunt"],
+["Who is found frozen in the Diamond Caves?","Foeslayer","Clearsight","Arctic","Darkstalker"],
+["Who is Winter’s father?","Narwhal","Arctic","Hailstorm","Permafrost"],
+["What is Icicle trying not to do in the ruins?","Fall asleep","Eat","Speak","Look at the moons"],
+["What does Winter get ranked when he comes home?","First","Seventh","Last","Third"],
+["Which IceWing prince ran away with Foeslayer long ago?","Arctic","Narwhal","Hailstorm","Winter"],
+["How long ago was Hailstorm captured?","About two years","About ten years","About a month","About a week"],
+["Why is Icicle scared of sleeping?","Scarlet can reach her in dreams","She sleepwalks","She snores loudly","Moon will wake her"],
+["What injury does Kinkajou have?","A cracked skull","A broken tail","A torn wing","Burned claws"]],
+hard: [
+["Who does Winter turn into when he puts on the necklace?","Pyrite","Hailstorm","Scarlet","Icicle"],
+["Which doctor looks after Kinkajou?","Mayfly","Meerkat","Heron","Boto"],
+["Which circle is Hailstorm put in when he gets home?","The Seventh","The First","The Third","The Fifth"],
+["What kills outsiders who try to get into the Ice Kingdom?","The Great Ice Cliff","The Frozen Sea","The Snow Giants","The Diamond Caves"],
+["What color is Pyrite?","Orange","Red","Gold","Brown"],
+["Who hits Icicle with a sleeping dart?","Glory","Deathbringer","Kinkajou","Jambu"],
+["Who frees Foeslayer from the ice?","Winter","Hailstorm","Moon","Queen Glacier"],
+["What animal did Winter hunt for Queen Glacier when he was little?","A polar bear","A walrus","A seal","A narwhal"],
+["How did Hailstorm save Winter from the SkyWings?","He let them take him instead","He froze them all","He called for help","He gave them gold"],
+["Who is Hailstorm secretly told to kill during the Diamond Trial?","Winter","Icicle","Moon","Queen Glacier"]],
+extreme: [
+["How many SkyWings surround Winter and Hailstorm?","14","4","7","30"],
+["How long do the others say they will wait for Winter to come back?","One week","One day","One month","One year"],
+["Which circle was Winter moved down to after the hunt?","The Fifth","The Second","The Sixth","The Seventh"],
+["How old is Hailstorm about to turn?","Seven","Three","Ten","Twenty"],
+["Which rule does Qibli tear off the necklace’s paper?","The fourth","The first","The second","The seventh"],
+["What are the tips of the spears in the Diamond Trial made of?","Diamond","Ice","Bone","Gold"],
+["Who catches Winter in the rainforest?","Deathbringer","Mastermind","Grandeur","Starflight"],
+["What game do the rainforest dragonets play?","Hide-and-seek","Tag","Catch","Leapfrog"],
+["What does Moon draw to help find Scarlet?","A mountain","A river","A castle","A face"],
+["Which SeaWing attacks Winter at the Talons of Peace camp?","Squid","Riptide","Nautilus","Pike"]]},
+8: {easy: [
+["Who tells this story?","Peril","Moon","Ruby","Turtle"],
+["Which dragon is Peril’s best friend and favorite MudWing?","Clay","Umber","Reed","Sora"],
+["What tribe is Peril from?","SkyWings","IceWings","SeaWings","NightWings"],
+["Who is queen of the SkyWings after Scarlet?","Ruby","Coral","Glory","Thorn"],
+["Which SeaWing goes along with Peril?","Turtle","Anemone","Riptide","Pike"],
+["Who is Peril’s father?","Chameleon","Osprey","Webs","Hailstorm"],
+["What tribe is Chameleon really from?","RainWings","SkyWings","NightWings","SandWings"],
+["What powerful thing does Peril burn?","Darkstalker’s scroll","The Eye of Onyx","A dreamvisitor","Scarlet’s crown"],
+["Which ancient dragon wakes up at the end?","Darkstalker","Clearsight","Fathom","Arctic"],
+["What is the name of Ruby’s son?","Cliff","Hawk","Soar","Eagle"]],
+medium: [
+["Who is Ruby really?","Tourmaline","Peril’s twin","Kestrel","Icicle"],
+["How does Scarlet die?","Ruby snaps her neck","Peril burns her","She falls into lava","Darkstalker kills her"],
+["What is different about Chameleon?","His scales can’t change color by themselves","He has no tail","He can’t fly","He is blind"],
+["What name does Chameleon use as a SkyWing?","Soar","Pyrite","Cliff","Hawk"],
+["What secret is Turtle hiding?","He is an animus","He is a prisoner","He can read minds","He is really a MudWing"],
+["What kind of jewelry turns Tourmaline into Ruby?","An earring","A crown","A ring","An armband"],
+["Whose head was the fake “Glory” head really?","A MudWing’s","A SkyWing’s","A SandWing’s","A SeaWing’s"],
+["What does Turtle use to heal injuries?","A rock","A shell","A leaf","A feather"],
+["How many eggs did Scarlet make Peril destroy?","Seven","One","Three","Twelve"],
+["What does Chameleon give Peril to wear that changes her fire?","A locket","A crown","A cloak","A bracelet"]],
+hard: [
+["Why did Chameleon attack Kinkajou?","He hates RainWings","She stole his scroll","She woke him up","Scarlet paid him"],
+["Why does Ruby visit Jade Mountain?","To say goodbye to Carnelian","To drop off Cliff","To fight Peril","To look for a scroll"],
+["Which queen does Ruby take the fake head to?","Moorhen","Coral","Glacier","Thorn"],
+["How does Turtle think Peril should travel so she won’t burn anyone?","Underwater","Underground","At night","Above the clouds"],
+["Who does Peril burn by accident in the desert?","Winter","Moon","Qibli","Foeslayer"],
+["Who does Peril forget while she is under a spell?","Clay","Turtle","Kestrel","Ruby"],
+["Who does the spell make Peril loyal to?","Scarlet","Chameleon","Ruby","Darkstalker"],
+["What does Tourmaline ask for after she wins?","To be turned back into Ruby","To leave the kingdom","To see Peril punished","To have a new crown"],
+["Who is the NightWing that Chameleon pretends to be?","Shapeshifter","Mightyclaws","Fearless","Thoughtful"],
+["Who takes the scroll away from the others in the night?","Moon","Qibli","Winter","Kinkajou"]],
+extreme: [
+["How many eggs does Scarlet say there should have been?","Eight","Six","Ten","Three"],
+["What does a guard say the missing egg was?","Runty","Cracked","Golden","Cold"],
+["What explodes by Peril’s feet near Possibility?","A dragonflame cactus","A firework","A lava rock","A jar of oil"],
+["Which SeaWing is with the Talons of Peace when they jump out at Peril?","Nautilus","Pike","Shark","Riptide"],
+["What does Tourmaline shout when she kills Scarlet?","“For the SkyWings!”","“For Ruby!”","“The war is over!”","“Long live Cliff!”"],
+["Where is a piece of paper hidden in the fake head?","In its ear","In its mouth","Under its chin","Behind its eye"],
+["Who was once locked in the same dungeon as Peril?","Kestrel","Osprey","Hailstorm","Clay"],
+["What does Scarlet call Cliff?","Her adorable little weapon","Her tiny prince","Her little spark","Her baby champion"],
+["What did Tourmaline want to do before she was turned into Ruby?","Take Scarlet’s throne","Run away with the Talons of Peace","Start a school","Steal the scroll"],
+["Who sets Ruby free?","Cliff","Turtle","Chameleon","Winter"]]},
+9: {easy: [
+["Who tells this story?","Turtle","Winter","Peril","Anemone"],
+["What tribe is Turtle from?","SeaWings","MudWings","SkyWings","RainWings"],
+["Who is Turtle hiding from?","Darkstalker","Queen Coral","Scarlet","Clay"],
+["Which RainWing does Turtle like?","Kinkajou","Tamarin","Jambu","Orchid"],
+["What kind of magic does Turtle have?","Animus magic","Firescales","Mind reading","Venom"],
+["What keeps Turtle hidden from Darkstalker?","An enchanted stick","A cloak","A cave","A cloud"],
+["Who is Turtle’s animus sister?","Anemone","Auklet","Tsunami","Pearl"],
+["Who becomes king of the NightWings?","Darkstalker","Stonemover","Mastermind","Deathbringer"],
+["Whose scar does Darkstalker heal?","Flame’s","Winter’s","Qibli’s","Peril’s"],
+["Which tribe does Darkstalker send a plague to?","IceWings","SeaWings","SkyWings","MudWings"]],
+medium: [
+["What does Turtle use to write to friends who are far away?","Magic slates","Shells","Mirrors","Birds"],
+["What job did Turtle fail at when he was little?","Finding a guard to protect the eggs","Catching a shark","Cleaning the palace","Guarding the treasure"],
+["Who does Flame try to kill?","Stonemover","Darkstalker","Turtle","Clay"],
+["What magic does Kinkajou find out is on her?","A love spell","A sleeping spell","A hiding spell","A truth spell"],
+["Who killed Whirlpool?","Anemone","Turtle","Tsunami","Coral"],
+["Where did Anemone’s magic come from?","Turtle gave it to her","She was born with it","Coral gave it to her","A scroll gave it to her"],
+["How old was Turtle when he gave Anemone her magic?","Four","One","Seven","Ten"],
+["What does Kinkajou do to Darkstalker in the fight?","Melts one of his eyes","Breaks his wing","Steals his crown","Burns his tail"],
+["Which queen dies from the plague?","Glacier","Snowfall","Coral","Moorhen"],
+["About how many NightWings choose not to follow Darkstalker?","50","5","500","2"]],
+hard: [
+["Which guard got sick while he was watching the eggs?","Abalone","Snapper","Shark","Pike"],
+["Who was little Turtle sent to find?","Snapper","Abalone","Whirlpool","Tortoise"],
+["Where does Darkstalker lead the NightWings?","Their old kingdom","The volcano island","Jade Mountain","The Ice Kingdom"],
+["Who does Darkstalker say is a faraway relative of his?","Sunny","Moon","Starflight","Fatespeaker"],
+["What does Turtle’s magic bowl do?","It makes twice as much food","It shows the future","It hides him","It heals cuts"],
+["What do Anemone’s armbands control?","The weather","The tides","Dreams","Fire"],
+["What did Turtle love writing about when he was younger?","Himself as a hero","Sea monsters","His mother’s battles","The stars"],
+["Who wakes Kinkajou up with magic?","Anemone","Turtle","Darkstalker","Stonemover"],
+["Who does Darkstalker think Turtle is?","Fathom","Gill","Albatross","Webs"],
+["What does Darkstalker do to Turtle in the end?","Takes his magic and locks him up","Lets him go","Makes him a prince","Turns him to stone"]],
+extreme: [
+["Which of these dragons is caught after attacking Darkstalker?","Fierceteeth","Fearless","Mightyclaws","Secretkeeper"],
+["How long did Darkstalker sleep under the mountain?","2,000 years","200 years","20 years","10,000 years"],
+["What does Turtle enchant to help him find Glory?","A piece of coral","A feather","A seashell","A leaf"],
+["Where was Snapper really when Turtle was told to find her?","At the Summer Palace","At Jade Mountain","In prison","Asleep in the hatchery"],
+["What does Darkstalker put a spell on to heal Stonemover?","A stalactite","A blanket","A feather","A bowl of water"],
+["Who does Darkstalker tell Anemone to kill?","Queen Coral","Queen Glory","Turtle","Tsunami"],
+["What does Turtle wrap around Anemone’s arm to block her spells?","Seaweed","A ribbon","A chain","A vine"],
+["What does Anemone enchant to hit Moon?","A mop","A pillow","A rock","A door"],
+["Whose old room does Darkstalker tell Anemone to clean?","Fathom’s","Clearsight’s","Arctic’s","Whiteout’s"],
+["What does Turtle do to himself by accident with his magic?","He makes it so nothing can hurt him","He makes himself tiny","He turns himself pink","He makes himself fall asleep"]]},
+10: {easy: [
+["Who tells this story?","Qibli","Winter","Moon","Turtle"],
+["What tribe is Qibli from?","SandWings","SkyWings","IceWings","SeaWings"],
+["Who do the friends have to stop?","Darkstalker","Scarlet","Burn","Morrowseer"],
+["Which queen does Qibli work for?","Thorn","Glory","Ruby","Coral"],
+["Who does Qibli have a crush on?","Moon","Peril","Anemone","Icicle"],
+["Who is Qibli’s grandfather?","Vulture","Smolder","Addax","Six-Claws"],
+["Who is Qibli’s mother?","Cobra","Thorn","Onyx","Ostrich"],
+["Who is being held by Vulture?","Ostrich","Kinkajou","Anemone","Sunny"],
+["Which SandWing wants to take Thorn’s throne?","Onyx","Ostrich","Blaze","Cobra"],
+["Which group did Qibli join when Thorn took him in?","The Outclaws","The Talons of Peace","The Royal Guard","The Dragonbites"]],
+medium: [
+["What happens to the SandWing palace?","It gets buried in sand","It burns down","It floods","It turns to ice"],
+["Who is Darkstalker’s mother?","Foeslayer","Clearsight","Secretkeeper","Fierceteeth"],
+["What does Darkstalker get turned into?","A little dragonet","A statue","A scavenger","A tree"],
+["What is Darkstalker’s new name after he is turned into a dragonet?","Peacemaker","Eclipse","Shadow","Listener"],
+["Who takes care of Peacemaker?","Foeslayer","Moon","Glory","Stonemover"],
+["What does the soulreader show?","How good or bad a dragon is","Where a dragon lives","What a dragon dreams","How old a dragon is"],
+["Whose daughter is Ostrich?","Six-Claws’s","Vulture’s","Addax’s","Smolder’s"],
+["What does Peacemaker remember about being Darkstalker?","Nothing","Everything","Only his mother","Only the war"],
+["What are Qibli’s brother and sister called?","Sirocco and Rattlesnake","Addax and Ostrich","Onyx and Pyrite","Jerboa and Agave"],
+["What do Vulture’s followers call themselves?","The Talons of Power","The Outclaws","The Sand Snakes","The Dragonbites"]],
+hard: [
+["Who are Onyx’s parents?","Smolder and Palm","Thorn and Stonemover","Burn and Addax","Vulture and Cobra"],
+["What treasure does Vulture say he has?","The Eye of Onyx","The Obsidian Mirror","A dreamvisitor","Darkstalker’s scroll"],
+["What does Qibli use to make a storm?","Anemone’s weather bands","A magic drum","The soulreader","A spear"],
+["What fruit makes Darkstalker forget everything?","A strawberry","A mango","A banana","A coconut"],
+["Who secretly set up the strawberry trick?","Kinkajou","Winter","Turtle","Peril"],
+["What is Foeslayer’s new name?","Hope","Joy","Snowdrop","Listener"],
+["What keeps dragons safe from Darkstalker’s spells?","Earrings","Crowns","Masks","Rings"],
+["Where does Winter live at the end?","Sanctuary","The Ice Palace","Possibility","The rainforest"],
+["What does Darkstalker offer Qibli?","Animus magic","A throne","A palace","A scroll"],
+["Who does Darkstalker try to bring back?","Clearsight","Fathom","Arctic","Whiteout"]],
+extreme: [
+["Which part of Qibli does Winter freeze?","His arm","His tail","His wing","His ear"],
+["What does the soulreader look like?","An hourglass","A mirror","A compass","A small scroll"],
+["Who makes the big storm go away?","Anemone","Turtle","Moon","Darkstalker"],
+["Who is beside Onyx when she is found hurt in the dungeon?","Smolder","Vulture","Cobra","Sirocco"],
+["What was little Qibli trying to steal when Thorn noticed him?","A coconut","A fish","A necklace","A lizard"],
+["Who in Winter’s family dies in the battle at Jade Mountain?","His father","His sister","His brother","His mother"],
+["Which hybrid offers to take earrings to the IceWings?","Typhoon","Foeslayer","Auklet","Lynx"],
+["Who is the MudWing called Bog really?","Chameleon","Sirocco","Turtle","Sora"],
+["Where does Peacemaker live at the end?","The rainforest","Jade Mountain","The Ice Kingdom","Possibility"],
+["What does Anemone give to help build Sanctuary?","Half of her treasure","Her armbands","A magic wall","Her room at the palace"]]},
+11: {easy: [
+["Who tells this story?","Blue","Luna","Swordtail","Cricket"],
+["What tribe is Blue from?","SilkWings","HiveWings","LeafWings","RainWings"],
+["Who is Blue’s sister?","Luna","Io","Cricket","Sundew"],
+["Which queen rules the HiveWings?","Wasp","Scarab","Jewel","Sequoia"],
+["Which HiveWing helps Blue hide?","Cricket","Katydid","Scarab","Malachite"],
+["What does a SilkWing grow during Metamorphosis?","Wings","Horns","A second tail","Scales"],
+["Who is Swordtail’s sister?","Io","Luna","Cricket","Burnet"],
+["What is special about Luna’s silk?","It burns","It is invisible","It is made of gold","It sings"],
+["What tribe is Sundew from?","LeafWings","SilkWings","HiveWings","MudWings"],
+["What secret is Cricket keeping?","Queen Wasp can’t control her mind","She is a SilkWing","She can’t read","She is a queen"]],
+medium: [
+["What do the friends steal from the temple?","The Book of Clearsight","A crown","A map of the Hives","A golden egg"],
+["Who is Blue’s father?","Admiral","Malachite","Hemlock","Gharial"],
+["What is flamesilk used for in the Hives?","Lighting the lamps","Cooking food","Making swords","Heating baths"],
+["What is the secret group of SilkWings called?","The Chrysalis","The Outclaws","The Talons of Peace","The Silk Shadows"],
+["Where does Luna wake up at the end?","On a beach in Pyrrhia","In Wasp Hive","In the Poison Jungle","In a cage"],
+["Who are Sundew’s parents?","Belladonna and Hemlock","Hawthorn and Sequoia","Nettle and Mandrake","Burnet and Admiral"],
+["Which insects does Sundew use on the Librarian?","Bullet ants","Wasps","Fire beetles","Spiders"],
+["Which older flamesilk starts an argument to help everyone escape?","Danaid","Silverspot","Burnet","Admiral"],
+["Where do the friends find Swordtail frozen?","Misbehaver’s Way","The Cocoon","The temple","The Mosaic Garden"],
+["About how many years of the future did Clearsight see for her new tribe?","200","20","2,000","5,000"]],
+hard: [
+["Who is Blue’s mother?","Burnet","Silverspot","Danaid","Katydid"],
+["What is Luna’s favorite place in Cicada Hive?","The Mosaic Garden","The library","The Salvation Wall","The market"],
+["How does Cricket secretly tell Blue to pretend to agree with the LeafWings?","She writes it in the dirt","She sings it","She taps it on his arm","She writes it on a leaf"],
+["What color do Swordtail’s eyes turn when he wakes up super strong?","Green","Red","White","Gold"],
+["How does Cricket hide who Blue is?","She paints his scales","She covers him in leaves","She cuts his horns","She gives him a mask"],
+["What poisons Blue in the school?","His wristband","A flower","A honey drop","A stinger"],
+["How long does a SilkWing stay in the cocoon?","Five days","One night","Two weeks","A month"],
+["What does Luna set on fire when she wakes up in the cave?","One of Admiral’s letters","A tapestry","A lamp","The Book of Clearsight"],
+["Who finds Luna on the beach?","Jerboa","Moon","Qibli","Tsunami"],
+["What was the war called that wiped out most of the LeafWings?","The Tree Wars","The Leaf Battle","The Hive War","The Green War"]],
+extreme: [
+["Who is Luna’s mother?","Silverspot","Burnet","Danaid","Katydid"],
+["What does Clearsight ask dragons to take care of in the last thing she wrote?","The trees","The sea","The Hives","Her scrolls"],
+["What is the rude shopkeeper’s name?","Chafer","Weevil","Aphid","Hawker"],
+["What is the small creature in the underground cave doing?","Reading a tiny book","Cooking soup","Singing","Digging for gold"],
+["What does Blue think Cricket smells like?","Books, apples and cinnamon","Honey and roses","Smoke and grass","Rain and mint"],
+["Which award does Blue have?","Good Citizenship","Best Weaver","Fastest Flier","Top Student"],
+["About how long ago was the last LeafWing thought to have died?","50 years","5 years","500 years","2,000 years"],
+["How many grown-up flamesilks are working under Wasp Hive?","Ten","Three","Fifty","One"],
+["Where do the LeafWings catch Blue and his friends?","In one of the queen’s greenhouses","In a tree","In the temple","On the beach"],
+["How does Luna get blown out to sea?","The wind catches her silk","A HiveWing throws her","She falls asleep while flying","A wave grabs her"]]},
+12: {easy: [
+["Who tells this story?","Cricket","Blue","Sundew","Luna"],
+["What tribe is Cricket from?","HiveWings","SilkWings","LeafWings","SandWings"],
+["What does Cricket love to do?","Ask questions","Fight","Sing","Sleep"],
+["Who is the villain queen?","Wasp","Scarlet","Jewel","Snowfall"],
+["Which SilkWing does Cricket like?","Blue","Swordtail","Io","Admiral"],
+["Who is Cricket’s real mother?","Katydid","Cadelle","Scarab","Jewel"],
+["What does Cricket wear on her face?","Glasses","A mask","A scarf","Paint"],
+["How does Queen Wasp get control of her tribe?","She puts something into their eggs","She sings to them","She gives them crowns","She casts a spell on the moon"],
+["Who runs Jewel Hive?","Lady Jewel","Lady Scarab","Queen Wasp","Katydid"],
+["What is the little HiveWing the friends take care of called?","Bumblebee","Dusky","Auklet","Cliff"]],
+medium: [
+["Who is Cricket’s father?","Malachite","Hemlock","Admiral","Gharial"],
+["Who is Lady Jewel’s mother?","Lady Scarab","Cadelle","Queen Wasp","Katydid"],
+["Which Hive gets attacked?","Bloodworm Hive","Jewel Hive","Cicada Hive","Mantis Hive"],
+["How is Lady Scarab related to Queen Wasp?","She is her aunt","She is her sister","She is her daughter","She is her mother"],
+["Which two dragons from Pyrrhia turn up at the end?","Tsunami and Turtle","Clay and Peril","Moon and Winter","Glory and Jambu"],
+["Which two Chrysalis members give themselves up to help the others?","Cinnabar and Tau","Io and Swordtail","Luna and Blue","Burnet and Silverspot"],
+["Who saves Tsunami and Turtle from a giant snake?","Willow","Sundew","Belladonna","Cricket"],
+["Who did Cricket grow up thinking was her mother?","Cadelle","Scarab","Jewel","Silverspot"],
+["What statue plays a part in the story?","The Salvation Statue","The Golden Wasp","The Statue of Silk","The Tree Statue"],
+["What happens to the greenhouse?","It is burned","It floods","It is moved","It is hidden by magic"]],
+hard: [
+["What color do HiveWings’ eyes turn when Queen Wasp controls them?","White","Black","Red","Green"],
+["Where is the Chrysalis’s secret message hidden?","At the bottom of the Salvation Statue","In a lamp","In a library book","Under a market stall"],
+["Besides Cricket, who can’t be controlled by Queen Wasp?","Lady Scarab","Katydid","Cadelle","Lady Jewel"],
+["Where is Queen Wasp’s secret stinger?","In her tail","In her wrist","In her tongue","In her wing"],
+["What color is the stuff Queen Wasp puts into the eggs?","Bright green","Black","Gold","Purple"],
+["Who sets the queen’s greenhouse on fire?","Blue","Sundew","Swordtail","Cricket"],
+["What job did Malachite do for Lady Scarab?","He was her secretary","He was her cook","He was her guard","He was her doctor"],
+["What does Cricket copy and spread around Jewel Hive?","Clearsight’s last letter","A map","A song","A picture of a tree"],
+["What kind of family keeps a dragon safe from Queen Wasp?","One with SilkWings in it","One with queens in it","One with LeafWings in it","One with twins in it"],
+["What does Cricket carry away from the Nest?","An egg","A crown","A scroll","A lamp"]],
+extreme: [
+["How old was Cricket when she found out the queen couldn’t control her?","Two","Four","Six","One"],
+["How many days does Cricket wait for Blue to come out of his cocoon?","Four","One","Ten","Twenty"],
+["How many generations back can a SilkWing ancestor still protect you?","Three","One","Seven","Ten"],
+["How many more days does Sundew say her parents will wait?","Two","Five","Ten","Thirty"],
+["Where do the friends meet the Chrysalis at midnight?","The library","The market","The Nest","The temple"],
+["What does Cricket call the small creatures who read?","Reading monkeys","Tiny scholars","Book mice","Cave readers"],
+["What does Cricket write her messages on?","Silk paper","Leaves","Bark","Stone"],
+["How many years did Katydid help Cricket keep her secret?","Four","One","Two","Ten"],
+["What does Queen Wasp do to each egg after she stings it?","Marks the shell","Sings to it","Wraps it in silk","Turns it over"],
+["Who gives themselves up so that Lady Scarab isn’t arrested?","Katydid","Cadelle","Cricket","Malachite"]]},
+13: {easy: [
+["Who tells this story?","Sundew","Cricket","Willow","Blue"],
+["What tribe is Sundew from?","LeafWings","HiveWings","SilkWings","RainWings"],
+["Who is Sundew in love with?","Willow","Mandrake","Swordtail","Cricket"],
+["What can Sundew do with plants?","Control them with her mind","Turn them to gold","Make them sing","Make them invisible"],
+["What makes the Poison Jungle so dangerous?","The plants","The volcanoes","The ice","The ghosts"],
+["Who do Sundew’s parents want her to marry?","Mandrake","Hemlock","Swordtail","Hawthorn"],
+["Who is the secret queen of the LeafWings?","Sequoia","Belladonna","Willow","Nettle"],
+["Which friend gets swallowed by a plant?","Swordtail","Blue","Cricket","Bumblebee"],
+["What are the two groups of LeafWings called?","PoisonWings and SapWings","TreeWings and RootWings","DarkWings and LightWings","VineWings and ThornWings"],
+["What is the name of the plant that controls minds?","The breath of evil","The heart of fire","The sleeping vine","The queen’s flower"]],
+medium: [
+["Which LeafWing tricks Sundew with a fake cure?","Hawthorn","Hemlock","Mandrake","Wolfsbane"],
+["What does Sundew give Willow that is made of jade?","A frog","A ring","A snake","A leaf"],
+["Who is Queen Sequoia’s great-granddaughter?","Hazel","Willow","Sundew","Bryony"],
+["What kind of plant does Nettle get stuck in?","A pitcher plant","A cactus","A rose bush","A strangler fig"],
+["What is hidden in the Book of Clearsight?","A map","A key","A seed","A feather"],
+["What did Hawthorn call his fake cure?","The heart of salvation","The breath of hope","The seed of peace","The root of truth"],
+["What plant swallows Swordtail?","A dragon-trap","A pitcher plant","A bladderwort","A sundew"],
+["How does Hawthorn die?","Willow kills him with a thorn","Sundew burns him","A snake eats him","He falls from a tree"],
+["About how many Chrysalis SilkWings does Io bring?","200","20","2,000","5"],
+["What does Jerboa find out about her magic?","It is gone","It is stronger","It can only heal","It came from her earring"]],
+hard: [
+["How old was Sundew when she met Willow?","Two","One","Four","Six"],
+["What animal is Mandrake trying to kill when Sundew finds him?","A panther","A snake","A monkey","A boar"],
+["What old story does Queen Sequoia tell?","The Legend of the Hive","The Tale of Two Trees","The Song of the Jungle","The Lost Leaf"],
+["What kind of snakes guard Hawthorn?","Dragonbite vipers","Pythons","Cobras","Sea snakes"],
+["What does Hawthorn offer his visitors?","Tea","Honey","Soup","Berries"],
+["Why was Hawthorn sent away?","He gave Queen Wasp the mind-control plant","He burned a village","He stole the crown","He ran from a battle"],
+["Who burns the root that was meant to be the cure?","Blue","Io","Luna","Mandrake"],
+["What does Snowfall want Jerboa to make bigger?","The Great Ice Cliff","The Ice Palace","Her army","Her crown"],
+["What does Queen Wasp’s army do to the Poison Jungle?","Sets it on fire","Floods it","Builds a wall around it","Hides in it"],
+["How long had Sundew and Willow been meeting in secret?","Four years","Four days","One year","Ten years"]],
+extreme: [
+["What was Sundew chasing when she first met Willow?","A frog","A butterfly","A snake","A mouse"],
+["Who is Mandrake’s father?","Wolfsbane","Hemlock","Hawthorn","Pokeweed"],
+["About how many years did Hawthorn spend with the mind-control plant?","50","5","15","200"],
+["Which SilkWing helps plan the fire at Bloodworm Hive?","Grayling","Tau","Cinnabar","Morpho"],
+["What is the place where Hawthorn lives called?","The Den of Vipers","The Snake Pit","The Hollow","The Thorn Palace"],
+["What color does Jerboa turn a stick?","Green","Blue","Gold","White"],
+["What eats the snake at Willow’s neck?","A sundew plant","A dragon-trap","Hawthorn","A panther"],
+["Who is given a copy of the secret map to help the other SilkWings?","Io","Bryony","Swordtail","Burnet"],
+["What is Hawthorn’s favorite carving shaped like?","A seed","A snake","A dragon","A crown"],
+["Which part of the Book of Clearsight is the map hidden in?","The back cover","The first page","The middle","The front cover"]]},
+14: {easy: [
+["Who tells this story?","Snowfall","Lynx","Winter","Luna"],
+["Which tribe does Snowfall rule?","IceWings","SandWings","NightWings","SkyWings"],
+["What does Snowfall wear that she can’t take off?","A ring","A mask","A necklace","A cape"],
+["Who is Snowfall’s best friend?","Lynx","Moon","Mink","Tundra"],
+["Who needs a safe new home?","Dragons from Pantala","The NightWings","The MudWings","The RainWings"],
+["What does the magic ring give Snowfall?","Visions of other dragons’ lives","Super strength","Invisibility","Fire breath"],
+["Who is Snowfall’s little sister?","Mink","Lynx","Crystal","Icicle"],
+["Who was Snowfall’s mother?","Glacier","Tundra","Opal","Foeslayer"],
+["Which human travels with the dragon called Sky?","Wren","Axolotl","Raven","Flower"],
+["What big thing does Snowfall break through?","The Great Ice Cliff","The Ice Palace","The Diamond Caves","The Abyss"]],
+medium: [
+["Which magic gift makes a dragon stronger?","The tiara","The ring","The wristbands","The slate"],
+["What do the wristbands help with?","Hiding","Flying","Reading","Seeing in the dark"],
+["Who is Crystal living with at Sanctuary?","Gharial","Lynx","Winter","Io"],
+["Which IceWing gift does Snowfall smash?","The gift of order","The gift of light","The gift of healing","The gift of diplomacy"],
+["Who made the ring?","Opal","Jerboa","Glacier","Foeslayer"],
+["Who is made queen for a little while when Snowfall is gone?","Mink","Tundra","Lynx","Crystal"],
+["Who helped Tundra make Mink queen?","Permafrost","Narwhal","Polar Bear","Hailstorm"],
+["Which human does Snowfall see at the abyss?","Vole","Wren","Axolotl","Cottonmouth"],
+["What did Jerboa do to animus magic?","She ended it","She sold it","She shared it with everyone","She hid it in a ring"],
+["Which of these dragons does Snowfall see a vision of?","Atala","Peril","Anemone","Vulture"]],
+hard: [
+["Who is in the prologue, trapped in his own body?","Swordtail","Blue","Tau","Qibli"],
+["Who does Snowfall think wants to steal her throne?","Crystal","Mink","Lynx","Winter"],
+["Where does Snowfall find the three magic gifts?","The Forbidden Treasury","The Diamond Caves","Her mother’s room","Jade Mountain"],
+["Which queen leads the dragons from Pantala?","Hazel","Sequoia","Wasp","Jewel"],
+["Who does Snowfall give the wristbands to?","Sundew","Lynx","Moon","Sky"],
+["What does the IceWing crown do to whoever wears it?","Fills them with hate for NightWings","Makes them sleepy","Lets them read minds","Makes them stronger"],
+["What does Snowfall agree about humans with the other queens?","Nobody may hunt them or keep them","They must move away","They must pay with gold","They can go to school"],
+["Who comes up with the idea of a small secret team?","Qibli","Snowfall","Thorn","Tsunami"],
+["How is Winter related to Snowfall?","He is her cousin","He is her brother","He is her uncle","He isn’t related to her"],
+["What is different about the ring at the end?","It slides right off","It breaks","It turns black","It disappears"]],
+extreme: [
+["What was Jerboa’s real name?","Boa","Cobra","Jade","Sahara"],
+["Who hurt Jerboa with magic for hundreds of years?","Her mother","Her sister","Darkstalker","A queen"],
+["What color is the dragon called Sky?","Pale orange","Dark red","Gold","Gray"],
+["Which human does Snowfall become in a vision?","Raven","Wren","Mole","Axolotl"],
+["What color does the abyss glow?","Green","Red","Blue","White"],
+["What tribe is Crystal’s love, Gharial, from?","MudWings","SeaWings","SandWings","IceWings"],
+["Where is Wren standing when Snowfall finds her?","On Sky’s head","On a rock","In a tree","In a boat"],
+["Whose memory of Snowfall playing does she see in her last vision?","Her mother’s","Crystal’s","Tundra’s","Opal’s"],
+["What does Snowfall use to smash through the Great Ice Cliff?","The tiara","Her frostbreath","A spear","The crown"],
+["What does Vole say must be brought to the abyss?","A dragon","A crown","A tree","A baby"]]},
+15: {easy: [
+["Who tells this story?","Luna","Blue","Sundew","Moon"],
+["What kind of silk does Luna make?","Flamesilk","Ice silk","Invisible silk","Water silk"],
+["Where does the team fly to?","Pantala","The Ice Kingdom","The rainforest","Jade Mountain"],
+["Who does Luna love?","Swordtail","Qibli","Pineapple","Hemlock"],
+["Which little SilkWing does Luna look after?","Dusky","Bumblebee","Mink","Auklet"],
+["What does Luna use to visit Swordtail’s dream?","A dreamvisitor","A scroll","A magic ring","A mirror"],
+["What is at the bottom of the story’s danger?","A mind hidden in the abyss","A volcano","A storm","A sea monster"],
+["Which human has been controlling dragons for thousands of years?","Cottonmouth","Axolotl","Raven","Mole"],
+["Who wants Dusky’s and Luna’s memories?","Lizard","Wasp","Sky","Jewel"],
+["What art does Luna make?","Weavings","Statues","Songs","Pots"]],
+medium: [
+["What is Lizard’s real name?","Freedom","Hope","Harmony","Dawn"],
+["Who becomes the new queen of the HiveWings?","Jewel","Scarab","Cricket","Katydid"],
+["Which RainWing on the team gets controlled?","Pineapple","Jambu","Kinkajou","Glory"],
+["Who meets the human called Axolotl in a cave?","Wren","Luna","Sky","Lynx"],
+["What secret does Moon share?","She can read minds","She is a queen","She can’t fly","She is half SandWing"],
+["Which two humans take Dusky to the abyss?","Raven and Mole","Wren and Axolotl","Coyote and Cottonmouth","Vole and Wren"],
+["What are Luna’s five kinds of flamesilk?","Gold, firefly, glow, blaze and sun","Red, blue, white, gold and green","Hot, warm, cool, cold and ice","Star, moon, sun, cloud and rain"],
+["Where do Luna and Swordtail plan to meet?","The Mosaic Garden","Lake Scorpion","The Cocoon","Jade Mountain"],
+["What happens to Queen Wasp and her sisters?","They are locked in the flamesilk cave","They fly to Pyrrhia","They are turned to stone","They fall into the abyss"],
+["Who helps Cricket write down the true history?","Malachite","Katydid","Scarab","Axolotl"]],
+hard: [
+["Which captured dragon is invisible?","Moon","Qibli","Tsunami","Pineapple"],
+["What does Axolotl want in return for being a guide?","Help reading a dragon book","Gold","Food","A ride on a dragon"],
+["Who leads the team to the secret hiding place?","Pokeweed","Hemlock","Tau","Lady Scarab"],
+["Who grabs Dusky and jumps into the abyss?","Vole","Raven","Mole","Axolotl"],
+["Why do Raven and Mole want to bring a dragon to the abyss?","To get Vole back","To win a prize","To feed a monster","To close it forever"],
+["What hits Queen Wasp while she is being controlled?","Pineapple’s venom","Luna’s silk","Tsunami’s tail","A falling rock"],
+["What is the evil mind called?","The othermind","The hivemind","The dark eye","The old one"],
+["What was the long-ago war between humans and dragons called?","The Scorching","The Burning","The Great Fire","The Egg War"],
+["Which lake does the team meet at?","Lake Scorpion","Lake Beetle","Mirror Lake","Lake Wasp"],
+["What does Luna cut to stop Cottonmouth?","The main vine","A rope","A spider web","His hair"]],
+extreme: [
+["What game is Swordtail surprisingly good at?","Charades","Hide-and-seek","Chess","Tag"],
+["Which HiveWing is given a copy of the map?","Earwig","Malachite","Lady Scarab","Bombardier"],
+["Which two human groups were enemies long ago?","The Diamond Army and the Jaguar Empire","The Sun Army and the Moon Army","The Gold Army and the Wolf Empire","The Sword Army and the Shield Empire"],
+["Where does Sundew grow new trees at the end?","Dragontail Peninsula","Jade Mountain","Lake Scorpion","Cicada Hive"],
+["How does Luna’s dream visit with Swordtail end?","Queen Wasp wakes him up","Luna falls out of bed","Tsunami takes the dreamvisitor","Swordtail flies away"],
+["What does Cottonmouth want in return for letting Luna go?","One of her friends to take her place","The Book of Clearsight","A pile of treasure","Queen Wasp’s crown"],
+["What is Lynx doing with Winter and Hailstorm in her memory?","Playing in a fort","Hunting a walrus","Swimming","Taking a test"],
+["Where did Cricket get the tree that Sundew helps grow?","Terrarium Academy","The Poison Jungle","Jade Mountain","Wasp’s greenhouse"],
+["What is Moon doing in the memory she shares?","Hiding in the rainforest when she was little","Arriving at school","Meeting Darkstalker","Flying over the sea"],
+["What is the new home for LeafWings and SilkWings called?","The LeafSilk Kingdom","The Green Hive","New Pantala","The Tree Kingdom"]]},
+16: {easy: [
+["Who tells this story?","Umber","Sora","Mulberry","Clay"],
+["What tribe is Umber from?","MudWings","SkyWings","SeaWings","SandWings"],
+["Who is Umber’s sister?","Sora","Quokka","Aurora","Beryl"],
+["What is a hybrid?","A dragon with parents from different tribes","A dragon with no wings","A very old dragon","A dragon who can do magic"],
+["Who is the prince Umber meets?","Mulberry","Royal","Winter","Turtle"],
+["Who is Mulberry’s mother?","Queen Beryl","Tuatara","Aurora","Queen Magnolia"],
+["Who is the king?","Snakeroot","Horizon","Precipice","Royal"],
+["What is the hidden village called?","Harmony","Sanctuary","Possibility","Refuge"],
+["What is the island called?","The Dungeon Isle","The Ice Island","Dragonfly Bay","The Isle of Pearls"],
+["What sea monster is in the story?","A kraken","A giant crab","A shark king","A sea snake"]],
+medium: [
+["Who were the three leaders called the Triumvirate?","Tuatara, Horizon and Monarch","Beryl, Snakeroot and Royal","Aurora, Borealis and Quokka","Sora, Umber and Mulberry"],
+["Who made the SharpWings?","Precipice","Beryl","Summit","Waterfall"],
+["Who turns out to be the castle “ghost”?","Platypus","Quokka","Glowworm","Paua"],
+["Who paralyzes Snakeroot?","Glowworm","Umber","Taipan","Mulberry"],
+["What does Umber name the dragonet from the yellow egg?","Harmony","Freedom","Sunshine","Aurora"],
+["Who is Aurora’s brother?","Borealis","Horizon","Royal","Nineteen"],
+["Who had Falcon killed?","Summit","Beryl","Bloodshed","Ravine"],
+["Who built the castle?","Waterfall","Precipice","Harmony","Darkling"],
+["Why does Sora stay on the island?","To learn about healing","To be queen","Because she is a prisoner","To look for treasure"],
+["What happens to the gray egg?","It is stolen","It hatches first","It breaks","It turns to stone"]],
+hard: [
+["What are the guards at the castle called?","The King’s Teeth","The Queen’s Claws","The Outclaws","The SharpWings"],
+["What kind of hybrid is Mulberry?","LeafWing and SkyWing","SeaWing and IceWing","MudWing and SandWing","RainWing and HiveWing"],
+["What is the island really?","A prison","A school","A volcano","A giant turtle"],
+["What job does Queen Beryl give Umber?","Training her guards","Cooking","Cleaning the library","Guarding the eggs"],
+["What is secretly put in the food?","Sleep powder","Poison","Truth potion","Love potion"],
+["What kind of hybrid is Aurora?","IceWing and SkyWing","SeaWing and RainWing","MudWing and SandWing","NightWing and HiveWing"],
+["How does Aurora send secret messages?","In her songs","In letters","In paintings","In dreams"],
+["Who is Platypus’s sister?","Quokka","Wollemi","Aurora","Monarch"],
+["What tribe is Platypus from?","WildWings","BeetleWings","SeaWings","SilkWings"],
+["How does Mulberry stop the kraken?","He calms it down with his power","He stabs it","He feeds it","He scares it with fire"]],
+extreme: [
+["How many dragons are on the Queens’ Claws council?","Nine","Five","Seven","Twelve"],
+["Which two words are on the royal doors?","LIAR and THIEF","HELP and RUN","TRAITOR and FOOL","GO and AWAY"],
+["What is the place that Mulberry invites Umber and Sora to?","The Court of Refuge","The Hall of Queens","The Safe Harbor","The Palace of Peace"],
+["What tribe is Darkling from?","BeetleWings","LeafWings","NightWings","SkyWings"],
+["What makes the Memory Room show old memories?","Blood","Fire","Music","Tears"],
+["What does Queen Beryl tell everyone about Platypus?","That she is dead","That she is a spy","That she ran away","That she is a princess"],
+["Where does Platypus hide?","In secret passages inside the castle","In a cave by the sea","In the mountains","In the kitchen"],
+["What tribe was Precipice from?","SkyWings","SandWings","LeafWings","SeaWings"],
+["How were the leaders chosen before Beryl and Snakeroot took over?","Dragons voted for them","They fought for it","The oldest dragon ruled","They picked names from a bowl"],
+["What kind of hybrid is Royal?","HiveWing and SilkWing","IceWing and SkyWing","SeaWing and NightWing","LeafWing and MudWing"]]}};
+const QLEVELS = [['easy', 'Easy', '#8fe0c0'], ['medium', 'Medium', '#a9d8f5'], ['hard', 'Hard', '#ffc46b'], ['extreme', 'Extreme', '#ffb8d8']];
+const QBEST = 'talons-united-quiz-best';
+const readBest = () => { try { const d = JSON.parse(localStorage.getItem(QBEST)); return d && typeof d === 'object' && !Array.isArray(d) ? Object.fromEntries(Object.entries(d).filter(([k, v]) => /^\d+-[a-z]+$/.test(k) && Number.isInteger(v) && v >= 0 && v <= 10)) : {}; } catch (e) { return {}; } };
 const START = [5, 12, 0, 9, 14, 3, 8, 6, 1, 11, 4, 15, 10, 2, 13, 7];
 const KEY = 'talons-united-connections', SHELF = 'talons-united-connections-saved';
 const okPuzzle = (d) => !!d && Array.isArray(d.mine) && d.mine.length === 4 && d.mine.every((g) => g && typeof g.name === 'string' && Array.isArray(g.words) && g.words.length === 4 && g.words.every((w) => typeof w === 'string'));
@@ -526,10 +1255,10 @@ const mix = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--)
 const FAIL = "Saving didn't work in this browser, so your puzzle is still in the boxes.";
 const NEW = { picked: [], found: [], misses: 0, note: '', tried: [] };
 class Component extends DCLogic {
-  state = { game: null, read: null, secret: null, guesses: null, typed: '', told: false, oops: '', unknown: '', extra: '', su: null, sel: null, say: '', wrong: [], view: null, pretend: null, mine: BLANK, book: '0', title: '', cur: null, shelf: [], shelfSay: '', dropping: null, order: START, ...NEW };
+  state = { game: null, read: null, secret: null, guesses: null, typed: '', told: false, oops: '', unknown: '', extra: '', su: null, sel: null, say: '', wrong: [], qz: null, qbook: null, best: {}, view: null, pretend: null, mine: BLANK, book: '0', title: '', cur: null, shelf: [], shelfSay: '', dropping: null, order: START, ...NEW };
   componentDidMount() {
     try { const d = JSON.parse(localStorage.getItem(SUDOKU)); if (okSudoku(d)) this.setState({ su: d }); } catch (e) {}
-    const shelf = readShelf(); this.setState({ shelf });
+    const shelf = readShelf(); this.setState({ shelf, best: readBest() });
     try { const d = JSON.parse(localStorage.getItem(KEY)); if (okPuzzle(d)) this.setState({ mine: d.mine, book: String(d.book || '0'), title: String(d.title || ''), cur: shelf.some((x) => x.id === d.cur) ? d.cur : null }); } catch (e) {}
   }
   // The puzzle being typed is kept as you go. Finished ones go on the saved list. Both stay in this browser only.
@@ -570,7 +1299,7 @@ class Component extends DCLogic {
   }
   dragonle() {
     const s = this.state, demo = this.props.start === 'dragonle-played' && s.read === null;
-    const read = demo ? '10' : s.read ?? (this.props.start === 'sudoku' ? '15' : this.props.start === 'ours' ? '1' : ''), num = Number(read) || 0, secret = demo ? 'Narwhal' : s.secret, guesses = demo ? ['Qibli', 'Gill', 'Narwhal'] : s.guesses ?? [];
+    const read = demo ? '10' : s.read ?? (this.props.start === 'sudoku' ? '15' : this.props.start === 'ours' || this.props.start === 'quiz' ? '1' : ''), num = Number(read) || 0, secret = demo ? 'Narwhal' : s.secret, guesses = demo ? ['Qibli', 'Gill', 'Narwhal'] : s.guesses ?? [];
     const extra = demo ? '' : s.extra, all = pool(num, extra), won = guesses.includes(secret), over = won || s.told, open = num > 0;
     const answer = DRAGONS.find((d) => d.n === secret), goal = answer && known(answer, num, extra);
     const fresh = (r, not, ex = extra) => ({ read: r, extra: ex, secret: any(Number(r) || 0, ex, not), guesses: [], typed: '', told: false, oops: '', unknown: '' });
@@ -606,6 +1335,32 @@ class Component extends DCLogic {
       check: () => { const w = su.cells.map((v, i) => i).filter((i) => su.cells[i] >= 0 && su.cells[i] !== su.sol[i]); this.setState({ wrong: w, say: w.length ? (w.length === 1 ? 'One square is wrong. It has a red edge.' : w.length + ' squares are wrong. They have red edges.') : 'Everything so far is right!' }); },
     };
   }
+  // qz is the quiz being taken: its book and level, where each answer sits, and the answers picked so far.
+  quiz(read) {
+    const s = this.state, fresh = (book, level) => ({ book, level, at: 0, picks: [], order: Array.from({ length: 10 }, () => mix([1, 2, 3, 4])) });
+    const book = s.qbook && s.qbook <= read ? s.qbook : read, open = read > 0;
+    const was = s.qz || (this.props.start === 'quiz' && s.read === null ? { book: 1, level: 'easy', at: 0, picks: [], order: [[3, 1, 4, 2], [2, 4, 1, 3], [1, 3, 2, 4], [4, 2, 3, 1], [3, 4, 1, 2], [2, 1, 3, 4], [4, 3, 2, 1], [1, 4, 3, 2], [3, 2, 1, 4], [2, 3, 4, 1]] } : null), qz = open && was && was.book === book ? was : null;
+    // moves the keyboard to the new question or the score, on the board that was clicked
+    const follow = (e) => { const board = e && e.currentTarget && e.currentTarget.closest && e.currentTarget.closest('.tu'); if (board) setTimeout(() => { const h = board.querySelector('[data-quiz-now]'); if (h) h.focus({ preventScroll: true }); }, 60); };
+    const begin = (level, e) => { follow(e); this.setState({ qz: fresh(book, level), qbook: book }); };
+    const base = { open, books: Array.from({ length: read }, (_, i) => i + 1).map((n) => ({ name: 'Book ' + n, on: n === book, bg: n === book ? '#ffd65a' : '#6b1a2c', ink: n === book ? '#3a0b18' : '#ffffff', go: () => { if (n !== book) this.setState({ qbook: n, qz: null }); } })),
+      levels: open ? QLEVELS.map(([id, name, bg]) => { const b = s.best[book + '-' + id], on = !!qz && qz.level === id; return { name, bg, on, best: b === undefined ? '10 questions' : 'Your best: ' + b + ' of 10', ring: on ? '0 0 0 4px #6b1a2c, 0 0 0 8px #ffffff' : 'none', go: (e) => { if (!(on && qz.at < 10)) begin(id, e); } }; }) : [], answers: [], missed: [] };
+    if (!qz) return base;
+    const all = QUIZ[qz.book][qz.level], name = QLEVELS.find((l) => l[0] === qz.level)[1], title = 'Book ' + qz.book + ', ' + name.toLowerCase() + ' quiz';
+    if (qz.at < 10) {
+      const one = all[qz.at], pick = qz.picks[qz.at], done = pick !== undefined, ok = pick === 1;
+      return { ...base, asking: true, title, count: 'Question ' + (qz.at + 1) + ' of 10', ask: one[0], done, nextText: qz.at === 9 ? 'See my score' : 'Next question',
+        say: !done ? 'Tap your answer.' : ok ? "Yes! That's right." : 'Not quite. The answer is: ' + one[1],
+        answers: qz.order[qz.at].map((k) => { const good = done && k === 1, bad = done && k === pick && !ok; return { text: one[k], off: done, label: one[k] + (good ? ', the right answer' : bad ? ', your answer, not right' : ''), bg: good ? '#5fcf8a' : bad ? '#ffb3b3' : done ? '#8d5a66' : '#fff3e0', ink: good ? '#0d2a18' : bad ? '#5a0a14' : done ? '#ffffff' : '#3a0b18', icon: good ? 'M2 8L5.5 11.5L12 3' : bad ? 'M3 3L11 11M11 3L3 11' : 'M0 0', go: () => { if (!done) this.setState({ qz: { ...qz, picks: [...qz.picks, k] } }); } }; }),
+        next: (e) => {
+          const to = { qz: { ...qz, at: qz.at + 1 } };
+          if (qz.at === 9) { const id = qz.book + '-' + qz.level, got = qz.picks.filter((k) => k === 1).length, best = { ...readBest(), ...s.best }; if (!(best[id] >= got)) best[id] = got; to.best = best; try { localStorage.setItem(QBEST, JSON.stringify(best)); } catch (e) {} }
+          follow(e); this.setState(to);
+        } };
+    }
+    const got = qz.picks.filter((k) => k === 1).length, missed = all.filter((x, i) => qz.picks[i] !== 1), up = QLEVELS[QLEVELS.findIndex((l) => l[0] === qz.level) + 1];
+    return { ...base, over: true, title, score: 'You got ' + got + ' out of 10!', cheer: got === 10 ? 'Every single one! Amazing!' : got >= 7 ? 'Great job! You really know this book.' : got >= 4 ? 'Good try! You know a lot already.' : 'This one is tricky. Want to try again?', anyMissed: missed.length > 0, missed: missed.map((x) => ({ ask: x[0], right: x[1] })), again: (e) => begin(qz.level, e), harder: up ? 'Try the ' + up[1].toLowerCase() + ' quiz' : '', goHarder: (e) => up && begin(up[0], e) };
+  }
   renderVals() {
     const s = this.state, start = this.props.start ?? 'make';
     const view = s.view ?? (start === 'play' || start === 'pretend' || start === 'ours' ? 'play' : 'make'), pretend = s.pretend ?? start === 'pretend';
@@ -616,15 +1371,15 @@ class Component extends DCLogic {
     const edit = (g, f) => s.mine.map((x, i) => i === g ? f(x) : x);
     const shown = lost ? [...s.found, ...[0, 1, 2, 3].filter((g) => !s.found.includes(g))] : s.found;
     const left = 4 - s.misses;
-    const game = s.game ?? (start.startsWith('dragonle') ? 'dragonle' : start === 'sudoku' ? 'sudoku' : 'connections');
-    const games = [['connections', 'Find the connections', 'c4df64dfc1e226ca2c443ef0284d5202', '#5a125f', '#d9f7e4'], ['dragonle', 'Dragonle', 'd3a109d1a7eda9cf941f14aa57556bdd', '#1c1342', '#b9a6ee'], ['sudoku', 'Tribe sudoku', '63df6ae4acd015990ba940218bda8a50', '#0b4a4f', '#c8eeee']].map((x) => ({ name: x[1], img: '/_blob/' + x[2], bg: x[3], sky: x[4], on: x[0] === game, ring: x[0] === game ? '0 0 0 4px #8fe0c0, 0 0 0 9px #5a125f' : 'none', pick: () => this.setState({ game: x[0] }) }));
+    const game = s.game ?? (start.startsWith('dragonle') ? 'dragonle' : start === 'sudoku' ? 'sudoku' : start === 'quiz' ? 'quiz' : 'connections');
+    const games = [['connections', 'Find the connections', 'c4df64dfc1e226ca2c443ef0284d5202', '#5a125f', '#d9f7e4'], ['dragonle', 'Dragonle', 'd3a109d1a7eda9cf941f14aa57556bdd', '#1c1342', '#b9a6ee'], ['sudoku', 'Tribe sudoku', '63df6ae4acd015990ba940218bda8a50', '#0b4a4f', '#c8eeee'], ['quiz', 'Book quizzes', 'ddebc6adee4059f958406a84e7df2ff7', '#6b1a2c', '#ffe2b0']].map((x) => ({ name: x[1], img: '/_blob/' + x[2], bg: x[3], sky: x[4], on: x[0] === game, ring: x[0] === game ? '0 0 0 4px #8fe0c0, 0 0 0 9px #5a125f' : 'none', pick: () => this.setState({ game: x[0] }) }));
     const drop = (z) => { if (s.dropping !== z.id) { this.setState({ dropping: z.id, shelfSay: '' }); return; } if (!this.write(readShelf().filter((x) => x.id !== z.id))) { this.setState({ shelfSay: "That didn't work. Try again." }); return; } if (s.cur === z.id) this.save(BLANK, '0', '', null); this.setState({ dropping: null, shelfSay: '"' + z.title + '" is deleted.' }); };
     return {
       title: s.title, setTitle: (e) => this.save(s.mine, s.book, e.target.value), fresh: () => this.swap(null, 'make'),
       keep: () => { const t = this.keep(); this.setState({ shelfSay: t === null ? FAIL : t ? '"' + t + '" is saved.' : 'Type in some words first.' }); },
       shelfNote: s.shelfSay || (s.shelf.length ? 'These are saved in this browser, on this computer or phone.' : 'No puzzles here yet. Make one, then press Save my puzzle.'),
       shelf: s.shelf.map((z) => ({ title: z.title, about: (this.need(z.mine) ? 'Not finished yet' : 'Ready to play') + (z.book !== '0' ? ', for book ' + z.book + ' and up' : ''), play: () => this.swap(z.id, 'play'), edit: () => this.swap(z.id, 'make'), drop: () => drop(z), dropText: s.dropping === z.id ? 'Yes, delete it' : 'Delete', playLabel: 'Play ' + z.title, editLabel: 'Change ' + z.title, dropLabel: (s.dropping === z.id ? 'Yes, delete ' : 'Delete ') + z.title })),
-      games, isConnections: game === 'connections', isDragonle: game === 'dragonle', isSudoku: game === 'sudoku', d: this.dragonle(), u: game === 'sudoku' ? this.sudoku(Number(s.read ?? (start === 'sudoku' ? 15 : 0)) || 0) : { levels: [], boxes: [], picks: [] },
+      games, isConnections: game === 'connections', isDragonle: game === 'dragonle', isSudoku: game === 'sudoku', isQuiz: game === 'quiz', z: game === 'quiz' ? this.quiz(Number(s.read ?? (start === 'quiz' ? 1 : 0)) || 0) : { books: [], levels: [], answers: [], missed: [] }, d: this.dragonle(), u: game === 'sudoku' ? this.sudoku(Number(s.read ?? (start === 'sudoku' ? 15 : 0)) || 0) : { levels: [], boxes: [], picks: [] },
       making, playing: !making, notReady: !making && !can, ready: !making && can, going: !over, over,
       makeBg: making ? '#ffd65a' : '#5a125f', makeInk: making ? '#3a0b3f' : '#ffffff', playBg: making ? '#5a125f' : '#ffd65a', playInk: making ? '#ffffff' : '#3a0b3f',
       toMake: () => this.setState({ view: 'make', pretend: false, ours: null, ...NEW }), toPlay: () => this.setState({ view: 'play', pretend: false, ours: null, order: mix(START), ...NEW }), practice: () => this.setState({ view: 'play', pretend: true, ours: null, order: mix(START), ...NEW }),
