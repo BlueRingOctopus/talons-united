@@ -190,7 +190,7 @@
         shown(lands).map(([s, page]) => page ? h('a.place', { href: page.url, style: at(s) }, s[2]) : h('span.place', { style: at(s) }, s[2])),
         here.map(([s, page], i) => page ? h('a.pin', { href: page.url, style: at(s), title: s[2], tabindex: -1, 'aria-hidden': 'true' }, String(i + 1)) : h('span.pin', { style: at(s), title: s[2], 'aria-hidden': 'true' }, String(i + 1))))),
       h('figcaption', null, here.length > 0 && h('ol.key', null, here.map(([s, page]) => h('li', null, page ? h('a', { href: page.url }, s[2]) : s[2]))),
-        note && h('p', null, note), h('p.quiet', null, 'We drew this map ourselves, so it is not the one from the books. Some spots are our best guess.', here.length + shown(lands).length < pins.length + lands.length && ' More names show up as you read more.')));
+        note && h('p', null, note), h('p.quiet', null, 'We drew this map ourselves, using the maps in the books to see where things go. Some spots are still our best guess.', here.length + shown(lands).length < pins.length + lands.length && ' More names show up as you read more.')));
   }
   const MAP_OF = { Pyrrhia: 'The map of Pyrrhia', Pantala: 'The map of Pantala' };
   // The page for one human, place, event, thing or magic object.
