@@ -181,14 +181,21 @@
       h('h3', null, s.say), h('p', null, s.how), s.lit && h('button.btn', { 'aria-label': 'Flash: ' + s.say, onclick: (e) => flash(e, s) }, 'Flash it')))),
     h('p.quiet', null, 'We drew these pictures ourselves. The books say which part flashes, but not always the exact pattern.'));
   // One of our own maps. Names turn into links, and a name stays off the map until the fan has read far enough.
+  // Makes a map big enough to see the tiny drawings. Then it slides in every direction.
+  function zoom(e) {
+    const button = e.currentTarget, slider = button.closest('.map').querySelector('.slider'), wide = slider.classList.toggle('wide'), words = wide ? 'Make it smaller' : 'Make it bigger';
+    button.textContent = words; button.setAttribute('aria-label', words + ': ' + slider.getAttribute('aria-label'));
+    slider.scrollLeft = (slider.scrollWidth - slider.clientWidth) / 2; slider.scrollTop = (slider.scrollHeight - slider.clientHeight) / 2;
+  }
   function drawnMap(name) {
-    const { art, later = [], note, size: [w, h2], alt, lands, pins } = MAP_ART[name], picture = later.filter(([from]) => Links.may(from)).pop()?.[1] || art, at = ([x, y]) => `left: ${x / w * 100}%; top: ${y / h2 * 100}%`;
+    const { art, later = [], note, box: [left, top, w, h2], alt, lands, pins } = MAP_ART[name], picture = later.filter(([from]) => Links.may(from)).pop()?.[1] || art, at = ([x, y]) => `left: ${(x - left) / w * 100}%; top: ${(y - top) / h2 * 100}%`;
     const shown = (list) => list.map((s) => [s, Links.get('place', s[2])]).filter(([s, page]) => s[3] === undefined ? page : Links.may(s[3])), here = shown(pins), big = lands.length > 2;
     return h('figure.map', null,
       big && h('p.slide', null, 'Slide the map sideways to see the rest.'),
-      h('div.slider' + (big ? '.big' : ''), big ? { tabindex: 0, role: 'region', 'aria-label': name } : null, h('div.land', { style: `aspect-ratio: ${w} / ${h2}` }, h('img', { src: 'art/map-' + picture + '.svg', alt, loading: 'lazy' }),
+      h('div.slider' + (big ? '.big' : ''), { tabindex: 0, role: 'region', 'aria-label': name }, h('div.land', { style: `aspect-ratio: ${w} / ${h2}` }, h('img', { src: 'art/map-' + picture + '.webp', alt, loading: 'lazy' }),
         shown(lands).map(([s, page]) => page ? h('a.place', { href: page.url, style: at(s) }, s[2]) : h('span.place', { style: at(s) }, s[2])),
         here.map(([s, page], i) => page ? h('a.pin', { href: page.url, style: at(s), title: s[2], tabindex: -1, 'aria-hidden': 'true' }, String(i + 1)) : h('span.pin', { style: at(s), title: s[2], 'aria-hidden': 'true' }, String(i + 1))))),
+      h('button.btn.zoom', { 'aria-label': 'Make it bigger: ' + name, onclick: zoom }, 'Make it bigger'),
       h('figcaption', null, here.length > 0 && h('ol.key', null, here.map(([s, page]) => h('li', null, page ? h('a', { href: page.url }, s[2]) : s[2]))),
         note && h('p', null, note), h('p.quiet', null, 'We drew this map ourselves, using the maps in the books to see where things go. Some spots are still our best guess.', here.length + shown(lands).length < pins.length + lands.length && ' More names show up as you read more.')));
   }
