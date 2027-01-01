@@ -156,6 +156,21 @@ button { cursor: pointer; }
 .chips { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
 .chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border-radius: 4px 16px 4px 16px; background: #fff; color: #24141c; font-weight: 700; font-size: 17px; }
 
+/* lines about one thing, each with the book it comes from */
+.lines { margin: 0; padding: 0; list-style: none; max-width: 860px; font-size: 18px; line-height: 1.5; }
+.lines li { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 22px; padding: 12px 0; border-top: 2px solid var(--acc); overflow-wrap: anywhere; }
+.lines .src { font-weight: 700; }
+.lines.plainer li { display: block; }
+.lines a, .story a, .lead a, .facts a, .entry a { color: inherit; text-underline-offset: 3px; }
+.story { margin: 0; padding: 0; list-style: none; max-width: 860px; display: grid; gap: 18px; }
+.story li { padding: 20px 24px; border-radius: 6px 28px 6px 28px; background: #fff; color: #24141c; font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; }
+.story h3 { font-size: 26px; color: var(--deep); }
+.story p { margin: 8px 0 0; }
+.extras { min-width: 0; margin: 0; padding: 0; border: 0; }
+.extras legend { padding: 0; font-size: 18px; font-weight: 700; line-height: 1.7; }
+.extras div { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+@media (max-width: 640px) { .lines li { grid-template-columns: minmax(0, 1fr); } .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* ---------- games ---------- */
 .gamecard { display: flex; align-items: stretch; overflow: hidden; border-radius: 6px 36px 6px 36px; background: var(--deep); color: #fff; text-decoration: none; min-height: 180px; }
 .gamecard img { width: 40%; object-fit: cover; object-position: center 30%; background: var(--sky); }
