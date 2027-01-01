@@ -46,7 +46,7 @@
   const grid = (cards, kind = '.small') => h('div.cards' + kind, null, cards);
   const section = (name, ...kids) => h('section.stack', null, h('h2', { style: 'font-size: 40px; color: var(--deep)' }, name), kids);
   // A long list a bit at a time.
-  const some = (list, card) => [grid(list.slice(0, S.show).map((x, i) => { const el = card(x); el.id = 'card' + i; el.tabIndex = -1; return el; })), list.length > S.show && h('div', null, h('button.btn', { onclick: () => { const next = S.show; S.show += STEP; Site.draw(); Site.focus('card' + next); } }, 'Show more'))];
+  const some = (list, card) => [grid(list.slice(0, S.show).map((x, i) => { const el = card(x); el.id = 'card' + i; if (el.tagName !== 'A') el.tabIndex = -1; return el; })), list.length > S.show && h('div', null, h('button.btn', { onclick: () => { const next = S.show; S.show += STEP; Site.draw(); Site.focus('card' + next); } }, 'Show more'))];
   const NOTHING = 'Nothing found. It might be from a later book, or we might not have it yet.';
 
   // Everything the search may look through. Only put in what this fan can already see on the cards.
@@ -67,17 +67,19 @@
     const count = hits.length === 1 ? '1 answer' : hits.length + ' answers';
     return (missing.length ? `We couldn't find "${missing.join(' ')}", so these are the closest. ` : loose ? 'Nothing fits every word, so these are the closest. ' : '') + count + (fixed ? ` for "${fixed}".` : '.');
   }
-  const results = (found) => [h('p.say', null, summary(found)), found.hits.length > 0 && some(found.hits, (x) => x.card())];
+  const under = (name) => h('h2.offscreen', null, name);
+  const results = (found) => [under('Answers'), h('p.say', null, summary(found)), found.hits.length > 0 && some(found.hits, (x) => x.card())];
   const IDEAS = [['Pyrrhia', 0], ['What are scavengers?', 0], ['Who is Peril?', 1], ['Mud Kingdom', 1], ['animus', 2], ['died in book 2', 2], ['poison cure', 3], ['dreams', 4], ['royal SandWing', 5]];
   const ideas = () => h('div.row', null, h('strong', null, 'Try:'), IDEAS.filter(([, from]) => from <= read()).slice(-4).map(([words]) => h('button.idea', { onclick: () => { change({ typed: words }); Site.focus('seek'); } }, words)));
 
+  const howMany = (list) => list.length === 1 ? '1 dragon' : list.length + ' dragons';
   function shelf() {
     if (S.look === 'books') return [section('The main books', grid(BOOKS.map(bookCard), '.books'), h('p', null, h('strong', null, 'Coming next: '), NEXT_BOOK.title + ', ' + NEXT_BOOK.when + '.')), section('Extra books', grid(MORE_BOOKS.map(moreBook)))];
     if (S.look === 'dragons') {
       const list = dragons().filter(inTribe);
-      return [list.length > 0 && h('p', null, h('strong', null, list.length === 1 ? '1 dragon' : list.length + ' dragons')), list.length ? some(list, dragonCard) : h('p.say', null, 'Finish your first book, then come back and meet the dragons.')];
+      return [under('All the dragons'), list.length > 0 && h('p', null, h('strong', null, howMany(list))), list.length ? some(list, dragonCard) : h('p.say', null, 'Finish your first book, then come back and meet the dragons.')];
     }
-    return grid(seen(S.look === 'places' ? PLACES : THINGS).map((x) => entry(x)));
+    return [under('The list'), grid(seen(S.look === 'places' ? PLACES : THINGS).map((x) => entry(x)))];
   }
   const front = () => grid([
     [link('books'), 'Books', 'Every book, when it came out and who it follows.', 'head-sky.webp', '#6d1522', '#ff9a62'],
@@ -104,8 +106,8 @@
       aboutOpen(n) ? h('p.lead', null, f.about) : h('p.lead', null, 'This book is covered, so nothing gets spoiled. It opens when you have finished book ' + opensAfter(n) + '.'),
       h('dl.facts', null, [['Place in the series', 'Book ' + n], ['Came out in', f.year], aboutOpen(n) && ['Follows', f.star], f.comic && ['Graphic novel', f.comic]].filter(Boolean).map(([k, v]) => h('div', null, h('dt', null, k), h('dd', null, String(v))))),
       !done && aboutOpen(n) && h('p.say', null, 'Finish this book to see the dragons, places and things in it.'),
-      here(PLACES).length > 0 && section('New places', grid(here(PLACES).map(entry))),
-      here(THINGS).length > 0 && section('New things and words', grid(here(THINGS).map(entry))),
+      here(PLACES).length > 0 && section('New places', grid(here(PLACES).map((x) => entry(x)))),
+      here(THINGS).length > 0 && section('New things and words', grid(here(THINGS).map((x) => entry(x)))),
       met.length > 0 && section('New dragons', h('ul.chips', null, met.map((d) => h('li', null, h('a', { href: link('dragons', '&q=' + encodeURIComponent(d.n)) }, d.n))))),
       h('div.row', null, n > 1 && h('a.btn', { href: 'archive.html?book=' + (n - 1) }, 'Book ' + (n - 1)), n < BOOKS.length && h('a.btn', { href: 'archive.html?book=' + (n + 1) }, 'Book ' + (n + 1)), h('a.btn.white', { href: link('books') }, 'All the books'))];
   }
@@ -116,7 +118,7 @@
     document.title = (name ? name + ' | ' : '') + 'The archive | Talons United';
     return [h('div.sky', { style: 'color: #fff' }, Site.header()),
       h('main.band', { id: 'main', style: 'background: var(--tint)' }, h('div.wrap.stack', { style: 'gap: 32px' },
-        h('p.offscreen', { 'aria-live': 'polite' }, found ? summary(found) : S.look === 'dragons' && tribe() ? dragons().filter(inTribe).length + ' dragons' : ''),
+        h('p.offscreen', { 'aria-live': 'polite' }, found ? summary(found) : S.look === 'dragons' && tribe() ? howMany(dragons().filter(inTribe)) : ''),
         h('div.stack', { style: 'gap: 32px' }, S.book ? [shelves(), bookPage()] : [h('h1', { style: 'color: var(--deep)' }, name || 'The archive'), !name && h('p.lead', null, 'Look up the books, and the dragons, places and magic in them.'), shelves(), search(), found ? results(found) : S.look ? shelf() : [ideas(), front()]]),
         howFar())),
       Site.footer()];
