@@ -6,7 +6,7 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert'),{test}=require('node:test');
 const ROOT=path.join(__dirname,'../src/dragon-maker'),read=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 const ENGINE=require(path.join(ROOT,'engine.js')),TRIBES=require(path.join(ROOT,'tribes.js'));
-const AIR=['fly','swoop'],AGES=['hatchling','dragonet','grown','elder'],YOUNG=['hatchling','dragonet'],POSES=Object.keys(ENGINE.POSES);
+const AIR=['fly','swoop','hover','dive'],AGES=['hatchling','dragonet','grown','elder'],YOUNG=['hatchling','dragonet'],POSES=Object.keys(ENGINE.POSES);
 // written out here on purpose, not borrowed from engine.js, so a change there can't quietly change the test
 const cannotFly=s=>(s.wings==='butterfly'&&YOUNG.includes(s.age))||s.wingState==='none'||s.wingState==='ripped';
 
@@ -76,3 +76,19 @@ test('the drawing itself keeps ripped and missing wings on the ground, and they 
   const f={w:120,h:84},same=(a,b)=>Buffer.compare(Buffer.from(ENGINE.drawDragon(a,f).data),Buffer.from(ENGINE.drawDragon(b,f).data))===0;
   for(const wingState of['ripped','none'])for(const pose of AIR){const s={...TRIBES.sky,age:'grown',wingState,pose};assert(same(s,{...s,pose:'stand'}),`${wingState} ${pose}`)}
   const m=open();m.press('set:wingState','ripped');m.press('set:wingState','whole');assert(AIR.every(p=>m.poses().includes(p)))});
+
+test('dragons saved before gold places and the frill choice keep their look',()=>{
+  const sea=open({'tu-maker-now':{tribe:'sea',age:'grown',pose:'stand',ears:'fin',speckle:true}}).now();
+  assert.deepStrictEqual([sea.ears,sea.ruff,sea.goldSnout,sea.goldFeet,sea.goldWings],['small','fin',true,true,false]);
+  assert.strictEqual(open({'tu-maker-now':{tribe:'sea',age:'grown',pose:'stand',ears:'none'}}).now().ruff,'none');
+  assert.strictEqual(open({'tu-maker-now':{tribe:'sky',age:'grown',pose:'stand',ears:'none',ruff:'frill'}}).now().ears,'none');
+  for(const tribe of['__proto__','constructor',7])assert(open({'tu-maker-now':{tribe,tribe2:tribe,scene:tribe}}).now().tribe in TRIBES)});
+
+test('gold scales stay hidden before book 11, and Surprise me picks real wing patterns',()=>{
+  for(const book of[10,11]){const m=open({['talons-united-read']:book});m.step(3);m.press('tab','Body');assert.strictEqual(/gold/i.test(m.body.innerHTML),book>10);
+    const seen=new Set();for(let i=0;i<300;i++){m.button('surprise');const s=m.now();seen.add(s.wingPattern);if(book<11)assert(!Object.keys(s).some(k=>/^gold/.test(k)&&s[k]))}
+    assert(seen.size>1&&!['bat','butterfly','clear'].some(x=>seen.has(x)),[...seen].join())}});
+
+test('feet and claws stay inside the picture in every pose',()=>{
+  for(const t of Object.keys(TRIBES))for(const pose of POSES)for(const[w,h,pad]of[[300,206,.05],[240,180,.05]]){const r=ENGINE.drawDragon({tribe:t,...TRIBES[t],webbed:t!=='sky',age:'grown',pose},{w,h,pad,foot:pad});
+    for(let x=0;x<w;x++)assert(r.data[((h-1)*w+x)*4+3]<60,`${t} ${pose} touches the bottom edge`)}});
