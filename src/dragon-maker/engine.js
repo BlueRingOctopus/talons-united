@@ -112,11 +112,11 @@ function solid(C,tubes,pal,mats,o={}){
   // average scale size for each material
   const cs=mats.map(()=>[0,0]);for(let i=0;i<N;i++)if(sd[i]<2&&M[i]>=0){cs[M[i]][0]+=CEL[i];cs[M[i]][1]++}
   const cel=cs.map(q=>q[1]?q[0]/q[1]:1);
-  const n3=C.noise(3),n9=C.noise(9),n28=C.noise(28),n80=C.noise(80),bump=F(),tone=F(),bs=new Float32Array(N*3),D={};
+  const n3=C.noise(3),n9=C.noise(9),n28=C.noise(28),n80=C.noise(80),bump=F(),tone=F(),bs=new Float32Array(N*3),FW=F(),D={f:0}; // FW: how much of a face color is here, so its highlights and shadows match it
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(sd[i]>=2||M[i]<0)continue;const m=mats[M[i]],g=(y+Bx.y)*C.W+x+Bx.x,u=U[i],v=V[i],t=T[i],r=RR[i],b=Math.asin(v)*r,ce=cel[M[i]]*(pattern&&m.pat&&pattern.cell||1);let c=m.c;
     if(m.top)c=mix(c,m.top,ss(.15,.95,v)*(m.topa??.55));if(m.end)c=mix(c,m.end,ss(m.e0??.2,1,t));
     let bu=0,to=0;if(m.tex==='scale')scaleAt(u/ce,b/ce);
-    if(pattern&&m.pat){D.u=u;D.v=v;D.t=t;D.r=r;D.b=b;D.m=M[i];D.x=wx+(x+.5)/S;D.y=wy+(y+.5)/S;D.n=n28[g];D.n2=n80[g];D.n9=n9[g];D.id=sid;D.h=sh;D.e=se;D.leg=tubes[TI[i]].leg;c=pattern(c,D)}
+    if(pattern&&m.pat){D.u=u;D.v=v;D.t=t;D.r=r;D.b=b;D.m=M[i];D.x=wx+(x+.5)/S;D.y=wy+(y+.5)/S;D.n=n28[g];D.n2=n80[g];D.n9=n9[g];D.id=sid;D.h=sh;D.e=se;D.leg=tubes[TI[i]].leg;c=pattern(c,D);FW[i]=D.f}
     if(m.tex==='scale'){bu=sh*(m.amp??.3)*ce*ss(1.02,.8,Math.abs(v));to=(sid-.5)*(m.var??.22)+(sh-.62)*.34;
       if(m.belly){const be=ss(-.24,-.42,v);if(be>0){const pl=mod(u/(m.plate||8.5),1),ph=Math.pow(pl,.8)*(1-ss(.88,1,pl));c=mix(c,m.belly,be);if(m.bline)c=mix(c,m.bline,ss(.115,.075,Math.abs(v+.33))*.95);bu=lerp(bu,ph*2.1,be);to=lerp(to,(ph-.55)*.3,be)}}}
     else if(m.tex==='ring'){const pl=mod(u/(m.ring||5)+.5*v*v,1),ph=pl*(1-ss(.8,1,pl)),q=ss(1,.35,t);bu=ph*1.1*q*clamp(r/6);to=(ph-.4)*.25*q+.06*n3[g]}
@@ -141,7 +141,7 @@ function solid(C,tubes,pal,mats,o={}){
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,al=AL[i];if(al<=0)continue;const m=mats[Math.max(0,M[i])],g=(y+Bx.y)*C.W+x+Bx.x,X=wx+(x+.5)/S,Y=wy+(y+.5)/S,L=lerp(steps(l0[i],C1,V1),l[i],.3),him=m.himix??.62,lom=m.lomix??.4,lk=m.lom??.5;
     const hn=ss(.55,1.15,L),ln=ss(0,.55,L),sp=clamp(NX[i]*HV[0]+NY[i]*HV[1]+NN[i]*HV[2]),spc=ss(.10,.16,Math.pow(sp,38)*(m.spec??.25))*.16,rim=clamp(1-BN[i])**3*clamp(-BY[i])*.10;
     const ht=hatch(l0[i],X,Y,S,n9[g],n28[g],.2,.42)*al,fine=clamp((g11[i]-zd[i]-.16)/.34)*.5*fq,cr=clamp((g22[i]-zc[i]-.42)/.75)*.45*ss(0,3,-sd[i])*(1-.65*seam[i]),out=clamp((sd[i]+.95+.45*clamp(BY[i],-1,1)+.22*n28[g])*S*.8+.5)*.93,k=Math.max(fine,cr,out,hd?clamp((.8-hd[i]/S)*S*.8+.5)*.78:0);
-    for(let q=0;q<3;q++){const b=bs[i*3+q],hi=lerp(b,m.hi[q],him),lo=lerp(b*lk,m.lo[q],lom);let v=L<.55?lerp(lo,b,ln):lerp(b,hi,hn);v+=spc*(q===2?.9:1);v=lerp(v,hi*1.1,rim);v=lerp(v,ink[q],ht);c[q]=lerp(v,ink[q],k)}
+    for(let q=0;q<3;q++){const b=bs[i*3+q],fw=FW[i],hi=lerp(b,lerp(m.hi[q],b*.6+.4,fw),him),lo=lerp(b*lk,lerp(m.lo[q],b*.34,fw*.7),lom);let v=L<.55?lerp(lo,b,ln):lerp(b,hi,hn);v+=spc*(q===2?.9:1);v=lerp(v,hi*1.1,rim);v=lerp(v,ink[q],ht);c[q]=lerp(v,ink[q],k)}
     if(decal){I.X=X;I.Y=Y;I.U=U[i];I.V=V[i];I.T=T[i];I.M=M[i];I.l=L;decal(c,I)}
     put(C,g,clamp(c[0]),clamp(c[1]),clamp(c[2]),al)}}
 
@@ -149,14 +149,16 @@ function solid(C,tubes,pal,mats,o={}){
 function membrane(C,poly,bones,pal,W0,o={}){
   const{amb=.4,seed=1,paint=null,billow=13,fold=1,alpha=1}=o,B=box(C,poly,4);if(!B)return;const{w:W,h:H,S}=B,N=W*H,m=polymask(B,poly);
   const lineM=new Float32Array(N);for(const b of bones)stroke(B,lineM,b,1/S,1);const zero=new Uint8Array(N),out=new Uint8Array(N);let any=0;for(let i=0;i<N;i++){if(lineM[i]>.5){zero[i]=1;any=1}if(m[i]<=.5)out[i]=1}
-  const db=any?edt(zero,W,H):new Float32Array(N).fill(1e3),de=edt(out,W,H);let L=0;for(const p of poly)L=Math.max(L,len(sub(p,W0)));L*=.96;
+  const db=any?edt(zero,W,H):new Float32Array(N).fill(1e3),de=edt(out,W,H);let df=null;if(pal.wingEdge){const lead=new Float32Array(N).fill(0),near=new Uint8Array(N),open=new Uint8Array(N);for(const b of[...bones,...(o.lead||[])])stroke(B,lead,b,1/S,1);for(let i=0;i<N;i++)if(lead[i]>.5)near[i]=1;const dl=edt(near,W,H);
+    for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(out[i]&&dl[i]/S>6&&!(out[i-1]&&out[i+1]&&out[i-W]&&out[i+W]))open[i]=1}df=edt(open,W,H)} // how far to the nearest edge that has no bone
+  let L=0;for(const p of poly)L=Math.max(L,len(sub(p,W0)));L*=.96;
   const r=rng(seed*77),fz=[[23,1],[41,.7],[77,.45]].map(([f,a])=>[f,a,r()*6,.012*(r()-.5)]),n9=C.noise(9),n28=C.noise(28),n80=C.noise(80),d={L};let z=new Float32Array(N);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;db[i]/=S;de[i]/=S;if(!m[i])continue;const dx=B.wx+(x+.5)/S-W0[0],dy=B.wy+(y+.5)/S-W0[1],rad=Math.hypot(dx,dy),th=Math.atan2(dy,dx),n=n80[(y+B.y)*C.W+x+B.x];let q=0;if(fold)for(const f of fz)q+=f[1]*Math.sin(th*f[0]+f[2]+1.6*n+rad*f[3]);
     z[i]=billow*(1-Math.exp(-db[i]/20))+fold*q*.55*ss(0,.5,rad/L)*clamp(db[i]/9)}
   z=blur(z,W,H,.8*S);let l=new Float32Array(N);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x,gx=(z[i+1]-z[i-1])*S/2,gy=(z[i+W]-z[i-W])*S/2,n=1/Math.sqrt(gx*gx+gy*gy+1);l[i]=clamp(amb+.72*clamp((-gx*LT[0]-gy*LT[1]+LT[2])*n)-.02,0,1.1)}
   l=blur(l,W,H,.8*S);const ink=pal.deep.map(v=>v*.42);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(m[i]<=0)continue;const g=(y+B.y)*C.W+x+B.x,X=B.wx+(x+.5)/S,Y=B.wy+(y+.5)/S,rad=Math.hypot(X-W0[0],Y-W0[1])/L;let b=mix(pal.memb2,pal.memb,ss(.1,.95,clamp(rad)+.05*n28[g]));
-    if(paint){d.X=X;d.Y=Y;d.rad=rad;d.db=db[i];d.de=de[i];d.n28=n28[g];d.n80=n80[g];d.th=Math.atan2(Y-W0[1],X-W0[0]);b=paint(b,d)}
+    if(paint){d.X=X;d.Y=Y;d.rad=rad;d.db=db[i];d.de=de[i];d.free=df?ss(11,4,df[i]/S-de[i]):0;d.n28=n28[g];d.n80=n80[g];d.th=Math.atan2(Y-W0[1],X-W0[0]);b=paint(b,d)}
     b=mix(b,pal.deep,Math.exp(-db[i]/5)*.20+Math.exp(-de[i]/2.2)*.16);const L_=lerp(steps(l[i],C2,V2),l[i],.35),hn=ss(.62,1.15,L_),ln=ss(0,.62,L_);
     const ht=hatch(l[i]+.10*(1-Math.exp(-db[i]/12)),X,Y,S,n9[g],n28[g],.12,.60)*clamp(de[i]/3),e=clamp((1.15+.25*n28[g]-de[i])*S*.8+.5)*.93,c=[0,0,0];
     for(let q=0;q<3;q++){const lo=lerp(b[q]*.62,pal.deep[q],.28),hi=lerp(b[q],lerp(pal.light[q],1,.4),.4);let v=L_<.62?lerp(lo,b[q],ln):lerp(b[q],hi,hn);v=lerp(v,ink[q],ht);c[q]=clamp(lerp(v,ink[q],e))}
@@ -320,7 +322,7 @@ function drawDragon(s,fr){
   const g=(x,y)=>{if(x>30)x=30+(x-30)*A.snout;return[HC[0]+HS*(x*Math.cos(HA)-y*Math.sin(HA)),HC[1]+HS*(x*Math.sin(HA)+y*Math.cos(HA))]};
   const cH=Math.cos(HA),sH=Math.sin(HA),loc=(X,Y)=>{const dx=(X-HC[0])/HS,dy=(Y-HC[1])/HS;let x=dx*cH+dy*sH;if(x>30)x=30+(x-30)/A.snout;return[x,-dx*sH+dy*cH]};
   const far={...c,body:mix(c.body,c.deep,.30)};
-  const tint=(b,d)=>{const q=d.rad+.04*d.n28;if(c.wingIn)b=mix(b,c.wingIn,ss(.62,.12,q)*.95);if(c.wingTip)b=mix(b,c.wingTip,ss(.50,.92,q)*.95);return b},rim=(b,d,w=1)=>c.wingEdge?mix(b,c.wingEdge,ss(13*w,7*w,d.de+2*d.n28)*.95):b,
+  const tint=(b,d)=>{const q=d.rad+.04*d.n28;if(c.wingIn)b=mix(b,c.wingIn,ss(.62,.12,q)*.95);if(c.wingTip)b=mix(b,c.wingTip,ss(.50,.92,q)*.95);return b},rim=(b,d,w=1)=>c.wingEdge?mix(b,c.wingEdge,ss(13*w,7*w,d.de+2*d.n28)*.95*d.free):b,
     dye=(pal,k)=>c[k]?{...pal,memb:c[k],memb2:mix(scale(c[k],.86),c.body,.1)}:pal,coat=f=>(b,d)=>rim(f(tint(b,d),d),d),cf=dye(c,'frill');
   const vivid=!['plain','patches','fade','saddle'].includes(s.pattern);const M=f=>{const v=vivid?{himix:.32,lomix:.2,lom:.56}:{},ph=x=>vivid?WHITE:x;const b=f?far.body:c.body,q=f?.5:1,hl=mix(b,c.light,lum(c.light)>lum(b)?.45:0),hi=mix(hl,WHITE,.16),d=c.deep,hz=mix(ho[1],WHITE,.4);return[
     {c:b,top:mix(b,d,.62),topa:.55,belly:mix(c.light,b,.14+.4*f),bline:s.line?mix(d,[.13,.09,.08],.75):null,tex:'scale',hi:ph(hi),lo:d,spec:.2*q,pat:1,...v},
@@ -362,7 +364,7 @@ function drawDragon(s,fr){
       membrane(C,torn?holed(o,gaps):o,bf?[...Vn,...cross.filter((_,i)=>i%2),lead]:[lead],wk<1?dye(pal,'wingLow'):pal,a,{amb:.47,seed:4+n,billow:bf?5:4,fold:bf?.35:.15,alpha:bf?1:.84,paint:bf?(f=>(b,d)=>f(tint(b,d),d))(butterflyPaint(c,K,edgeDots(o,a,L,K))):coat(clearPaint(c,C,o,Vn,cross))});
       if(s.goldWings){const G=rng(70+n*5+(f?30:0)),g=[];for(let i=0;i<(bf?55:34);i++)g.push([q(.22+.70*G(),-.48+(bf?.84:.70)*G()),(2.4+2.4*G())*Math.min(1,.4+.6*ws)]);speckles(C,g)}
       T.push(lin([a,mixp(a,lead[20],.5),...every(lead.slice(20),8)],[[0,22],[.1,13],[.25,7.5],[.55,4.6],[1,1.5]],8,{m:c.bone?9:1,k:[34,12,3],z:[0,4],cell:4.4}));if(bf)for(const v of Vn)T.push(lin(every(v,6),[[0,7],[.15,3],[1,.6]],8,{m:c.bone?10:3,k:[14,3,1],z:[0,4]}))});return T};
-  const bud=budding(s)&&s.wingState!=='none'?buds(s,g_):null,curl=(l,pal,f)=>l.flatMap(({lead,roll,poly,folds,o,z},n)=>{membrane(C,poly,folds,pal,o,{amb:.45,seed:11+n,billow:6,fold:.5,paint:(b,d)=>mix(mix(tint(b,d),c.pat,(c.wingTip?0:.55)*ss(.55,.98,d.rad)),c.wingEdge||c.wpat,.8*Math.exp(-d.de/(3.2*z)))});
+  const bud=budding(s)&&s.wingState!=='none'?buds(s,g_):null,curl=(l,pal,f)=>l.flatMap(({lead,roll,poly,folds,o,z},n)=>{membrane(C,poly,folds,pal,o,{amb:.45,lead:[lead],seed:11+n,billow:6,fold:.5,paint:(b,d)=>mix(mix(tint(b,d),c.pat,(c.wingTip?0:.55)*ss(.55,.98,d.rad)),c.wingEdge||c.wpat,c.wingEdge?.95*d.free*ss(9*z,5*z,d.de):.8*Math.exp(-d.de/(3.2*z)))});
     if(s.goldWings){const G=rng(90+n*7+(f?20:0)),g=[];for(let i=0;i<14;i++)g.push([mixp(folds[i%3][14+20*G()|0],lead[1+2*G()|0],.55*G()),(1.8+1.4*G())*z]);speckles(C,g)}
     return[lin([...lead,...roll.slice(1,4)],[[0,14],[.2,7.5],[.55,4.6],[1,4]].map(([a,b])=>[a,b*z]),10,{m:1,k:[20,5,2],z:[0,6],cell:4.2}),lin(roll,[[0,7.6],[.35,7],[.7,5],[1,3.2]].map(([a,b])=>[a,b*z]),8,{m:8,k:[2,1],z:[8,12]}),...folds.map(v=>lin(every(v,6),[[0,5*z],[.2,2.4*z],[1,.6]],8,{m:3,k:[8,2,1],z:[0,3]}))]});
   const bare=s.wingState==='none',torn=s.wingState==='ripped',batty=!bare&&kind!=='butterfly'&&kind!=='clear';
@@ -420,7 +422,7 @@ function drawDragon(s,fr){
     face=heal||goldOn?(o,I)=>{face0(o,I);if(heal)heal(o,I);if(seen){const x=(I.X-x0)*S|0,y=(I.Y-y0)*S|0;if(x>=0&&x<w&&y>=0&&y<h)seen[y*w+x]=I.M}}:face0;
   solid(C,[...CT,B,...T1,...H1,...F1,...hf,...HD,...hn],c,M(0),{pattern,decal:face,amb:.33});
   // ---- small ears
-  if(s.ears!=='none'){const k=A.round?.5:.44,a=[-5,-27],b=[a[0]-44*k,a[1]-22*k],d=sub(b,a),u=[-d[1]/len(d),d[0]/len(d)],e=(t,v)=>g(a[0]+d[0]*t+u[0]*v*15*k,a[1]+d[1]*t+u[1]*v*15*k),pl=crom([[-.06,0],[.06,.52],[.32,.86],[.62,.62],[.86,.26],[1,0],[.80,-.34],[.52,-.62],[.24,-.60],[.03,-.34],[-.06,0]].map(p=>e(...p)),8),pal={...c,memb:c.faceC||c.body,memb2:mix(c.body,c.deep,.15)};
+  if(s.ears!=='none'){const k=A.round?.5:.44,a=[-5,-27],b=[a[0]-44*k,a[1]-22*k],d=sub(b,a),u=[-d[1]/len(d),d[0]/len(d)],e=(t,v)=>g(a[0]+d[0]*t+u[0]*v*15*k,a[1]+d[1]*t+u[1]*v*15*k),pl=crom([[-.06,0],[.06,.52],[.32,.86],[.62,.62],[.86,.26],[1,0],[.80,-.34],[.52,-.62],[.24,-.60],[.03,-.34],[-.06,0]].map(p=>e(...p)),8),pal={...c,memb:c.faceC?fade(c.body,c.faceC,faceAt(5,1,-14,0)):c.body,memb2:mix(c.body,c.deep,.15)};
     membrane(C,pl,[[e(0,0),e(.5,.04),e(.96,0)]],pal,e(0,0),{amb:.46,billow:5,fold:.2,seed:13,paint:(q,o)=>mix(q,mix(c.light,c.body,.25),ss(3,8,o.de)*.8)});
     solid(C,[lin([e(-.05,0),e(.06,.52),e(.32,.86),e(.62,.62),e(.86,.26),e(1,0)],[3,3.2,2.8,2.2,1.5,.5],10,{m:0,k:[3,1]})],c,[{c:mix(pal.memb,c.deep,.12),tex:'skin',hi:c.light,lo:c.deep}],{shadow:0})}
   // ---- extras
@@ -453,13 +455,17 @@ function horns(s,A,g){const f=[],n=[],hl=A.horn,H=(p,r,l,m=2,z=12)=>{const o=s.h
   return[f,n]}
 
 // ---------- scale patterns ----------
+// a face color covers the face, then fades out over the back of the head and down the neck
+const faceAt=(m,t,x,n)=>m===5?.36+.6*ss(-34,44,x+5*n):m===0?.36*ss(.80,.97,t+.012*n):0;
+// two strong colors can turn gray halfway between them: this keeps the middle of the fade bright
+const sat=c=>Math.max(...c)-Math.min(...c),fade=(a,b,t)=>{const o=mix(a,b,t),g=(o[0]+o[1]+o[2])/3,want=lerp(sat(a),sat(b),t),k=Math.min(1.7,Math.max(1,want/Math.max(.001,sat(o))));return o.map(v=>g+(v-g)*k)};
 function patternFn(s,c,loc){const P=c.pat,Q=c.wpat,p=s.pattern,big={small:.7,medium:1,large:1.4}[s.patSize]||1,calm=s.tribe==='rain'&&['stripes','bands','diamonds','zigzag'].includes(p);return(col,d)=>{const{u,v,t,b,m,n,n2,n9}=d;col=mix(col,c.deep,ss(.5,2.2,n)*.05);const back=m===0?ss(-.34,-.2,v):1;
   if(c.backC)col=mix(col,c.backC,(m===0?ss(.18,.72,v):m===5?(q=>ss(-6,-16,q[1]-q[0]*.16)*ss(72,40,q[0]))(loc(d.x,d.y)):0)*.95);
-  if(c.tailC&&m===0)col=mix(col,c.tailC,ss(.36,.10,t+.02*n)*.95);if(c.faceC&&m===5)col=mix(col,c.faceC,ss(12,62,loc(d.x,d.y)[0])*.95);
+  if(c.tailC&&m===0)col=mix(col,c.tailC,ss(.36,.10,t+.02*n)*.95);const fc=c.faceC?faceAt(m,t,m===5?loc(d.x,d.y)[0]:0,n):0;d.f=fc;if(fc)col=fade(col,c.faceC,fc);
   if(m===5&&s.plainHead)return col; // the fan left the pattern off the head
   // RainWings never have striped or zigzag heads or legs. Those parts get dots, and the pattern stays on the body
   switch(calm&&(m===5||m===1||d.leg)?'jewels':p){
-  case'patches':col=mix(col,P,ss(.05,1.25,n2/big**.4+.45*n)*.72);break;
+  case'patches':col=mix(col,P,ss(.05,1.25,n2/big**.4+.45*n)*.72*(1-fc));break;
   case'stripes':{const f=Math.abs(mod(u/(40*big)+.05*n+.05*n9,1)-.5)*2,w=m===0?lerp(-.05,.52,ss(-.35,.9,v)):.34;col=mix(col,P,ss(w+.05,w-.05,f)*.94*back);break}
   case'bands':{const f=Math.abs(mod(u/(76*big),1)-.5)*2;col=mix(col,P,ss(.56,.48,f)*.92*back);break}
   case'spots':{const k=21*big,a=u/k,e=b/k+.5*mod(Math.floor(a),2),i=Math.floor(a),j=Math.floor(e),r=.22+.2*hash(i,j),dd=Math.hypot(a-i-.5-.16*(hash(j,i)-.5),e-j-.5)+.035*n9;col=mix(col,P,ss(r+.045,r-.045,dd)*.95*back);if(big>1)col=mix(col,Q,ss(r*.5+.04,r*.5-.04,dd)*back);break}
@@ -514,7 +520,7 @@ function wingPaint(s,c,fing,ws){const Q=c.wpat,p=s.wingPattern;return(b,d)=>{con
   case'veins':{let q=Math.exp(-db/2.6)*.45;let bi=-1,bd=1e9,bt=0,b2=1e9;for(let f=0;f<fing.length;f++){const g=fing[f];let m=1e9;for(let i=2;i<40;i+=3){const l=(g[i][0]-d.X)**2+(g[i][1]-d.Y)**2;if(l<m)m=l;if(l<bd){if(bi!==f)b2=bd;bd=l;bi=f;bt=i}}if(bi!==f&&m<b2)b2=m;}
     if(bi>=0){const g=fing[bi],i=Math.min(38,bt),dx=g[i+1][0]-g[i-1][0],dy=g[i+1][1]-g[i-1][1],l=Math.hypot(dx,dy),al=i*Math.hypot(g[39][0]-g[0][0],g[39][1]-g[0][1])/39+((d.X-g[i][0])*dx+(d.Y-g[i][1])*dy)/l,sd=Math.abs((d.X-g[i][0])*dy-(d.Y-g[i][1])*dx)/l,f=Math.abs(mod((al-sd*1.05)/74+.5,1)-.5)*74*.69;q=Math.max(q,ss(1.9,.6,f)*ss(.86,.5,Math.sqrt(bd/b2))*ss(95,60,sd)*.62*ss(2,6,de)*ss(16,40,al))}return mix(b,Q,q)}
   }return b}}
-function butterflyPaint(c,K,dots){const e=mix(c.deep,c.pat,.18),Y=c.wpat,Q=c.pat;const eb=c.wingEdge||e;return(b,d)=>{const{db,de,rad}=d,q=de-.55*Math.min(db,22),w=(a,z,f=1.6)=>ss(a-f,a+f,q)*ss(z+f,z-f,q),rr=rad+.004*Math.min(db,26),cell=ss(3.2,5.2,db);
+function butterflyPaint(c,K,dots){const e=mix(c.deep,c.pat,.18),Y=c.wpat,Q=c.pat;return(b,d)=>{const eb=c.wingEdge?mix(e,c.wingEdge,d.free):e;const{db,de,rad}=d,q=de-.55*Math.min(db,22),w=(a,z,f=1.6)=>ss(a-f,a+f,q)*ss(z+f,z-f,q),rr=rad+.004*Math.min(db,26),cell=ss(3.2,5.2,db);
   b=mix(b,mix(b,WHITE,.55),ss(.62,.05,rr)*.6);b=mix(b,mix(Q,c.deep,.35),ss(62*K,16*K,q)*.7);b=mix(b,mix(Y,WHITE,.2),w(20*K,34*K)*cell*.95);b=mix(b,Q,w(44*K,52*K)*cell*.9);b=mix(b,Y,w(66*K,71*K,1.4)*cell*.6);
   const s=.006*Math.min(db,14);b=mix(b,e,ss(3.4,5.4,db)*ss(.195,.235,rr)*ss(.475+s,.44+s,rr)*(q>74*K?.8:0));b=mix(b,mix(mix(Y,WHITE,.5),Y,ss(.25,.45,rr)),ss(6,9,db)*ss(.22,.27,rr)*ss(.44+s,.40+s,rr)*(q>74*K?1:0));
   b=mix(b,eb,ss(13*K,9*K,q)*.96);if(rad>.42&&de<11*K){let m=1e9;for(const p of dots){const l=(p[0]-d.X)**2+(p[1]-d.Y)**2;if(l<m)m=l}b=mix(b,mix(Y,WHITE,.75),ss(3*K,2.2*K,Math.sqrt(m)))}return mix(b,e,Math.exp(-db/2.4)*.85)}}
