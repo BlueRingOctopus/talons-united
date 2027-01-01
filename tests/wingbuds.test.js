@@ -6,7 +6,7 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert'),{test}=require('node:test');
 const ROOT=path.join(__dirname,'../src/dragon-maker'),read=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 const ENGINE=require(path.join(ROOT,'engine.js')),TRIBES=require(path.join(ROOT,'tribes.js'));
-const AIR=['fly','swoop'],AGES=['hatchling','dragonet','grown','elder'],YOUNG=['hatchling','dragonet'],POSES=Object.keys(ENGINE.POSES);
+const AIR=['fly','swoop','hover','dive'],AGES=['hatchling','dragonet','grown','elder'],YOUNG=['hatchling','dragonet'],POSES=Object.keys(ENGINE.POSES);
 // written out here on purpose, not borrowed from engine.js, so a change there can't quietly change the test
 const cannotFly=s=>(s.wings==='butterfly'&&YOUNG.includes(s.age))||s.wingState==='none'||s.wingState==='ripped';
 
