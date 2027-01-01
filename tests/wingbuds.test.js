@@ -117,3 +117,26 @@ test('a kept scene is never replaced by another one, even when keeping takes a w
   m=open({...me,'tu-maker-shelf':[{g:{scene:'sand',time:'',list:[{s:{tribe:'sand',pose:'sit'},x:.3,y:.9,k:.5}]},pic:PIC}]});m.press('add',0);m.button('sckeep');leave(m);m.press('open',0);await m.land();m.button('sckeep');await m.land();
   assert(held(m).includes('sand+mud'),held(m).join(' | '));
 });
+test('any part can be rainbow, and a saved rainbow dragon stays rainbow',()=>{
+  const m=open({});m.step(3);m.press('tab','Colors');
+  for(const k of['body','wing','belly','eye','horn']){m.press('slot',k);m.press('color','rainbow');assert.strictEqual(m.now()[k],'rainbow')}
+  const again=open({'tu-maker-now':m.now()});assert.strictEqual(again.now().body,'rainbow');
+  m.press('slot','body');m.press('color','#d93a1f');assert.strictEqual(m.now().body,'#d93a1f');
+  const bad=open({'tu-maker-now':{...m.now(),wing:'rainbows'}});assert.notStrictEqual(bad.now().wing,'rainbows')});
+test('a rainbow picture has many colors, and the same outline as a plain one',()=>{
+  const base={tribe:'sky',pose:'stand',age:'grown',...TRIBES.sky},f={w:200,h:140},a=ENGINE.drawDragon({...base,body:'rainbow'},f),b=ENGINE.drawDragon(base,f),hues=new Set();
+  for(let i=0;i<a.data.length;i+=4){assert(Math.abs(a.data[i+3]-b.data[i+3])<2);const[r,g,l]=a.data.subarray(i,i+3);if(a.data[i+3]>250&&Math.max(r,g,l)-Math.min(r,g,l)>70)hues.add(r>g?(g>l?'warm':'pink'):g>l?'green':'blue')}
+  assert(hues.size>=4,[...hues].join())});
+test('the Rainbow button is there for every part, and a rainbow pattern gives each star or dot one color',()=>{
+  const m=open({});m.step(3);m.press('tab','Colors');for(const k of['body','pat','wing','wingPat','eye']){m.press('slot',k);assert(/data-act="color" data-val="rainbow"/.test(m.body.innerHTML),k)}
+  const f={w:520,h:340},base={tribe:'night',pose:'stand',age:'grown',...TRIBES.night,wingPattern:'stars',wing:'#201a3a'},kinds=s=>{const d=ENGINE.drawDragon({...base,...s},f).data,n={};
+    for(let y=0;y<170;y++)for(let x=0;x<230;x++){const i=(y*f.w+x)*4,[r,g,b]=d.subarray(i,i+3),hi=Math.max(r,g,b),lo=Math.min(r,g,b);if(d[i+3]<250||hi<150||hi-lo<70)continue;const k=hi===r?(g>b+50?'yellow':b>g+40?'pink':'red'):hi===g?'green':'blue';n[k]=(n[k]||0)+1}return Object.keys(n).length};
+  assert(kinds({wingPat:'rainbow'})>=4,'stars next to each other have different colors');assert(kinds({wingPat:'#ffffff'})<=1)});
+test('each rainbow diamond is one color, not two halves',()=>{
+  const f={w:760,h:500,view:'side'},spec={tribe:'sand',pose:'stand',age:'grown',...TRIBES.sand,pattern:'diamonds',body:'#8a8a8a',wingPat:'#222222'},d=ENGINE.drawDragon({...spec,pat:'rainbow'},f).data,m=ENGINE.drawDragon({...spec,pat:'#ff00ff'},f).data;
+  // find the dot in the middle of each diamond with a plain picture, then look at its color in the rainbow one
+  const N=f.w*f.h,on=i=>m[i*4+3]>250&&m[i*4]>m[i*4+1]+90&&m[i*4+2]>m[i*4+1]+90,seen=new Uint8Array(N),hue=i=>{const[r,g,b]=d.subarray(i*4,i*4+3),h=Math.max(r,g,b),l=Math.min(r,g,b);return h-l<60?null:(h===r?(g-b)/(h-l)+6:h===g?(b-r)/(h-l)+2:(r-g)/(h-l)+4)*60%360};let dots=0;
+  for(let a=0;a<N;a++){if(seen[a]||!on(a))continue;const q=[a];seen[a]=1;for(let k=0;k<q.length;k++)for(const e of[q[k]-1,q[k]+1,q[k]-f.w,q[k]+f.w])if(e>=0&&e<N&&!seen[e]&&on(e)){seen[e]=1;q.push(e)}
+    const xs=q.map(i=>i%f.w),ys=q.map(i=>i/f.w|0),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);if(q.length<60||w>45||h>45)continue;
+    const c=q.map(hue).filter(v=>v!==null);if(c.length<40)continue;dots++;const x=c.reduce((t,v)=>t+Math.cos(v*Math.PI/180),0),y=c.reduce((t,v)=>t+Math.sin(v*Math.PI/180),0);assert(Math.hypot(x,y)/c.length>.985,'a diamond has more than one color')}
+  assert(dots>=2,'found '+dots+' diamonds to check')});
