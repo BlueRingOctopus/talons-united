@@ -6,12 +6,10 @@ The latest designs for Talons United, kept beside the code. Nothing in `docs` go
 | --- | --- |
 | `site-look/` | Mockups of every page for computer and phone, with the artwork and the scripts that make them |
 | `activities/` | Mockups of connections, Dragonle and tribe sudoku, with the dragon facts in `dragons.json` |
-| `dragon-maker/` | The working dragon maker, newer than the one in `src`. `PLAN.md` explains how it works |
+| `dragon-maker/` | Notes on how the dragon maker works, and the scripts that painted its places. The dragon maker itself is in `src/dragon-maker` |
 
 ## Reading the mockups
 The `.dc.html` files in `pages/` are canvas pages from claude.ai. Opened on their own, they show no pictures and some parts don't work, so use them for layout, words, colors and logic. Pictures appear as `/_blob/<id>`, and `images.json` says which file in `art/` each id is. Six font samples on `Fonts.dc.html` have no file here.
-
-The dragon maker runs as it is: `python3 -m http.server --directory docs/designs/dragon-maker`.
 
 ## Making the mockups again
 - **Site look:** in `site-look/`, run `python3 build.py`. It writes the files in `pages/`. `canvas.json` comes out in a different order, so only commit it if boards or notes changed.
