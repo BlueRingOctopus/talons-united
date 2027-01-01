@@ -78,7 +78,7 @@ const Site = {
   footer() {
     return h('footer.foot', null, h('div.wrap', null,
       h('div.about', null, h('div.brand', null, h('img', { src: 'art/logo10-small-light.svg', alt: '' }), 'Talons United'),
-        h('p', null, 'This site is made by fans, for fans. It is not run or approved by Tui T. Sutherland or Scholastic. Wings of Fire belongs to them. All the dragons and words here are our own.')),
+        h('p', null, 'This site is made by fans, for fans. It is not run or approved by Tui T. Sutherland or Scholastic. Wings of Fire belongs to them. The short quotes in the archive are from the books. All the dragons and the other words here are our own.')),
       h('nav', { 'aria-label': 'More' }, h('a', { href: 'grown-ups.html' }, 'For grown-ups'), h('a', { href: 'books.html' }, 'How far have you read?'))));
   },
   // The "last book you finished" box. It means the same thing on every page.

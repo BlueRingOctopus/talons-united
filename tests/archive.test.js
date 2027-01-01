@@ -1,8 +1,8 @@
 // Checks the archive's facts: names match up, and nothing is told before a fan has read far enough.
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
-const code = ['progress', 'tribes', 'dragons', 'catalogue', 'details', 'stories', 'ui', 'links'].map((f) => fs.readFileSync(path.join(__dirname, '../src/js', f + '.js'), 'utf8')).join('\n');
+const code = ['progress', 'tribes', 'dragons', 'catalogue', 'details', 'stories', 'quotes', 'ui', 'links'].map((f) => fs.readFileSync(path.join(__dirname, '../src/js', f + '.js'), 'utf8')).join('\n');
 const kept = {}, localStorage = { getItem: (k) => kept[k] ?? null, setItem: (k, v) => { kept[k] = String(v); } };
-const A = new Function('localStorage', 'addEventListener', 'document', code + '\nreturn { Progress, ExtraBooks, Links, DRAGONS, STORIES, DETAILS, PLACES, THINGS, EVENTS, PEOPLE, MAGIC, KINDS, EXTRAS, pageFor, TRIBES };')(localStorage, () => {}, {});
+const A = new Function('localStorage', 'addEventListener', 'document', code + '\nreturn { QUOTES, Progress, ExtraBooks, Links, DRAGONS, STORIES, DETAILS, PLACES, THINGS, EVENTS, PEOPLE, MAGIC, KINDS, EXTRAS, pageFor, TRIBES };')(localStorage, () => {}, {});
 const lists = { PLACES: A.PLACES, THINGS: A.THINGS, EVENTS: A.EVENTS, PEOPLE: A.PEOPLE, MAGIC: A.MAGIC }, all = Object.values(lists).flat(), letters = A.EXTRAS.map(([l]) => l);
 const gate = (g) => (Number.isInteger(g) && g >= 0 && g <= 16) || letters.includes(g);
 const asFan = (read, extra) => { A.Progress.set(read); kept['talons-united-extra-books'] = JSON.stringify(extra); return A.Links; };
@@ -39,6 +39,16 @@ test('an extra book only uncovers its own things', () => {
   assert.ok(names('d').includes('Fathom') && !names('swg').includes('Fathom'));
   assert.ok(names('w').includes('Quickstrike') && !names('dsg').includes('Quickstrike'));
   assert.ok(names('g').includes('Caribou') && !names('dsw').includes('Caribou'));
+});
+test('quotes are short, few, and never open too early', () => {
+  const firstBook = (d) => d.m ? d.m.b : d.x ? 0 : d.k;
+  for (const [name, list] of Object.entries(A.QUOTES)) {
+    const d = A.DRAGONS.find((x) => x.n === name); assert.ok(d, name); assert.ok(list.length <= 6, name + ' has too many');
+    for (const [read, way, words, about] of list) {
+      assert.ok(gate(read) && ['said', 'thought'].includes(way) && about, words); assert.ok(words.split(/\s+/).length <= 30, words + ' is too long');
+      if (typeof read === 'number') assert.ok(read >= firstBook(d), words);
+    }
+  }
 });
 test('the old single box still counts for the first three books', () => {
   kept['talons-united-extra-books'] = 'true'; assert.equal(A.ExtraBooks.get(), 'dsw');

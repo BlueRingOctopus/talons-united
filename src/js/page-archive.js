@@ -4,9 +4,9 @@
   const SHELVES = [['books', 'Books'], ['dragons', 'Dragons'], ['people', 'Humans'], ['places', 'Places'], ['events', 'Events'], ['things', 'Things and words'], ['magic', 'Animus-touched objects']], STEP = 30;
   const asked = new URLSearchParams(location.search), book = Number(asked.get('book'));
   const S = { book: Number.isInteger(book) && book >= 1 && book <= BOOKS.length ? book : 0, look: SHELVES.some(([id]) => id === asked.get('look')) ? asked.get('look') : '',
-    typed: (asked.get('q') || '').slice(0, 60), tribe: asked.get('tribe') || '', show: STEP };
+    typed: (asked.get('q') || '').slice(0, 60), tribe: asked.get('tribe') || '', show: STEP, way: ['said', 'thought'].includes(asked.get('way')) ? asked.get('way') : '' };
   // The one dragon, place or other thing this page is about, or an extra book.
-  const kind = [...Object.keys(KINDS), 'more'].find((k) => asked.get(k)), subject = kind && asked.get(kind);
+  const kind = [...Object.keys(KINDS), 'more', 'quotes'].find((k) => asked.get(k)), subject = kind && asked.get(kind);
   const read = () => Progress.get() ?? 0, link = (look, more = '') => 'archive.html?look=' + look + more, typed = () => S.typed.trim();
   // Keeps the address in step, so the back button and a shared link bring back the same view.
   function change(more) {
@@ -135,8 +135,23 @@
         typeof died === 'number' ? ['Alive?', died <= read() ? 'Died in book ' + died : 'Yes'] : died === 'alive' && ['Alive?', 'Yes']]),
       d.note && h('p', null, d.note),
       did.length > 0 && section('What ' + d.n + ' did and said', h('ol.story', null, did.map(([gate, does, said, title]) => h('li', null, h('h3', null, Links.from(gate, title), typeof gate === 'number' && ': ' + BOOKS[gate - 1]), h('p', null, Links.text(does, self)), said && h('p', null, h('strong', null, 'What they said: '), Links.text(said, self)))))),
+      h('div', null, h('a.btn', { href: pageFor('quotes', d.n) }, 'Quotes from ' + d.n)),
       kin.length > 0 && section('Family and friends', h('ul.lines.plainer', null, kin.map(([, words]) => h('li', null, Links.text(words, self))))),
       comesUp(self), !did.length && h('p', null, 'We are still writing the whole story of ' + d.n + '.'), back('dragons')];
+  }
+  // One dragon's quotes. The buttons show only what they said out loud, or only what they thought.
+  const WAYS = [['', 'Everything'], ['said', 'Spoken words'], ['thought', 'Thoughts']];
+  function quotesPage(self) {
+    const all = (QUOTES[self.name] || []).filter(([gate]) => Links.may(gate)).sort(([a], [b]) => (typeof a === 'number' ? a : 99) - (typeof b === 'number' ? b : 99)), list = all.filter(([, way]) => !S.way || way === S.way);
+    const pick = (way) => { S.way = way; const q = new URLSearchParams({ quotes: self.name, ...(way && { way }) }); history.replaceState(null, '', 'archive.html?' + q); Site.draw(); };
+    const none = { '': 'quotes', said: 'spoken words', thought: 'thoughts' }[S.way], count = { '': ['quote', 'quotes'], said: ['quote they said out loud', 'quotes they said out loud'], thought: ['thought', 'thoughts'] }[S.way];
+    return [h('h1', { style: 'color: var(--deep)' }, 'Quotes from ' + self.name),
+      h('div.row', { role: 'group', 'aria-label': 'Which quotes to show' }, WAYS.map(([way, name]) => h('button.btn' + (S.way === way ? '' : '.white'), { 'aria-pressed': String(S.way === way), onclick: () => pick(way) }, name))),
+      h('p.say', { 'aria-live': 'polite' }, list.length ? list.length + ' ' + count[list.length === 1 ? 0 : 1] + '.' : 'No ' + none + ' from ' + self.name + ' here yet.' + (read() < BOOKS.length ? ' There may be some from a later book.' : '')),
+      list.length > 0 && h('ul.quotes', null, list.map(([gate, way, said, about, page]) => h('li', null, h('blockquote', null, '“' + said + '”'),
+        h('p', null, h('strong', null, way === 'said' ? 'Said ' : 'Thought '), Links.text(about, self), '. ', Links.from(gate, typeof page === 'string' ? page : ''), typeof page === 'number' && ', page ' + page)))),
+      h('p.quiet', null, 'These short quotes are from the books by Tui T. Sutherland. Fans copied them down, so check your own book. Page numbers can be different in yours.'),
+      h('div', null, h('a.btn.white', { href: self.url }, 'Back to ' + self.name))];
   }
   // The page for one human, place, event, thing or magic object.
   function thingPage(self) {
@@ -158,10 +173,11 @@
   }
   // The name and the contents of the page for one thing. A covered page never says what it is hiding.
   function onePage() {
-    const b = kind === 'more' && MORE_BOOKS.find((x) => x.title === subject), self = kind !== 'more' && Links.get(kind, subject);
+    const b = kind === 'more' && MORE_BOOKS.find((x) => x.title === subject), self = kind !== 'more' && Links.get(kind === 'quotes' ? 'dragon' : kind, subject);
     if (b) return [b.title, morePage(b)];
+    if (self && kind === 'quotes') return ['Quotes from ' + self.name, quotesPage(self)];
     if (self) return [self.name, kind === 'dragon' ? dragonPage(self) : thingPage(self)];
-    return ['Covered page', [h('h1', { style: 'color: var(--deep)' }, 'This page is covered'), h('p.lead', null, 'It might give away something from a book you have not read yet, or we might not have a page for it. Change what you have read below to see more.'), back(KINDS[kind]?.look || 'books')]];
+    return ['Covered page', [h('h1', { style: 'color: var(--deep)' }, 'This page is covered'), h('p.lead', null, 'It might give away something from a book you have not read yet, or we might not have a page for it. Change what you have read below to see more.'), back(KINDS[kind === 'quotes' ? 'dragon' : kind]?.look || 'books')]];
   }
 
   // One book's own page.

@@ -27,7 +27,7 @@ In the repository's **Settings > Pages**, set **Source** to **GitHub Actions**. 
 
 ## Change things
 - **Add a quiz:** `js/quizzes.js`. The top of the file explains how.
-- **Fix or add a book, place or thing in the archive:** `js/catalogue.js`. Longer pages for them, and the events, humans and animus-touched objects, are in `js/details.js`. What each dragon did, book by book, is in `js/stories.js`. The top of each file explains how. Run `node --test tests/archive.test.js` after. It checks that nothing is told too early.
+- **Fix or add a book, place or thing in the archive:** `js/catalogue.js`. Longer pages for them, and the events, humans and animus-touched objects, are in `js/details.js`. What each dragon did, book by book, is in `js/stories.js`, and their quotes are in `js/quotes.js`. The top of each file explains how. Run `node --test tests/archive.test.js` after. It checks that nothing is told too early.
 - **Change how the archive's search works:** `js/search.js`. Run `node --test tests/search.test.js` after.
 - **Fix a dragon fact:** `js/dragons.js`. A `?` means nobody has found out yet.
 - **Change a tribe's words or colors:** the words are in `js/tribes.js`, and the colors are in `js/tribes.js` and at the top of `css/site.css`.
