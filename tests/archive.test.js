@@ -90,7 +90,7 @@ test('scrolls from the Guide wait until the fan has read as far as the Guide goe
 test('every drawn map has its picture, and its names are real places', () => {
   const places = new Set(A.PLACES.map((p) => p.name));
   for (const [name, m] of Object.entries(A.MAP_ART)) {
-    assert.ok(A.MAPS.some((x) => x.name === name), name); assert.ok(fs.existsSync(path.join(__dirname, '../src/art/map-' + m.art + '.svg')), m.art);
+    assert.ok(A.MAPS.some((x) => x.name === name), name); for (const art of [m.art, ...(m.later || []).map(([, a]) => a)]) assert.ok(fs.existsSync(path.join(__dirname, '../src/art/map-' + art + '.svg')), art);
     for (const [x, y, spot, read] of [...m.lands, ...m.pins]) { assert.ok(x > 0 && x < m.size[0] && y > 0 && y < m.size[1], spot); assert.ok(read === undefined ? places.has(spot) : gate(read), spot); }
   }
 });
