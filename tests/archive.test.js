@@ -1,8 +1,8 @@
 // Checks the archive's facts: names match up, and nothing is told before a fan has read far enough.
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
-const code = ['progress', 'tribes', 'dragons', 'catalogue', 'details', 'stories', 'relations', 'scenes', 'timeline', 'aquatic', 'scrolls', 'ui', 'links'].map((f) => fs.readFileSync(path.join(__dirname, '../src/js', f + '.js'), 'utf8')).join('\n');
+const code = ['progress', 'tribes', 'dragons', 'catalogue', 'details', 'stories', 'relations', 'scenes', 'timeline', 'aquatic', 'scrolls', 'maps', 'ui', 'links'].map((f) => fs.readFileSync(path.join(__dirname, '../src/js', f + '.js'), 'utf8')).join('\n');
 const kept = {}, localStorage = { getItem: (k) => kept[k] ?? null, setItem: (k, v) => { kept[k] = String(v); } };
-const A = new Function('localStorage', 'addEventListener', 'document', code + '\nreturn { Progress, ExtraBooks, Links, DRAGONS, STORIES, DETAILS, PLACES, THINGS, EVENTS, PEOPLE, MAGIC, KINDS, EXTRAS, pageFor, TRIBES, RELATIONS, SCENES, TRIBE_STORY, MOMENTS, TIME_FACTS, ERAS, KIN, BOOKS, AQUATIC, flashFrames, SCROLLS, MAPS, SHELF_ALSO };')(localStorage, () => {}, {});
+const A = new Function('localStorage', 'addEventListener', 'document', code + '\nreturn { Progress, ExtraBooks, Links, DRAGONS, STORIES, DETAILS, PLACES, THINGS, EVENTS, PEOPLE, MAGIC, KINDS, EXTRAS, pageFor, TRIBES, RELATIONS, SCENES, TRIBE_STORY, MOMENTS, TIME_FACTS, ERAS, KIN, BOOKS, AQUATIC, flashFrames, SCROLLS, MAPS, SHELF_ALSO, MAP_ART };')(localStorage, () => {}, {});
 const lists = { PLACES: A.PLACES, THINGS: A.THINGS, EVENTS: A.EVENTS, PEOPLE: A.PEOPLE, MAGIC: A.MAGIC, SCROLLS: A.SCROLLS, MAPS: A.MAPS }, all = Object.values(lists).flat(), letters = A.EXTRAS.map(([l]) => l);
 const gate = (g) => (Number.isInteger(g) && g >= 0 && g <= 16) || letters.includes(g);
 const asFan = (read, extra) => { A.Progress.set(read); kept['talons-united-extra-books'] = JSON.stringify(extra); return A.Links; };
@@ -86,4 +86,11 @@ test('scrolls from the Guide wait until the fan has read as far as the Guide goe
   for (const x of [...A.SCROLLS, ...A.MAPS]) if (x.extra === 'g') assert.equal(x.after, 15, x.name);
   const told = asFan(0, 'dswg').all().list.filter((e) => e.kind === 'scroll' || e.kind === 'map').map((e) => e.name + ' ' + A.Links.maker(e.x) + ' ' + e.lines.map((l) => l[1]).join(' ')).join(' ');
   assert.doesNotMatch(told, /Snowfall|Ruby|Great War|Moon\b|Kinkajou|Deathbringer|Coral/);
+});
+test('every drawn map has its picture, and its names are real places', () => {
+  const places = new Set(A.PLACES.map((p) => p.name));
+  for (const [name, m] of Object.entries(A.MAP_ART)) {
+    assert.ok(A.MAPS.some((x) => x.name === name), name); assert.ok(fs.existsSync(path.join(__dirname, '../src/art/map-' + m.art + '.svg')), m.art);
+    for (const [x, y, spot, read] of [...m.lands, ...m.pins]) { assert.ok(x > 0 && x < m.size[0] && y > 0 && y < m.size[1], spot); assert.ok(read === undefined ? places.has(spot) : gate(read), spot); }
+  }
 });

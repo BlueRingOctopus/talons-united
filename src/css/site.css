@@ -173,6 +173,19 @@ button { cursor: pointer; }
 .steps a, .time a, .kin a, .sheet a { color: inherit; text-underline-offset: 3px; }
 details summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .sheet { max-width: 860px; padding: 20px 24px; border-radius: 6px 28px 6px 28px; background: #fff; color: #24141c; }
+.map { margin: 0; max-width: 1000px; }
+.slide { display: none; margin: 0 0 8px; font-size: 16px; }
+@media (max-width: 680px) { .slider.big { overflow-x: auto; border-radius: 6px 36px 6px 36px; } .slider.big .land { width: 680px; } .slide { display: block; } }
+.map .quiet { margin-top: 12px; }
+.land { position: relative; container-type: inline-size; overflow: hidden; border-radius: 6px 36px 6px 36px; background: #2f8fa6; }
+.land img { display: block; width: 100%; height: 100%; }
+.land .place, .land .pin { position: absolute; transform: translate(-50%, -50%); text-align: center; font-weight: 700; text-decoration: none; }
+.land .place { width: min-content; padding: 2px 8px; border-radius: 4px 12px 4px 12px; background: rgba(255, 251, 238, .9); color: #24141c; font-size: clamp(11px, 1.9cqw, 19px); line-height: 1.15; }
+.land a.place { text-decoration: underline; text-underline-offset: 2px; }
+.land .pin { display: grid; place-items: center; width: clamp(24px, 3.6cqw, 36px); aspect-ratio: 1; border: 2px solid #fff; border-radius: 50%; background: #1c1342; color: #fff; font-size: clamp(12px, 1.8cqw, 18px); }
+.land a:hover, .land a:focus-visible { z-index: 1; outline: 4px solid #ffd65a; }
+.key { margin: 16px 0; padding-left: 1.6em; columns: 220px; font-size: 18px; line-height: 1.9; }
+.key a { color: inherit; text-underline-offset: 3px; }
 .signs { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 20px; }
 .signs li { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 20px; border-radius: 6px 28px 6px 28px; overflow: hidden; background: #fff; color: #24141c; font-size: 18px; line-height: 1.45; }
 .signs h3, .signs p { margin: 0; padding: 0 20px; }

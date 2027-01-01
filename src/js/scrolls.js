@@ -59,4 +59,4 @@ const MAPS = [
   { name: 'Wren’s map', from: 0, extra: 's', by: 'Wren', words: 'A very careful map of Pyrrhia. Wren drew it while she rode on Sky’s back.' },
 ];
 // Pages on other shelves that belong with these too.
-const SHELF_ALSO = { scrolls: [['magic', 'Darkstalker’s scroll'], ['thing', 'Book of Clearsight']], maps: [['scroll', 'Geography of Pyrrhia']] };
+const SHELF_ALSO = { scrolls: [['magic', 'Darkstalker’s scroll'], ['thing', 'Book of Clearsight']] };

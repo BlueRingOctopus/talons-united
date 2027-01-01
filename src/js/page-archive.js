@@ -90,10 +90,16 @@
       return [under('All the dragons'), list.length > 0 && h('p', null, h('strong', null, howMany(list) + '. '), 'Pick one to see everything we know about them.'), list.length ? some(list, dragonCard) : h('p.say', null, 'Finish your first book, then come back and meet the dragons.')];
     }
     const kind = Object.keys(KINDS).find((k) => KINDS[k].look === S.look), list = seen(listed(S.look));
+    if (S.look === 'maps') {
+      const drawn = Object.keys(MAP_ART).map((name) => Links.get('map', name)).filter(Boolean), rest = list.filter((x) => !MAP_ART[x.name]);
+      return [h('p.lead', null, 'Look around the dragon world. Pick a name or a number to go to its page.'),
+        drawn.map((e) => section(h('a', { href: e.url, style: 'color: inherit; text-underline-offset: 5px' }, e.name), h('p', null, Links.text(e.x.words, e)), drawnMap(e.name))),
+        rest.length > 0 && section('Maps we can’t draw yet', h('p', null, 'The books tell us about these, but not enough to draw them.'), grid(rest.map((x) => entry(x, kind))))];
+    }
     if (SHELF_ALSO[S.look] && list.length) {
       const also = SHELF_ALSO[S.look].filter(([k, name]) => Links.get(k, name)).map(([k, name]) => entry(Links.get(k, name).x, k, true)), named = list.filter((x) => !x.unnamed), rest = list.filter((x) => x.unnamed);
-      return [h('p.lead', null, S.look === 'scrolls' ? 'Dragons write on scrolls. These are the ones that fans have found in the books.' : 'The maps at the front of the books, and the maps that are part of the story.'),
-        h('p', null, h('strong', null, list.length + (S.look === 'scrolls' ? ' scroll' : ' map') + (list.length === 1 ? '' : 's') + ' so far. '), 'More show up as you read more books.'),
+      return [h('p.lead', null, 'Dragons write on scrolls. These are the ones that fans have found in the books.'),
+        h('p', null, h('strong', null, list.length + ' scroll' + (list.length === 1 ? '' : 's') + ' so far. '), 'More show up as you read more books.'),
         [['Main books', (x) => !x.extra], ['Extra books', (x) => x.extra]].map(([from, here]) => { const some = named.filter(here); return some.length > 0 && section(from, grid(some.map((x) => entry(x, kind)))); }),
         rest.length > 0 && section('Scrolls without a name', h('p', null, 'The books tell us about these, but not what they are called.'), grid(rest.map((x) => entry(x, kind)))),
         also.length > 0 && section('See these too', grid(also))];
@@ -174,10 +180,24 @@
       h('div.water', null, s.lit && h('div.swimmer' + (s.near ? '.near' : ''), null, art('off.webp', '.off'), art(s.lit + '.webp', '.lit')), s.claws && art(s.claws + '.svg', s.lit ? '.claws.small' : '.claws')),
       h('h3', null, s.say), h('p', null, s.how), s.lit && h('button.btn', { 'aria-label': 'Flash: ' + s.say, onclick: (e) => flash(e, s) }, 'Flash it')))),
     h('p.quiet', null, 'We drew these pictures ourselves. The books say which part flashes, but not always the exact pattern.'));
+  // One of our own maps. Names turn into links, and a name stays off the map until the fan has read far enough.
+  function drawnMap(name) {
+    const { art, size: [w, h2], alt, lands, pins } = MAP_ART[name], at = ([x, y]) => `left: ${x / w * 100}%; top: ${y / h2 * 100}%`;
+    const shown = (list) => list.map((s) => [s, Links.get('place', s[2])]).filter(([s, page]) => s[3] === undefined ? page : Links.may(s[3])), here = shown(pins), big = lands.length > 2;
+    return h('figure.map', null,
+      big && h('p.slide', null, 'Slide the map sideways to see the rest.'),
+      h('div.slider' + (big ? '.big' : ''), null, h('div.land', { style: `aspect-ratio: ${w} / ${h2}` }, h('img', { src: 'art/map-' + art + '.svg', alt, loading: 'lazy' }),
+        shown(lands).map(([s, page]) => page ? h('a.place', { href: page.url, style: at(s) }, s[2]) : h('span.place', { style: at(s) }, s[2])),
+        here.map(([s, page], i) => page ? h('a.pin', { href: page.url, style: at(s), title: s[2], 'aria-label': s[2] }, String(i + 1)) : h('span.pin', { style: at(s), title: s[2], 'aria-hidden': 'true' }, String(i + 1))))),
+      h('figcaption', null, here.length > 0 && h('ol.key', null, here.map(([s, page]) => h('li', null, page ? h('a', { href: page.url }, s[2]) : s[2]))),
+        h('p.quiet', null, 'We drew this map ourselves, so it is not the one from the books. Some spots are our best guess.', here.length < pins.length && ' More names show up as you read more.')));
+  }
+  const MAP_OF = { Pyrrhia: 'The map of Pyrrhia', Pantala: 'The map of Pantala' };
   // The page for one human, place, event, thing or magic object.
   function thingPage(self) {
     const { x, kind } = self;
-    return [h('h1', { style: 'color: var(--deep)' }, x.name), h('p.lead', null, Links.text(x.words, self)),
+    const map = kind === 'map' ? x.name : kind === 'place' && MAP_OF[x.name];
+    return [h('h1', { style: 'color: var(--deep)' }, x.name), h('p.lead', null, Links.text(x.words, self)), MAP_ART[map] && drawnMap(map),
       factList([['What is it?', kind === 'thing' ? 'Thing or word' : KINDS[kind].one], ['When', x.when], [kind === 'scroll' ? 'Written by' : 'Made by', Links.maker(x) && Links.text(Links.maker(x), self)], ['First shows up in', source(x)]]),
       x.name === 'Aquatic' && aquaticGuide(), kind === 'person' && closeTo(self), bookByBook(self), seeAlso(self), back(KINDS[kind].look)];
   }
