@@ -16,6 +16,7 @@ The dragon maker runs as it is: `python3 -m http.server --directory docs/designs
 ## Making the mockups again
 - **Site look:** in `site-look/`, run `python3 build.py`. It writes the files in `pages/`. `canvas.json` comes out in a different order, so only commit it if boards or notes changed.
 - **Activities:** in `activities/`, run `python3 tools/apply.py` after changing `dragons.json`. `tools/check.py` checks the connections puzzles. Its lines about Darkstalker and the PoisonWings are false alarms.
+- **Dragon pictures:** the flying dragons, heads and tribe page scenes are drawn by the dragon maker's own code. `site-look/painting/from-maker/run.sh` redraws them from a folder holding the maker's `engine.js`, `tribes.js` and `app.js`. Its folder paths need changing first, because they point at the machine that made them.
 - **Artwork:** `site-look/painting/` and `dragon-maker/painting/` hold the drawing scripts for reference. Some still point at folders on the machine that made them.
 
 ## Saving a change
