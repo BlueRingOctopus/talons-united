@@ -1,0 +1,638 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Board.dc.html": {
+   "expand": "fill",
+   "h": 1295,
+   "is_interactive": true,
+   "title": "One board",
+   "w": 1280,
+   "x": 7640,
+   "y": 11900
+  },
+  "BoardPhone.dc.html": {
+   "h": 1940,
+   "is_interactive": true,
+   "title": "One board on a phone",
+   "w": 390,
+   "x": 9000,
+   "y": 11900
+  },
+  "Boards.dc.html": {
+   "expand": "fill",
+   "h": 1815,
+   "is_interactive": true,
+   "title": "Discussion boards",
+   "w": 1280,
+   "x": 5730,
+   "y": 11900
+  },
+  "BoardsPhone.dc.html": {
+   "h": 3325,
+   "is_interactive": true,
+   "title": "Discussion boards on a phone",
+   "w": 390,
+   "x": 7090,
+   "y": 11900
+  },
+  "Door.dc.html": {
+   "expand": "fill",
+   "h": 850,
+   "is_interactive": true,
+   "title": "Test site: way in",
+   "w": 1280,
+   "x": 3820,
+   "y": 3400
+  },
+  "DoorPhone.dc.html": {
+   "h": 1180,
+   "is_interactive": true,
+   "title": "Way in on a phone",
+   "w": 390,
+   "x": 5180,
+   "y": 3400
+  },
+  "Feedback.dc.html": {
+   "expand": "fill",
+   "h": 1400,
+   "is_interactive": true,
+   "title": "Feedback",
+   "w": 1280,
+   "x": 13370,
+   "y": 11900
+  },
+  "FeedbackPhone.dc.html": {
+   "h": 2300,
+   "is_interactive": true,
+   "title": "Feedback on a phone",
+   "w": 390,
+   "x": 14730,
+   "y": 11900
+  },
+  "Fonts.dc.html": {
+   "h": 1000,
+   "title": "Font choices",
+   "w": 1280,
+   "x": 7090,
+   "y": 1200
+  },
+  "HiveWings.dc.html": {
+   "expand": "fill",
+   "h": 2925,
+   "is_interactive": true,
+   "title": "HiveWings",
+   "w": 1280,
+   "x": 15280,
+   "y": 6900
+  },
+  "HiveWingsPhone.dc.html": {
+   "h": 4390,
+   "is_interactive": true,
+   "title": "HiveWings on a phone",
+   "w": 390,
+   "x": 16640,
+   "y": 6900
+  },
+  "HomePhone.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Front page on a phone",
+   "w": 390,
+   "x": 1360,
+   "y": 0
+  },
+  "IceWings.dc.html": {
+   "expand": "fill",
+   "h": 2995,
+   "is_interactive": true,
+   "title": "IceWings",
+   "w": 1280,
+   "x": 9550,
+   "y": 6900
+  },
+  "IceWingsPhone.dc.html": {
+   "h": 4390,
+   "is_interactive": true,
+   "title": "IceWings on a phone",
+   "w": 390,
+   "x": 10910,
+   "y": 6900
+  },
+  "LeafWings.dc.html": {
+   "expand": "fill",
+   "h": 2925,
+   "is_interactive": true,
+   "title": "LeafWings",
+   "w": 1280,
+   "x": 17190,
+   "y": 6900
+  },
+  "LeafWingsPhone.dc.html": {
+   "h": 4390,
+   "is_interactive": true,
+   "title": "LeafWings on a phone",
+   "w": 390,
+   "x": 18550,
+   "y": 6900
+  },
+  "Logo.dc.html": {
+   "h": 1000,
+   "title": "Logo",
+   "w": 1280,
+   "x": 7090,
+   "y": 0
+  },
+  "Look.dc.html": {
+   "h": 1800,
+   "title": "Colors, letters and parts",
+   "w": 1280,
+   "x": 5730,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 800,
+   "is_interactive": true,
+   "title": "Front page",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "More.dc.html": {
+   "expand": "fill",
+   "h": 2425,
+   "is_interactive": true,
+   "title": "Books, dragon maker and fan art",
+   "w": 1280,
+   "x": 0,
+   "y": 1200
+  },
+  "MorePhone.dc.html": {
+   "h": 4950,
+   "is_interactive": true,
+   "title": "Books and art on a phone",
+   "w": 390,
+   "x": 1360,
+   "y": 1200
+  },
+  "MudWings.dc.html": {
+   "expand": "fill",
+   "h": 2925,
+   "is_interactive": true,
+   "title": "MudWings",
+   "w": 1280,
+   "x": 7640,
+   "y": 6900
+  },
+  "MudWingsPhone.dc.html": {
+   "h": 4390,
+   "is_interactive": true,
+   "title": "MudWings on a phone",
+   "w": 390,
+   "x": 9000,
+   "y": 6900
+  },
+  "NewBoard.dc.html": {
+   "expand": "fill",
+   "h": 2211,
+   "is_interactive": true,
+   "title": "Starting a board",
+   "w": 1280,
+   "x": 11460,
+   "y": 11900
+  },
+  "NewBoardPhone.dc.html": {
+   "h": 3211,
+   "is_interactive": true,
+   "title": "Starting a board on a phone",
+   "w": 390,
+   "x": 12820,
+   "y": 11900
+  },
+  "NightWings.dc.html": {
+   "expand": "fill",
+   "h": 3100,
+   "is_interactive": true,
+   "title": "NightWings",
+   "w": 1280,
+   "x": 11460,
+   "y": 6900
+  },
+  "NightWingsPhone.dc.html": {
+   "h": 4485,
+   "is_interactive": true,
+   "title": "NightWings on a phone",
+   "w": 390,
+   "x": 12820,
+   "y": 6900
+  },
+  "RainWings.dc.html": {
+   "expand": "fill",
+   "h": 3225,
+   "is_interactive": true,
+   "title": "RainWings",
+   "w": 1280,
+   "x": 3820,
+   "y": 6900
+  },
+  "RainWingsPhone.dc.html": {
+   "h": 4575,
+   "is_interactive": true,
+   "title": "RainWings on a phone",
+   "w": 390,
+   "x": 5180,
+   "y": 6900
+  },
+  "SandWings.dc.html": {
+   "expand": "fill",
+   "h": 2925,
+   "is_interactive": true,
+   "title": "SandWings",
+   "w": 1280,
+   "x": 5730,
+   "y": 6900
+  },
+  "SandWingsPhone.dc.html": {
+   "h": 4390,
+   "is_interactive": true,
+   "title": "SandWings on a phone",
+   "w": 390,
+   "x": 7090,
+   "y": 6900
+  },
+  "SeaWings.dc.html": {
+   "expand": "fill",
+   "h": 2925,
+   "is_interactive": true,
+   "title": "SeaWings",
+   "w": 1280,
+   "x": 1910,
+   "y": 6900
+  },
+  "SeaWingsPhone.dc.html": {
+   "h": 4390,
+   "is_interactive": true,
+   "title": "SeaWings on a phone",
+   "w": 390,
+   "x": 3270,
+   "y": 6900
+  },
+  "SignIn.dc.html": {
+   "expand": "fill",
+   "h": 1905,
+   "is_interactive": true,
+   "title": "Sign in",
+   "w": 1280,
+   "x": 3820,
+   "y": 0
+  },
+  "SignInPhone.dc.html": {
+   "h": 3316,
+   "is_interactive": true,
+   "title": "Sign in on a phone",
+   "w": 390,
+   "x": 5180,
+   "y": 0
+  },
+  "SilkWings.dc.html": {
+   "expand": "fill",
+   "h": 2935,
+   "is_interactive": true,
+   "title": "SilkWings",
+   "w": 1280,
+   "x": 13370,
+   "y": 6900
+  },
+  "SilkWingsPhone.dc.html": {
+   "h": 4390,
+   "is_interactive": true,
+   "title": "SilkWings on a phone",
+   "w": 390,
+   "x": 14730,
+   "y": 6900
+  },
+  "SkyWings.dc.html": {
+   "expand": "fill",
+   "h": 2925,
+   "is_interactive": true,
+   "title": "SkyWings",
+   "w": 1280,
+   "x": 0,
+   "y": 6900
+  },
+  "SkyWingsPhone.dc.html": {
+   "h": 4390,
+   "is_interactive": true,
+   "title": "SkyWings on a phone",
+   "w": 390,
+   "x": 1360,
+   "y": 6900
+  },
+  "Start.dc.html": {
+   "expand": "fill",
+   "h": 1010,
+   "is_interactive": true,
+   "title": "Test site: start page",
+   "w": 1280,
+   "x": 7640,
+   "y": 2300
+  },
+  "StartPhone.dc.html": {
+   "h": 2285,
+   "is_interactive": true,
+   "title": "Start page on a phone",
+   "w": 390,
+   "x": 9000,
+   "y": 2300
+  },
+  "Stories.dc.html": {
+   "expand": "fill",
+   "h": 2250,
+   "is_interactive": true,
+   "title": "Fan stories",
+   "w": 1280,
+   "x": 0,
+   "y": 11900
+  },
+  "StoriesPhone.dc.html": {
+   "h": 4080,
+   "is_interactive": true,
+   "title": "Fan stories on a phone",
+   "w": 390,
+   "x": 1360,
+   "y": 11900
+  },
+  "Story.dc.html": {
+   "expand": "fill",
+   "h": 2380,
+   "is_interactive": true,
+   "title": "Reading a story",
+   "w": 1280,
+   "x": 1910,
+   "y": 11900
+  },
+  "StoryPhone.dc.html": {
+   "h": 3690,
+   "is_interactive": true,
+   "title": "Reading a story on a phone",
+   "w": 390,
+   "x": 3270,
+   "y": 11900
+  },
+  "Talk.dc.html": {
+   "expand": "fill",
+   "h": 2411,
+   "is_interactive": true,
+   "title": "One conversation",
+   "w": 1280,
+   "x": 9550,
+   "y": 11900
+  },
+  "TalkPhone.dc.html": {
+   "h": 3516,
+   "is_interactive": true,
+   "title": "One conversation on a phone",
+   "w": 390,
+   "x": 10910,
+   "y": 11900
+  },
+  "Tribes.dc.html": {
+   "expand": "fill",
+   "h": 1916,
+   "is_interactive": true,
+   "title": "All the tribes",
+   "w": 1280,
+   "x": 1910,
+   "y": 0
+  },
+  "TribesPhone.dc.html": {
+   "h": 4286,
+   "is_interactive": true,
+   "title": "All the tribes on a phone",
+   "w": 390,
+   "x": 3270,
+   "y": 0
+  },
+  "WriteStory.dc.html": {
+   "expand": "fill",
+   "h": 2211,
+   "is_interactive": true,
+   "title": "Writing a story",
+   "w": 1280,
+   "x": 3820,
+   "y": 11900
+  },
+  "WriteStoryPhone.dc.html": {
+   "h": 3171,
+   "is_interactive": true,
+   "title": "Writing a story on a phone",
+   "w": 390,
+   "x": 5180,
+   "y": 11900
+  },
+  "HowFar.dc.html": {
+   "x": 5730,
+   "y": 2300,
+   "w": 1280,
+   "h": 950,
+   "title": "Test site: how far have you read",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HowFarPhone.dc.html": {
+   "x": 7090,
+   "y": 2300,
+   "w": 390,
+   "h": 1540,
+   "title": "How far on a phone",
+   "is_interactive": true
+  },
+  "Grownups.dc.html": {
+   "x": 5730,
+   "y": 3900,
+   "w": 1280,
+   "h": 1450,
+   "title": "Test site: grown-ups' page",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "GrownupsPhone.dc.html": {
+   "x": 7090,
+   "y": 3900,
+   "w": 390,
+   "h": 2760,
+   "title": "Grown-ups' page on a phone",
+   "is_interactive": true
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-28T19:17:26Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "n1",
+  "n2",
+  "n4",
+  "n7",
+  "n8",
+  "n9",
+  "n5",
+  "n6",
+  "n10",
+  "n11",
+  "n12",
+  "n13",
+  "n14",
+  "n15"
+ ],
+ "notes": {
+  "n1": {
+   "text": "MOSTLY RIGHT: The site is mostly for readers about 8 to 13. Words are short and letters are big.",
+   "w": 380,
+   "x": 0,
+   "y": -480
+  },
+  "n10": {
+   "text": "GUESS: Stories and boards stay off until a grown-up turns them on. The site's owner still has to decide this.",
+   "w": 380,
+   "x": 0,
+   "y": 11420
+  },
+  "n11": {
+   "text": "SAMPLE: The stories, boards and fan names are made up to show how it looks. Only the big story opens.",
+   "w": 380,
+   "x": 420,
+   "y": 11420
+  },
+  "n12": {
+   "text": "GUESS: A grown-up reads every story before other fans can see it. The limits, like 2,000 words, are guesses too.",
+   "w": 380,
+   "x": 3820,
+   "y": 11420
+  },
+  "n13": {
+   "text": "SAMPLE: Only the Dragon snacks board and its first conversation open. The others are just to show how it looks.",
+   "w": 380,
+   "x": 5730,
+   "y": 11420
+  },
+  "n14": {
+   "text": "GUESS: On the test site, new boards open right away. Later, a grown-up checks each one first.",
+   "w": 380,
+   "x": 11460,
+   "y": 11420
+  },
+  "n15": {
+   "text": "GUESS: Fans who are signed in can write a note. Visitors who are not signed in can only tap a choice.",
+   "w": 380,
+   "x": 13370,
+   "y": 11420
+  },
+  "n2": {
+   "text": "DECIDED: The feel is bold and full of adventure, not scary and not babyish.",
+   "w": 380,
+   "x": 420,
+   "y": -480
+  },
+  "n4": {
+   "text": "GUESS: Fans can have accounts. A grown-up makes the account, and each fan gets a made-up dragon name. The site's owner still has to decide these rules.",
+   "w": 380,
+   "x": 3820,
+   "y": -480
+  },
+  "n5": {
+   "text": "CHECKED: Most tribe facts match fan wiki pages about the official guides. Lines that say \"we drew\" or \"we added\" are our own ideas.",
+   "w": 380,
+   "x": 2330,
+   "y": -480
+  },
+  "n6": {
+   "text": "DECIDED: SilkWings, HiveWings and LeafWings show up once a fan has finished book 11. Nobody else sees them, or any sign that something is hidden.",
+   "w": 380,
+   "x": 2750,
+   "y": -480
+  },
+  "n7": {
+   "text": "GUESS: You can read and look around without signing in. There is no chat.",
+   "w": 380,
+   "x": 4240,
+   "y": -480
+  },
+  "n8": {
+   "text": "DECIDED: The first version is private. Only invited testers can come in, and there is no way to sign up. The sign-in page above is for later, when the site opens to everyone.",
+   "w": 380,
+   "x": 3820,
+   "y": 2980
+  },
+  "n9": {
+   "text": "GUESS: The first time in, testers say how far they have read, then see the start page. Grown-ups use the same way in and get their own page. To see their page, type grownup as the sign-in name and any password.",
+   "w": 380,
+   "x": 4240,
+   "y": 2980
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "HomePhone.dc.html",
+  "More.dc.html",
+  "MorePhone.dc.html",
+  "Tribes.dc.html",
+  "TribesPhone.dc.html",
+  "SkyWings.dc.html",
+  "SkyWingsPhone.dc.html",
+  "SeaWings.dc.html",
+  "SeaWingsPhone.dc.html",
+  "RainWings.dc.html",
+  "RainWingsPhone.dc.html",
+  "SandWings.dc.html",
+  "SandWingsPhone.dc.html",
+  "MudWings.dc.html",
+  "MudWingsPhone.dc.html",
+  "IceWings.dc.html",
+  "IceWingsPhone.dc.html",
+  "NightWings.dc.html",
+  "NightWingsPhone.dc.html",
+  "SilkWings.dc.html",
+  "SilkWingsPhone.dc.html",
+  "HiveWings.dc.html",
+  "HiveWingsPhone.dc.html",
+  "LeafWings.dc.html",
+  "LeafWingsPhone.dc.html",
+  "SignIn.dc.html",
+  "SignInPhone.dc.html",
+  "Door.dc.html",
+  "DoorPhone.dc.html",
+  "Start.dc.html",
+  "StartPhone.dc.html",
+  "Look.dc.html",
+  "Logo.dc.html",
+  "Fonts.dc.html",
+  "Stories.dc.html",
+  "StoriesPhone.dc.html",
+  "Story.dc.html",
+  "StoryPhone.dc.html",
+  "WriteStory.dc.html",
+  "WriteStoryPhone.dc.html",
+  "Boards.dc.html",
+  "BoardsPhone.dc.html",
+  "Board.dc.html",
+  "BoardPhone.dc.html",
+  "Talk.dc.html",
+  "TalkPhone.dc.html",
+  "NewBoard.dc.html",
+  "NewBoardPhone.dc.html",
+  "Feedback.dc.html",
+  "FeedbackPhone.dc.html",
+  "HowFar.dc.html",
+  "HowFarPhone.dc.html",
+  "Grownups.dc.html",
+  "GrownupsPhone.dc.html"
+ ],
+ "pages": [],
+ "title": "Talons United fan site look"
+}

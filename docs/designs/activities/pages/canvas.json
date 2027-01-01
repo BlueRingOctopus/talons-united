@@ -1,0 +1,110 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-28T20:27:14Z"
+ },
+ "title": "Talons United activities page",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 3210,
+   "title": "Activities: make a puzzle",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ActivitiesPhone.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 390,
+   "h": 5350,
+   "title": "Making a puzzle on a phone",
+   "is_interactive": true
+  },
+  "Play.dc.html": {
+   "x": 1910,
+   "y": 0,
+   "w": 1280,
+   "h": 2820,
+   "title": "Activities: play the game",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PlayPhone.dc.html": {
+   "x": 3270,
+   "y": 0,
+   "w": 390,
+   "h": 4020,
+   "title": "Playing on a phone",
+   "is_interactive": true
+  },
+  "Dragonle.dc.html": {
+   "x": 3820,
+   "y": 0,
+   "w": 1280,
+   "h": 2612,
+   "title": "Dragonle",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DragonlePhone.dc.html": {
+   "x": 5180,
+   "y": 0,
+   "w": 390,
+   "h": 4390,
+   "title": "Dragonle on a phone",
+   "is_interactive": true
+  },
+  "DragonFacts.dc.html": {
+   "x": 5730,
+   "y": 0,
+   "w": 1280,
+   "h": 7800,
+   "title": "Dragon facts to check"
+  },
+  "DragonFacts2.dc.html": {
+   "x": 7110,
+   "y": 0,
+   "w": 1280,
+   "h": 7640,
+   "title": "More dragon facts to check"
+  },
+  "Sudoku.dc.html": {
+   "x": 8490,
+   "y": 0,
+   "w": 1280,
+   "h": 2549,
+   "title": "Tribe sudoku",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SudokuPhone.dc.html": {
+   "x": 9850,
+   "y": 0,
+   "w": 390,
+   "h": 4059,
+   "title": "Tribe sudoku on a phone",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "ActivitiesPhone.dc.html",
+  "Play.dc.html",
+  "PlayPhone.dc.html",
+  "Dragonle.dc.html",
+  "DragonlePhone.dc.html",
+  "DragonFacts.dc.html",
+  "DragonFacts2.dc.html",
+  "Sudoku.dc.html",
+  "SudokuPhone.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}
