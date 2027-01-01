@@ -15,7 +15,7 @@ const MAP_ART = {
     lands: [[240, 195, 'Pantala'], [858, 240, 'Pyrrhia']], pins: [] },
   'The map of old Pyrrhia': { art: 'old', size: [1200, 860], alt: 'Our drawing of Pyrrhia long ago. It is shaped like a dragon, just like now, but the front leg in the south west is much bigger.',
     lands: [[312, 245, 'Ice Kingdom', 'd'], [350, 485, 'Kingdom of Sand', 'd'], [775, 245, 'Sky Kingdom', 'd'], [865, 490, 'Mud Kingdom', 'd'], [1078, 560, 'Kingdom of the Sea', 'd'], [845, 665, 'Rainforest Kingdom', 'd'], [400, 745, 'Night Kingdom', 'd']], pins: [] },
-  'The humans’ map of Pyrrhia': { art: 'pyrrhia', size: [1200, 860], alt: 'Our drawing of Pyrrhia, with the names humans might use.',
+  'The humans’ map of Pyrrhia': { art: 'pyrrhia', size: [1200, 860], alt: 'Our drawing of Pyrrhia, shaped like a dragon, with the names humans might use.',
     lands: [[312, 245, 'Ice dragons', 's'], [350, 485, 'Sand dragons', 's'], [775, 245, 'Mountain dragons', 's'], [865, 490, 'Swamp dragons', 's'], [1078, 560, 'Sea dragons', 's'], [845, 665, 'Rainforest dragons', 's']],
     pins: [[575, 540, 'Valor'], [705, 335, 'Talisman']] },
 };
