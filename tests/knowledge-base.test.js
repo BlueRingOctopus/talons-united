@@ -1,4 +1,4 @@
-// Checks the archive's facts: names match up, and nothing is told before a fan has read far enough.
+// Checks the knowledge base's facts: names match up, and nothing is told before a fan has read far enough.
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const code = ['progress', 'tribes', 'dragons', 'catalogue', 'details', 'stories', 'relations', 'scenes', 'timeline', 'aquatic', 'scrolls', 'maps', 'ui', 'links'].map((f) => fs.readFileSync(path.join(__dirname, '../src/js', f + '.js'), 'utf8')).join('\n');
 const kept = {}, localStorage = { getItem: (k) => kept[k] ?? null, setItem: (k, v) => { kept[k] = String(v); } };

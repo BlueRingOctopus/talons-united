@@ -8,7 +8,7 @@ Site.start(() => [h('div.sky', null, Site.header()),
     h('h2', null, 'What the site does not do'),
     h('p', null, 'The site itself has no ads, no tracking, no cookies and nothing to buy. It never asks for a name, an age, an email address or a photo. The company that hosts the pages may keep its own basic visitor records, such as internet addresses.'),
     h('h2', null, 'Spoilers'),
-    h('p', null, 'Readers can say how far they have read, and the site then covers quizzes, dragons and tribes from later books. The facts in the games and the archive were gathered by fans, so a few may be wrong.'),
+    h('p', null, 'Readers can say how far they have read, and the site then covers quizzes, dragons and tribes from later books. The facts in the games and the knowledge base were gathered by fans, so a few may be wrong.'),
     h('h2', null, 'Who owns what'),
     h('p', null, 'Wings of Fire belongs to Tui T. Sutherland and Scholastic. They do not run or approve this site. The dragon pictures here were made for this site and are not from the books.')))),
   Site.footer()]);

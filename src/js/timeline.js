@@ -1,4 +1,4 @@
-// The archive's timeline of the dragon world. Write everything in our own words.
+// The knowledge base's timeline of the dragon world. Write everything in our own words.
 // Dragons count years from the Scorching, so year 5012 is 5,012 years after it. Most years here are worked out from clues, so say "About".
 //   ERAS: [name, what it is]. Its moments are in MOMENTS, in order.
 //   MOMENTS: [era, when, read, words]. read is a book number, or the letter of an extra book (see EXTRAS in dragons.js).

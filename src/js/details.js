@@ -1,4 +1,4 @@
-// More for the archive: events, humans and magic objects, and extra lines for the places and things in catalogue.js.
+// More for the knowledge base: events, humans and magic objects, and extra lines for the places and things in catalogue.js.
 // Write everything in our own words, never copy lines from the books, and check each fact in two places before adding it.
 //   from and extra work the same way as in catalogue.js. also: [read, words], shown on the page for that one thing.
 //   read is a book number, or the letter of an extra book (see EXTRAS in dragons.js).

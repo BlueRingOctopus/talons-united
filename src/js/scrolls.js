@@ -1,4 +1,4 @@
-// The scrolls and the maps in the archive. Each title is the real one from the books. Everything else is in our own words.
+// The scrolls and the maps in the knowledge base. Each title is the real one from the books. Everything else is in our own words.
 //   from: the first book it is in. extra: the letter of the extra book it is in. after: it also waits until the fan has finished this book. Scrolls in the Guide wait for book 15, because the Guide tells what happens up to then.
 //   by and byFrom: who wrote or made it, and when a fan finds that out. unnamed: the books never say what it is called, so the name is ours.
 //   also: more lines, each [read, words]. Only add a scroll or a map that is really in the books.

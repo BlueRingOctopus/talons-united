@@ -1,4 +1,4 @@
-// The picture guide to Aquatic, shown on the Aquatic page in the archive.
+// The picture guide to Aquatic, shown on the Aquatic page in the knowledge base.
 // Only put in signs that the books tell us about, and never make one up. If the books don't say exactly how a sign goes, say so.
 //   read: a book number, or the letter of an extra book (see EXTRAS in dragons.js). say: what it means, in our own words. how: how to sign it.
 //   lit: the part that glows (snout, side, tail, wings or all). Its picture is art/aquatic-….webp, which goes on top of aquatic-off.webp.

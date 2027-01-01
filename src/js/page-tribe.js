@@ -1,7 +1,7 @@
 {
   const asked = new URLSearchParams(location.search).get('tribe'), id = Object.hasOwn(TRIBES, asked ?? '') ? asked : 'sky', t = TRIBES[id];
   const an = t.one[0] === 'I' ? 'an ' : 'a ';
-  // Who is in this tribe, and where it comes up in the archive, as far as this fan has read.
+  // Who is in this tribe, and where it comes up in the knowledge base, as far as this fan has read.
   function inStory() {
     const read = Progress.get() ?? 0, extra = ExtraBooks.get(), self = Links.get('tribe', t.name), kin = dragonsSeen(read, extra).filter((d) => knownThen(d, read, extra)('t') === t.one).sort((a, b) => a.n.localeCompare(b.n)), story = Links.byBook(self).length > 0;
     return (kin.length > 0 || story) && h('section.band', { style: 'background: var(--tint)' }, h('div.wrap.stack', null,

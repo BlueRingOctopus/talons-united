@@ -1,4 +1,4 @@
-// The archive's search engine. It runs in the visitor's own browser, and nothing they type is sent anywhere.
+// The knowledge base's search engine. It runs in the visitor's own browser, and nothing they type is sent anywhere.
 // searchIn(items, typed) puts the best answers first. Each item has a name, and can have also (such as a tribe) and text.
 // It only knows the items it is given, so leave out anything that would spoil a later book.
 const searchIn = (() => {

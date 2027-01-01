@@ -1,7 +1,7 @@
-// The story of each book, step by step, and what each tribe did in it. The archive finds the names in these lines,
+// The story of each book, step by step, and what each tribe did in it. The knowledge base finds the names in these lines,
 // so every line also shows up on the page of each dragon, human, place, event, object and tribe that it names.
 // Write everything in our own words, and never copy lines from the books. Keep it gentle, because young fans read this.
-// Use the names the archive knows, and don't name anyone a fan who has only read this far would not have met.
+// Use the names the knowledge base knows, and don't name anyone a fan who has only read this far would not have met.
 //   SCENES: the key is the book a fan must have finished, or the letter of an extra book (see EXTRAS in dragons.js).
 //   A line can be [words, title] to name one short story from the Winglets.
 const SCENES = {

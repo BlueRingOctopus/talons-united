@@ -1,11 +1,11 @@
-// Joins the archive together. It finds the name of every dragon, human, place, event, thing and magic object inside the words about the others,
+// Joins the knowledge base together. It finds the name of every dragon, human, place, event, thing and magic object inside the words about the others,
 // so that names turn into links and every page can list where its subject comes up. It only ever uses what this fan may see.
 const KINDS = {
   dragon: { look: 'dragons', one: 'Dragon' }, person: { look: 'people', one: 'Human', list: PEOPLE }, place: { look: 'places', one: 'Place', list: PLACES },
   event: { look: 'events', one: 'Event', list: EVENTS }, thing: { look: 'things', one: 'Thing', list: THINGS }, magic: { look: 'magic', one: 'Animus-touched object', list: MAGIC },
   scroll: { look: 'scrolls', one: 'Scroll', list: SCROLLS }, map: { look: 'maps', one: 'Map', list: MAPS },
 };
-const pageFor = (kind, name) => 'archive.html?' + kind + '=' + encodeURIComponent(name);
+const pageFor = (kind, name) => 'knowledge-base.html?' + kind + '=' + encodeURIComponent(name);
 
 const Links = (() => {
   // A line is [read, words, ...]. read is a book number or the letter of an extra book.
@@ -81,7 +81,7 @@ const Links = (() => {
     // Where a line comes from, as a link to that book's page.
     from(gate, title) {
       if (gate === 0) return null;
-      if (typeof gate === 'number') return h('a', { href: 'archive.html?book=' + gate }, 'Book ' + gate);
+      if (typeof gate === 'number') return h('a', { href: 'knowledge-base.html?book=' + gate }, 'Book ' + gate);
       const name = title || { d: 'Darkstalker', s: 'Dragonslayer', g: 'A Guide to the Dragon World' }[gate];
       return name ? h('a', { href: pageFor('more', name) }, name) : 'The Winglets';
     },

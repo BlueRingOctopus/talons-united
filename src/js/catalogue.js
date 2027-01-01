@@ -1,4 +1,4 @@
-// What the archive knows about the books, places and things. The dragons are in dragons.js and the tribes are in tribes.js.
+// What the knowledge base knows about the books, places and things. The dragons are in dragons.js and the tribes are in tribes.js.
 // Write everything in our own words. Never copy lines from the books. Check each fact in two places before adding it.
 
 // The main books, in order. The titles are in ui.js.

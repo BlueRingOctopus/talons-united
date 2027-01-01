@@ -1,4 +1,4 @@
-// What the main dragons looked like, did and said, book by book. Shown on each dragon's page in the archive.
+// What the main dragons looked like, did and said, book by book. Shown on each dragon's page in the knowledge base.
 // Write everything in our own words, and never copy lines from the books. Say what a dragon told someone, don't quote it.
 // Every line starts with what a fan must have read: a book number, or the letter of an extra book (see EXTRAS in dragons.js).
 //   looks: what they look like. It shows as soon as the dragon does, so it must not give anything away.

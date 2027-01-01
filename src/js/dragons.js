@@ -1,4 +1,4 @@
-// Dragon facts, used by Dragonle and the archive. n name, t tribe, c continent, g gender, s status (a number is the book where they die), b first book, a debut, r role, y royal, p powers.
+// Dragon facts, used by Dragonle and the knowledge base. n name, t tribe, c continent, g gender, s status (a number is the book where they die), b first book, a debut, r role, y royal, p powers.
 // k is the book a fan must finish before the dragon shows up. x says which extra books it needs (the letters in EXTRAS, or all four if nobody knows where it comes from). l is what a fan knows before a surprise book.
 // m is how a dragon from the extra books looks to a fan who has only met them in the main books: the book they turn up in, then their role from each book on. note is a line about them. ? means nobody has checked it yet.
 const DRAGONS = [{"n":"Clay","t":"MudWing","g":"male","r":"protagonist","y":"No","p":"Fireproof","b":1,"a":"Arc 1","k":1,"s":"alive","c":"Pyrrhia"},
