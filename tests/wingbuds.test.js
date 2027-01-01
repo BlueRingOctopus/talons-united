@@ -101,11 +101,11 @@ test('a dragon that cannot fly is landed when a kept scene opens',async()=>{
     assert(m.drawn.some(d=>d.tribe===s.tribe&&cannotFly(d)),'the scene is drawn');for(const d of m.drawn)if(cannotFly(d))assert.ok(!AIR.includes(d.pose),d.pose)}
 });
 test('scenes with a tribe or place from after book 11 stay hidden until then',()=>{
-  const shelf=[inScene({tribe:'hive'}),inScene({tribe:'sea'},'hives'),inScene({tribe:'sea'})],shown=n=>{const m=open({'talons-united-read':n,'tu-maker-shelf':shelf});m.step(4);return m.body.innerHTML};
+  const shelf=[inScene({tribe:'hive'}),inScene({tribe:'sea'},'poison'),inScene({tribe:'sea'})],shown=n=>{const m=open({'talons-united-read':n,'tu-maker-shelf':shelf});m.step(4);return m.body.innerHTML};
   const before=shown(10),after=shown(11);
   assert.strictEqual(before.split('data-act="open"').length-1,1);assert.strictEqual(after.split('data-act="open"').length-1,3);
   assert.doesNotMatch(before.replace(/<[^>]*>/g,' '),/hive|web|poison|silk|leaf/i);
-  for(const k of['hives','webs','poison']){assert.ok(!before.includes(`data-val="${k}"`),k);assert.ok(after.includes(`data-val="${k}"`),k)}
+  for(const k of['hive','silk','leaf','poison']){assert.ok(!before.includes(`data-val="${k}"`),k);assert.ok(after.includes(`data-val="${k}"`),k)}
 });
 test('a kept scene is never replaced by another one, even when keeping takes a while',async()=>{
   const one=tribe=>({s:{tribe,pose:'sit'},pic:PIC}),held=m=>JSON.parse(m.kept.get('tu-maker-shelf')).map(d=>d.g?d.g.list.map(x=>x.s.tribe).join('+'):d.s.tribe),leave=m=>{m.button('scquit');m.button('scquit')};
