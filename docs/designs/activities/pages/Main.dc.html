@@ -1049,7 +1049,7 @@ medium: [
 hard: [
 ["What color do HiveWings’ eyes turn when Queen Wasp controls them?","White","Black","Red","Green"],
 ["Where is the Chrysalis’s secret message hidden?","At the bottom of the Salvation Statue","In a lamp","In a library book","Under a market stall"],
-["Who else can’t be controlled by Queen Wasp?","Lady Scarab","Katydid","Cadelle","Lady Jewel"],
+["Besides Cricket, who can’t be controlled by Queen Wasp?","Lady Scarab","Katydid","Cadelle","Lady Jewel"],
 ["Where is Queen Wasp’s secret stinger?","In her tail","In her wrist","In her tongue","In her wing"],
 ["What color is the stuff Queen Wasp puts into the eggs?","Bright green","Black","Gold","Purple"],
 ["Who sets the queen’s greenhouse on fire?","Blue","Sundew","Swordtail","Cricket"],
@@ -1340,9 +1340,11 @@ class Component extends DCLogic {
     const s = this.state, fresh = (book, level) => ({ book, level, at: 0, picks: [], order: Array.from({ length: 10 }, () => mix([1, 2, 3, 4])) });
     const book = s.qbook && s.qbook <= read ? s.qbook : read, open = read > 0;
     const was = s.qz || (this.props.start === 'quiz' && s.read === null ? { book: 1, level: 'easy', at: 0, picks: [], order: [[3, 1, 4, 2], [2, 4, 1, 3], [1, 3, 2, 4], [4, 2, 3, 1], [3, 4, 1, 2], [2, 1, 3, 4], [4, 3, 2, 1], [1, 4, 3, 2], [3, 2, 1, 4], [2, 3, 4, 1]] } : null), qz = open && was && was.book === book ? was : null;
-    const begin = (level) => this.setState({ qz: fresh(book, level), qbook: book });
+    // moves the keyboard to the new question or the score, on the board that was clicked
+    const follow = (e) => { const board = e && e.currentTarget && e.currentTarget.closest && e.currentTarget.closest('.tu'); if (board) setTimeout(() => { const h = board.querySelector('[data-quiz-now]'); if (h) h.focus({ preventScroll: true }); }, 60); };
+    const begin = (level, e) => { follow(e); this.setState({ qz: fresh(book, level), qbook: book }); };
     const base = { open, books: Array.from({ length: read }, (_, i) => i + 1).map((n) => ({ name: 'Book ' + n, on: n === book, bg: n === book ? '#ffd65a' : '#6b1a2c', ink: n === book ? '#3a0b18' : '#ffffff', go: () => { if (n !== book) this.setState({ qbook: n, qz: null }); } })),
-      levels: open ? QLEVELS.map(([id, name, bg]) => { const b = s.best[book + '-' + id], on = !!qz && qz.level === id; return { name, bg, on, best: b === undefined ? '10 questions' : 'Your best: ' + b + ' of 10', ring: on ? '0 0 0 4px #6b1a2c, 0 0 0 8px #ffffff' : 'none', go: () => { if (!(on && qz.at < 10)) begin(id); } }; }) : [], answers: [], missed: [] };
+      levels: open ? QLEVELS.map(([id, name, bg]) => { const b = s.best[book + '-' + id], on = !!qz && qz.level === id; return { name, bg, on, best: b === undefined ? '10 questions' : 'Your best: ' + b + ' of 10', ring: on ? '0 0 0 4px #6b1a2c, 0 0 0 8px #ffffff' : 'none', go: (e) => { if (!(on && qz.at < 10)) begin(id, e); } }; }) : [], answers: [], missed: [] };
     if (!qz) return base;
     const all = QUIZ[qz.book][qz.level], name = QLEVELS.find((l) => l[0] === qz.level)[1], title = 'Book ' + qz.book + ', ' + name.toLowerCase() + ' quiz';
     if (qz.at < 10) {
@@ -1350,14 +1352,14 @@ class Component extends DCLogic {
       return { ...base, asking: true, title, count: 'Question ' + (qz.at + 1) + ' of 10', ask: one[0], done, nextText: qz.at === 9 ? 'See my score' : 'Next question',
         say: !done ? 'Tap your answer.' : ok ? "Yes! That's right." : 'Not quite. The answer is: ' + one[1],
         answers: qz.order[qz.at].map((k) => { const good = done && k === 1, bad = done && k === pick && !ok; return { text: one[k], off: done, label: one[k] + (good ? ', the right answer' : bad ? ', your answer, not right' : ''), bg: good ? '#5fcf8a' : bad ? '#ffb3b3' : done ? '#8d5a66' : '#fff3e0', ink: good ? '#0d2a18' : bad ? '#5a0a14' : done ? '#ffffff' : '#3a0b18', icon: good ? 'M2 8L5.5 11.5L12 3' : bad ? 'M3 3L11 11M11 3L3 11' : 'M0 0', go: () => { if (!done) this.setState({ qz: { ...qz, picks: [...qz.picks, k] } }); } }; }),
-        next: () => {
+        next: (e) => {
           const to = { qz: { ...qz, at: qz.at + 1 } };
           if (qz.at === 9) { const id = qz.book + '-' + qz.level, got = qz.picks.filter((k) => k === 1).length, best = { ...readBest(), ...s.best }; if (!(best[id] >= got)) best[id] = got; to.best = best; try { localStorage.setItem(QBEST, JSON.stringify(best)); } catch (e) {} }
-          this.setState(to); setTimeout(() => { const h = document.querySelector('[data-quiz-now]'); if (h) h.focus({ preventScroll: true }); }, 60);
+          follow(e); this.setState(to);
         } };
     }
     const got = qz.picks.filter((k) => k === 1).length, missed = all.filter((x, i) => qz.picks[i] !== 1), up = QLEVELS[QLEVELS.findIndex((l) => l[0] === qz.level) + 1];
-    return { ...base, over: true, title, score: 'You got ' + got + ' out of 10!', cheer: got === 10 ? 'Every single one! Amazing!' : got >= 7 ? 'Great job! You really know this book.' : got >= 4 ? 'Good try! You know a lot already.' : 'This one is tricky. Want to try again?', anyMissed: missed.length > 0, missed: missed.map((x) => ({ ask: x[0], right: x[1] })), again: () => begin(qz.level), harder: up ? 'Try the ' + up[1].toLowerCase() + ' quiz' : '', goHarder: () => up && begin(up[0]) };
+    return { ...base, over: true, title, score: 'You got ' + got + ' out of 10!', cheer: got === 10 ? 'Every single one! Amazing!' : got >= 7 ? 'Great job! You really know this book.' : got >= 4 ? 'Good try! You know a lot already.' : 'This one is tricky. Want to try again?', anyMissed: missed.length > 0, missed: missed.map((x) => ({ ask: x[0], right: x[1] })), again: (e) => begin(qz.level, e), harder: up ? 'Try the ' + up[1].toLowerCase() + ' quiz' : '', goHarder: (e) => up && begin(up[0], e) };
   }
   renderVals() {
     const s = this.state, start = this.props.start ?? 'make';
