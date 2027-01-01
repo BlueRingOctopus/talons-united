@@ -1,19 +1,18 @@
 // Dragonle: guess the secret dragon. The facts are in dragons.js.
 {
-  const HEADS = ['Tribe', 'Continent', 'Gender', 'Status', 'Book', 'Debut', 'Role', 'Royal', 'Powers'], LONG = { t: 'tribe', y: 'royal', p: 'powers', s: 'status' }, EXTRA = 'talons-united-extra-books';
+  const HEADS = ['Tribe', 'Continent', 'Gender', 'Status', 'Book', 'Debut', 'Role', 'Royal', 'Powers'];
   // Only what a fan knows after finishing this book.
   function known(d, read) {
-    const at = (k) => { const later = d.l && d.l[LONG[k]]; return later && read < later[0] ? later[1] : d[k]; }, s = at('s');
+    const at = knownThen(d, read), s = at('s');
     return [at('t'), d.c, d.g, typeof s === 'number' ? (s <= read ? 'dead' : 'alive') : s, d.b, d.a, d.r, at('y'), at('p')];
   }
-  // SilkWings, HiveWings and LeafWings have k of 11 or more, so they stay out until book 11 is finished.
-  const pool = () => S.read < 1 ? [] : DRAGONS.filter((d) => d.k <= S.read && (S.extra || !d.x));
+  const pool = () => dragonsSeen(S.read, S.extra);
   // The secret dragon always has every fact filled in.
   function secret(not) {
     const all = pool().filter((d) => !known(d, S.read).includes('?')), others = all.filter((d) => d.n !== not), from = others.length ? others : all;
     return from.length ? from[Math.floor(Math.random() * from.length)] : null;
   }
-  const S = { extra: Keep.get(EXTRA, (v) => typeof v === 'boolean', false) };
+  const S = { extra: Keep.get(EXTRA_BOOKS, (v) => typeof v === 'boolean', false) };
   const fresh = (not) => { Object.assign(S, { read: Progress.get() ?? 0, guesses: [], typed: '', told: false, oops: '' }); S.secret = secret(not); };
   fresh();
   const change = (more) => { Object.assign(S, more); Site.draw(); };
@@ -46,7 +45,7 @@
       h('main.game', { id: 'main' }, h('div.wrap.stack', null, h('h1', null, 'Dragonle'),
         h('p.lead', null, "Guess the secret dragon. Type a name and see what matches. Green means yes. An arrow points to an earlier or later book. A question mark means we haven't found out yet."),
         Site.bookPicker(() => fresh()),
-        h('label.tick', null, h('input', { type: 'checkbox', checked: S.extra, onchange: (e) => { S.extra = e.target.checked; Keep.set(EXTRA, S.extra); fresh(); Site.draw(); } }), 'I also read Darkstalker, Dragonslayer and the Winglets stories'),
+        h('label.tick', null, h('input', { type: 'checkbox', checked: S.extra, onchange: (e) => { S.extra = e.target.checked; Keep.set(EXTRA_BOOKS, S.extra); fresh(); Site.draw(); } }), 'I also read Darkstalker, Dragonslayer and the Winglets stories'),
         !S.secret ? h('p.say', null, read === null ? 'Pick your book first, so nothing gets spoiled.' : 'Finish your first book, then come back and play!') : h('div.stack', null,
           !over && h('form.guess', { onsubmit: send }, h('label.field', null, "Type a dragon's name", h('input', { id: 'guess', type: 'text', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', maxlength: 24, value: S.typed, oninput: (e) => change({ typed: e.target.value, oops: '' }) })),
             h('button.btn.gold', { type: 'submit' }, 'Guess'), h('button.btn.white', { onclick: () => { change({ told: true, oops: '' }); Site.focus('again'); } }, 'Tell me the answer')),

@@ -330,3 +330,11 @@ const DRAGONS = [{"n":"Clay","t":"MudWing","g":"male","r":"protagonist","y":"No"
 {"n":"Corella","t":"?","g":"?","r":"minor","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"?","c":"?"},
 {"n":"Freedom","t":"?","g":"female","r":"supporting","y":"No","p":"Leafspeak","b":15,"a":"Arc 3","k":15,"s":"?","c":"?"},
 {"n":"Scorpionfish","t":"?","g":"female","r":"minor","y":"No","p":"None","b":16,"a":"Arc 4","k":16,"s":"?","c":"?"}];
+
+// What a fan knows about a dragon after finishing this book. Later surprises are left out, and a death only shows once it has happened.
+const LATER = { t: 'tribe', y: 'royal', p: 'powers', s: 'status' };
+const knownThen = (d, read) => (k) => { const later = d.l && d.l[LATER[k]]; return later && read < later[0] ? later[1] : d[k]; };
+// The dragons a fan can see. SilkWings, HiveWings and LeafWings have k of 11 or more, so they stay out until book 11 is finished.
+const dragonsSeen = (read, extra) => read < 1 ? [] : DRAGONS.filter((d) => d.k <= read && (extra || !d.x));
+// Remembers that this fan has read Darkstalker, Dragonslayer and the Winglets too.
+const EXTRA_BOOKS = 'talons-united-extra-books';
