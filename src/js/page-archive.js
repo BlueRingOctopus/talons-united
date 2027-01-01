@@ -93,8 +93,8 @@
     if (SHELF_ALSO[S.look] && list.length) {
       const also = SHELF_ALSO[S.look].filter(([k, name]) => Links.get(k, name)).map(([k, name]) => entry(Links.get(k, name).x, k, true)), named = list.filter((x) => !x.unnamed), rest = list.filter((x) => x.unnamed);
       return [h('p.lead', null, S.look === 'scrolls' ? 'Dragons write on scrolls. These are the ones that fans have found in the books.' : 'The maps at the front of the books, and the maps that are part of the story.'),
-        h('p', null, h('strong', null, list.length + (S.look === 'scrolls' ? ' scrolls so far. ' : ' maps so far. ')), 'More show up as you read more books.'),
-        named.length > 0 && section(S.look === 'scrolls' ? 'Scrolls with a name' : 'All the maps', grid(named.map((x) => entry(x, kind)))),
+        h('p', null, h('strong', null, list.length + (S.look === 'scrolls' ? ' scroll' : ' map') + (list.length === 1 ? '' : 's') + ' so far. '), 'More show up as you read more books.'),
+        [['Main books', (x) => !x.extra], ['Extra books', (x) => x.extra]].map(([from, here]) => { const some = named.filter(here); return some.length > 0 && section(from, grid(some.map((x) => entry(x, kind)))); }),
         rest.length > 0 && section('Scrolls without a name', h('p', null, 'The books tell us about these, but not what they are called.'), grid(rest.map((x) => entry(x, kind)))),
         also.length > 0 && section('See these too', grid(also))];
     }

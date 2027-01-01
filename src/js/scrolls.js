@@ -1,9 +1,9 @@
 // The scrolls and the maps in the archive. Each title is the real one from the books. Everything else is in our own words.
-//   from: the first book it is in. extra: the letter of the extra book it is in. after: it also waits until the fan has finished this book.
+//   from: the first book it is in. extra: the letter of the extra book it is in. after: it also waits until the fan has finished this book. Scrolls in the Guide wait for book 15, because the Guide tells what happens up to then.
 //   by and byFrom: who wrote or made it, and when a fan finds that out. unnamed: the books never say what it is called, so the name is ours.
 //   also: more lines, each [read, words]. Only add a scroll or a map that is really in the books.
 const SCROLLS = [
-  { name: 'A NightWing Guide to the Dragons of Pyrrhia', as: ['NightWing Guide to the Dragons of Pyrrhia'], from: 1, words: 'A guide to all the tribes. You can read it yourself at the front of the books.', also: [[6, 'Starflight fixed the parts that were wrong, so there is a new version from this book on.'], ['d', 'This book has a much older version of it.'], ['g', 'Queen Snowfall is working on an IceWing version.']] },
+  { name: 'A NightWing Guide to the Dragons of Pyrrhia', as: ['NightWing Guide to the Dragons of Pyrrhia'], from: 1, words: 'A guide to all the tribes. You can read it yourself at the front of the books.', also: [[6, 'Starflight fixed the parts that were wrong, so there is a new version from this book on.'], ['d', 'This book has a much older version of it.']] },
   { name: 'Tales of the NightWings', from: 1, words: 'Stories about how great the NightWings are. Starflight reads it when he is worried.', also: [['g', 'One of its stories is in this book.']] },
   { name: 'The Sluglike Qualities of MudWings', as: ['The Sluglike Qualities of the MudWings'], from: 1, by: 'Wisemind, a NightWing', byFrom: 'g', words: 'A very rude scroll about MudWings. Clay says he wanted to burn it.', also: [['g', 'A MudWing student called Sepia wrote her own notes all over the library’s copy, to say what it got wrong.']] },
   { name: 'The Missing Princess', from: 2, by: 'Queen Coral', words: 'An adventure about a lost SeaWing princess. Queen Coral got the idea when Tsunami’s egg went missing.', also: [[2, 'It has harp-playing dolphins, and lobsters covered in jewels.']] },
@@ -22,21 +22,21 @@ const SCROLLS = [
   { name: 'Goodnight, Moons', from: 0, extra: 'd', words: 'One of Darkstalker’s scrolls. The title is a joke about a real bedtime book.' },
   { name: 'Ten Little Scavengers (Recipes Included!)', as: ['Ten Little Scavengers'], from: 0, extra: 'd', words: 'One of Darkstalker’s scrolls. The title tells you what some dragons think scavengers are for.' },
 
-  { name: 'The Legend of the Scorching', from: 0, extra: 'g', words: 'The old dragon story of how the Scorching happened.' },
-  { name: 'A Few of the Many Noble Qualities of MudWings', from: 0, extra: 'g', by: 'Sepia', words: 'Sepia’s answer to the rude scroll about MudWings.' },
-  { name: 'The Mysterious Egg', from: 0, extra: 'g', by: 'Moccasin', words: 'A MudWing story.' },
-  { name: 'But Who Shall Wear the Crown?', from: 0, extra: 'g', by: 'Prince Sawgrass', words: 'A MudWing scroll by a prince.' },
-  { name: 'How the SeaWings Ended the Great War and Saved the World!', from: 0, extra: 'g', by: 'Queen Coral', words: 'Queen Coral’s own version of how the war ended.' },
-  { name: 'A Brief Summary of Some of the Greatest Scrolls of All Time', from: 0, extra: 'g', by: 'Queen Coral', words: 'A list of great scrolls, picked by Queen Coral.' },
-  { name: 'The Stupendous Story of a Snuggly Sloth', from: 0, extra: 'g', by: 'Kinkajou', words: 'Kinkajou’s story about a sloth.' },
-  { name: 'The Truth About NightWing Powers', from: 0, extra: 'g', by: 'Moonwatcher', words: 'Moon explains what NightWings can really do.' },
-  { name: 'Studying the Studiers: Interview with a NightWing', from: 0, extra: 'g', by: 'Deathbringer, who wrote it down', words: 'Questions and answers with a NightWing.' },
-  { name: 'Strange Time For a New Pet', from: 0, extra: 'g', by: 'Smolder', words: 'Smolder tells how he got a pet.' },
-  { name: 'The Animus Gifts of the IceWings', from: 0, extra: 'g', by: 'Queen Snowfall', words: 'The magic gifts that the IceWings were given.' },
-  { name: 'In the Village-of-the-Plentiful-Seals', from: 0, extra: 'g', by: 'Caribou', words: 'An IceWing scroll.' },
-  { name: 'Cliff’s SkyWing Anthem', from: 0, extra: 'g', by: 'Cliff', words: 'A song for the SkyWings, with the music.' },
-  { name: 'This is Why We Don’t Marry Psychopaths', from: 0, extra: 'g', by: 'Tailwind', words: 'A SkyWing scroll.' },
-  { name: 'The Legend of the Hive', from: 0, extra: 'g', after: 15, words: 'A HiveWing legend.' },
+  { name: 'The Legend of the Scorching', from: 0, extra: 'g', after: 15, words: 'The old dragon story of how the Scorching happened.' },
+  { name: 'A Few of the Many Noble Qualities of MudWings', from: 0, extra: 'g', after: 15, by: 'Sepia', words: 'Sepia’s answer to the rude scroll about MudWings.' },
+  { name: 'The Mysterious Egg', from: 0, extra: 'g', after: 15, by: 'Moccasin', words: 'A MudWing story.' },
+  { name: 'But Who Shall Wear the Crown?', from: 0, extra: 'g', after: 15, by: 'Prince Sawgrass', words: 'A MudWing scroll by a prince.' },
+  { name: 'How the SeaWings Ended the Great War and Saved the World!', from: 0, extra: 'g', after: 15, by: 'Queen Coral', words: 'Queen Coral’s own version of how the war ended.' },
+  { name: 'A Brief Summary of Some of the Greatest Scrolls of All Time', from: 0, extra: 'g', after: 15, by: 'Queen Coral', words: 'A list of great scrolls, picked by Queen Coral.' },
+  { name: 'The Stupendous Story of a Snuggly Sloth', from: 0, extra: 'g', after: 15, by: 'Kinkajou', words: 'Kinkajou’s story about a sloth.' },
+  { name: 'The Truth About NightWing Powers', from: 0, extra: 'g', after: 15, by: 'Moonwatcher', words: 'Moon explains what NightWings can really do.' },
+  { name: 'Studying the Studiers: Interview with a NightWing', from: 0, extra: 'g', after: 15, by: 'Deathbringer, who wrote it down', words: 'Questions and answers with a NightWing.' },
+  { name: 'Strange Time For a New Pet', from: 0, extra: 'g', after: 15, by: 'Smolder', words: 'Smolder tells how he got a pet.' },
+  { name: 'The Animus Gifts of the IceWings', from: 0, extra: 'g', after: 15, by: 'Queen Snowfall', words: 'The magic gifts that IceWing animus dragons made for their tribe.' },
+  { name: 'In the Village-of-the-Plentiful-Seals', from: 0, extra: 'g', after: 15, by: 'Caribou', words: 'An IceWing scroll.' },
+  { name: 'Cliff’s SkyWing Anthem', from: 0, extra: 'g', after: 15, by: 'Cliff', words: 'A song for the SkyWings, with the music.' },
+  { name: 'This is Why We Don’t Marry Psychopaths', from: 0, extra: 'g', after: 15, by: 'Tailwind', words: 'A SkyWing scroll.' },
+  { name: 'The Legend of the Hive', as: ['Legend of the Hive'], from: 0, extra: 'g', after: 15, words: 'A HiveWing legend.' },
 
   { name: 'Scroll about electric eels', unnamed: true, from: 2, words: 'We only know what it is about.' },
   { name: 'Scroll about how Queen Coral chose Gill', unnamed: true, from: 2, words: 'The story of how Queen Coral picked her husband.' },
@@ -46,7 +46,7 @@ const SCROLLS = [
   { name: 'Scroll about a SeaWing gardener', unnamed: true, from: 9, words: 'A gardener finds out about a secret MudWing attack, and stops it before the hidden palaces are found.' },
   { name: 'The old RainWing scroll', unnamed: true, from: 10, words: 'A very old scroll in the library in Possibility.' },
   { name: 'Scroll about Clearsight', unnamed: true, from: 10, by: 'Listener', byFrom: 'd', words: 'Written a long time ago by a dragon who knew her.' },
-  { name: 'Letters in the Guide', unnamed: true, from: 0, extra: 'g', words: 'Lots of dragons wrote letters to Starflight to help him make the Guide, like Coral, Turtle, Moon, Sunny and Queen Ruby.', also: [['g', 'There are old letters too, like the ones between Albatross and Queen Lagoon.']] },
+  { name: 'Letters in the Guide', unnamed: true, from: 0, extra: 'g', after: 15, words: 'Lots of dragons wrote letters to Starflight to help him make the Guide, like Coral, Turtle, Moon, Sunny and Queen Ruby.', also: [['g', 'There are old letters too, like the ones between Albatross and Queen Lagoon.']] },
 ];
 const MAPS = [
   { name: 'The map of Pyrrhia', from: 0, by: 'Mike Schley, from drawings by Tui T. Sutherland', words: 'The map at the front of the books. It shows each tribe’s kingdom, and the whole land is shaped like a dragon.', also: [[6, 'The map changed a little for the second set of books.'], ['g', 'This book has a map of Pyrrhia too.']] },

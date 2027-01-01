@@ -82,3 +82,8 @@ test('scrolls and maps lead to real pages, and the later tribes wait', () => {
   assert.ok(!has(10, 'dswg', 'map', 'The map of Pantala') && has(11, '', 'map', 'The map of Pantala'));
   assert.ok(!has(14, 'g', 'scroll', 'The Legend of the Hive') && has(15, 'g', 'scroll', 'The Legend of the Hive') && !has(16, '', 'scroll', 'The Legend of the Hive'));
 });
+test('scrolls from the Guide wait until the fan has read as far as the Guide goes', () => {
+  for (const x of [...A.SCROLLS, ...A.MAPS]) if (x.extra === 'g') assert.equal(x.after, 15, x.name);
+  const told = asFan(0, 'dswg').all().list.filter((e) => e.kind === 'scroll' || e.kind === 'map').map((e) => e.name + ' ' + A.Links.maker(e.x) + ' ' + e.lines.map((l) => l[1]).join(' ')).join(' ');
+  assert.doesNotMatch(told, /Snowfall|Ruby|Great War|Moon\b|Kinkajou|Deathbringer|Coral/);
+});
