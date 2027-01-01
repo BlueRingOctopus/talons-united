@@ -127,3 +127,8 @@ test('a rainbow picture has many colors, and the same outline as a plain one',()
   const base={tribe:'sky',pose:'stand',age:'grown',...TRIBES.sky},f={w:200,h:140},a=ENGINE.drawDragon({...base,body:'rainbow'},f),b=ENGINE.drawDragon(base,f),hues=new Set();
   for(let i=0;i<a.data.length;i+=4){assert(Math.abs(a.data[i+3]-b.data[i+3])<2);const[r,g,l]=a.data.subarray(i,i+3);if(a.data[i+3]>250&&Math.max(r,g,l)-Math.min(r,g,l)>70)hues.add(r>g?(g>l?'warm':'pink'):g>l?'green':'blue')}
   assert(hues.size>=4,[...hues].join())});
+test('the Rainbow button is there for every part, and a rainbow pattern gives each star or dot one color',()=>{
+  const m=open({});m.step(3);m.press('tab','Colors');for(const k of['body','pat','wing','wingPat','eye']){m.press('slot',k);assert(/data-act="color" data-val="rainbow"/.test(m.body.innerHTML),k)}
+  const f={w:520,h:340},base={tribe:'night',pose:'stand',age:'grown',...TRIBES.night,wingPattern:'stars',wing:'#201a3a'},kinds=s=>{const d=ENGINE.drawDragon({...base,...s},f).data,n={};
+    for(let y=0;y<170;y++)for(let x=0;x<230;x++){const i=(y*f.w+x)*4,[r,g,b]=d.subarray(i,i+3),hi=Math.max(r,g,b),lo=Math.min(r,g,b);if(d[i+3]<250||hi<150||hi-lo<70)continue;const k=hi===r?(g>b+50?'yellow':b>g+40?'pink':'red'):hi===g?'green':'blue';n[k]=(n[k]||0)+1}return Object.keys(n).length};
+  assert(kinds({wingPat:'rainbow'})>=4,'stars next to each other have different colors');assert(kinds({wingPat:'#ffffff'})<=1)});

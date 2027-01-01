@@ -310,7 +310,11 @@ function bounds(s,g){const p=[];const B=g.B;for(let i=0;i<B.n;i+=6)p.push([B.X[i
   else for(const w of[g.near,g.far])p.push(...w.tips,w.w,add(w.w,[0,-30]));
   const at=(x,y)=>{if(x>30)x=30+(x-30)*g.A.snout;return add(g.HC,mul([x*c-y*d,x*d+y*c],g.HS))};for(const l of horns(s,g.A,at))for(const t of l)for(let i=0;i<t.n;i+=6)p.push([t.X[i],t.Y[i]-4]);if(s.ruff&&s.ruff!=='none')for(const q of s.ruff==='frill'?[[-60,-86],[-98,-10],[-36,50]]:[[-66,-20]])p.push(at(...q));
   const x=p.map(q=>q[0]),y=p.map(q=>q[1]);return[Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]}
-function palette(s){const c={body:hx(s.body),light:hx(s.belly),memb:hx(s.wing),pat:hx(s.pat),wpat:hx(s.wingPat),horn:hx(s.horn),eye:hx(s.eye),glow:hx(s.glow||'#c9ff8a'),pat2:hx(s.pat2||s.wingPat),leg:hx(s.legC||s.wing),bone:s.boneC?hx(s.boneC):null,gill:s.gillC?hx(s.gillC):null};
+// in a rainbow pattern every star, dot, stripe or section gets one color of its own, picked by its number
+const HUES=RAINBOW.map(hx),each=(k,on,add=0)=>on?i=>HUES[mod(Math.floor(i)+add,7)]:()=>k,tile=(i,j)=>i*2+j*3;
+function patch(x,y,n){const k=95,a=(x+9*n)/k,e=(y-9*n)/k,i0=Math.floor(a),j0=Math.floor(e);let b=9,b2=9,w=0,w2=0;for(let i=i0-1;i<=i0+1;i++)for(let j=j0-1;j<=j0+1;j++){const l=Math.hypot(a-i-.15-.7*hash(i,j+4),e-j-.15-.7*hash(j,i+9));if(l<b){b2=b;w2=w;b=l;w=tile(i,j)}else if(l<b2){b2=l;w2=tile(i,j)}}
+  return mix(HUES[mod(w,7)],HUES[mod(w2,7)],ss(.05,0,b2-b)*.5)} // soft patches: the nearest middle decides the color
+function palette(s){const on=k=>!!s.bow&&s.bow.includes(k),c={bp:on('pat'),bq:on('wingPat'),b2:on(s.pat2?'pat2':'wingPat'),body:hx(s.body),light:hx(s.belly),memb:hx(s.wing),pat:hx(s.pat),wpat:hx(s.wingPat),horn:hx(s.horn),eye:hx(s.eye),glow:hx(s.glow||'#c9ff8a'),pat2:hx(s.pat2||s.wingPat),leg:hx(s.legC||s.wing),bone:s.boneC?hx(s.boneC):null,gill:s.gillC?hx(s.gillC):null};
   if(s.age==='elder'){const g=lum(c.body);c.body=mix(c.body,[g,g,g],.16)}
   const l=lum(c.body),b=c.body,g=lum(b);c.deep=[0,1,2].map(i=>clamp(lerp(g,b[i],1.5))*lerp(.40,.34,l)+[.035,.015,.05][i]);if(l>.62)c.deep=[0,1,2].map(i=>clamp(lerp(g,b[i],2.6))*.52);
   c.memb2=mix(scale(c.memb,.86),c.body,.18);for(const k of['wingIn','wingTip','wingEdge','wingLow','frill','backC','faceC','tailC'])c[k]=s[k]?hx(s[k]):null; // extra colors, only when picked
@@ -319,7 +323,7 @@ function palette(s){const c={body:hx(s.body),light:hx(s.belly),memb:hx(s.wing),p
 function drawDragon(s,fr){
   const ks=bowed(s);if(!ks.length)return drawOne(s,fr);
   // the first color is drawn whole. The others are drawn only where they show, and reuse what the first one worked out
-  const n=RAINBOW.length,sh={nz:{},cel:[],skin:[]},all=RAINBOW.map((_,i)=>drawOne({...s,...Object.fromEntries(ks.map(k=>[k,RAINBOW[(i+BOW[k])%n]]))},fr,{...sh,i,k:0,w:0})),o=all[0],{w,h}=o,out=new Uint8ClampedArray(w*h*4),f=o.hue,left=s.facing==='left';
+  const n=RAINBOW.length,sh={nz:{},cel:[],skin:[]},all=RAINBOW.map((_,i)=>drawOne({...s,bow:ks,...Object.fromEntries(ks.map(k=>[k,RAINBOW[(i+BOW[k])%n]]))},fr,{...sh,i,k:0,w:0})),o=all[0],{w,h}=o,out=new Uint8ClampedArray(w*h*4),f=o.hue,left=s.facing==='left';
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const j=(y*w+x)*4;if(!o.data[j+3])continue;const v=f(left?w-1-x:x,y),a=v|0,t=v-a,p=all[a%n].data,q=all[(a+1)%n].data;
     for(let c=0;c<3;c++)out[j+c]=p[j+c]+(q[j+c]-p[j+c])*t;out[j+3]=o.data[j+3]}
   delete o.hue;return{...o,data:out}}
@@ -376,7 +380,7 @@ function drawOne(s,fr,sh){
       const ends=(bf?[[1,.3],[1,.02],[.93,-.3],[.8,-.55],[.55,-.72],[.32,-.56]]:[[.98,.22],[1,-.02],[.86,-.32],[.62,-.46],[.36,-.42]]).map(p=>q(...p)),Vn=ends.map((e,i)=>quad(q(.03,0),e,(14-6*i)*(f?1:-1)*K)),lead=o.slice(8,o.length*(bf?.36:.42)|0),cross=[];
       for(let i=0;i+1<Vn.length;i++)for(const t of bf?[.5,.74]:[.34,.5,.66,.82])cross.push(quad(Vn[i][t*39|0],Vn[i+1][(t+(i%2?.05:-.04))*39|0],5,10));
       const gaps=torn?(n?[]:bf?[[.70,-.14,16]]:[[.62,-.12,11]]).map(([t,v,z])=>tatter(q(t+.05*(R()-.5),v),z*K*1.5,R)):[];
-      membrane(C,torn?holed(o,gaps):o,bf?[...Vn,...cross.filter((_,i)=>i%2),lead]:[lead],wk<1?dye(pal,'wingLow'):pal,a,{amb:.47,seed:4+n,billow:bf?5:4,fold:bf?.35:.15,alpha:bf?1:.84,paint:bf?(f=>(b,d)=>f(tint(b,d),d))(butterflyPaint(c,K,edgeDots(o,a,L,K))):coat(clearPaint(c,C,o,Vn,cross))});
+      membrane(C,torn?holed(o,gaps):o,bf?[...Vn,...cross.filter((_,i)=>i%2),lead]:[lead],wk<1?dye(pal,'wingLow'):pal,a,{amb:.47,seed:4+n,billow:bf?5:4,fold:bf?.35:.15,alpha:bf?1:.84,paint:bf?(f=>(b,d)=>f(tint(b,d),d))(butterflyPaint(c,K,edgeDots(o,a,L,K),Vn)):coat(clearPaint(c,C,o,Vn,cross))});
       if(s.goldWings){const G=rng(70+n*5+(f?30:0)),g=[];for(let i=0;i<(bf?55:34);i++)g.push([q(.22+.70*G(),-.48+(bf?.84:.70)*G()),(2.4+2.4*G())*Math.min(1,.4+.6*ws)]);speckles(C,g)}
       T.push(lin([a,mixp(a,lead[20],.5),...every(lead.slice(20),8)],[[0,22],[.1,13],[.25,7.5],[.55,4.6],[1,1.5]],8,{m:c.bone?9:1,k:[34,12,3],z:[0,4],cell:4.4}));if(bf)for(const v of Vn)T.push(lin(every(v,6),[[0,7],[.15,3],[1,.6]],8,{m:c.bone?10:3,k:[14,3,1],z:[0,4]}))});return T};
   const bud=budding(s)&&s.wingState!=='none'?buds(s,g_):null,curl=(l,pal,f)=>l.flatMap(({lead,roll,poly,folds,o,z},n)=>{membrane(C,poly,folds,pal,o,{amb:.45,lead:[lead],seed:11+n,billow:6,fold:.5,paint:(b,d)=>mix(mix(tint(b,d),c.pat,(c.wingTip?0:.55)*ss(.55,.98,d.rad)),c.wingEdge||c.wpat,c.wingEdge?.95*d.free*ss(9*z,5*z,d.de):.8*Math.exp(-d.de/(3.2*z)))});
@@ -453,7 +457,7 @@ function drawOne(s,fr,sh){
   const n=w*h,out=new Uint8ClampedArray(n*4);for(let i=0;i<n;i++){const a=C.a[i];if(a<.002)continue;out[i*4]=C.rgb[i*3]/a*255;out[i*4+1]=C.rgb[i*3+1]/a*255;out[i*4+2]=C.rgb[i*3+2]/a*255;out[i*4+3]=a*255}
   // facing left is the same picture turned round, which shows the dragon's left side
   const back=s.facing==='left',fx=x=>back?w-x:x;if(back){const px=new Uint32Array(out.buffer);for(let y=0;y<h;y++)px.subarray(y*w,y*w+w).reverse()}
-  return{w,h,data:out,...(hue&&{hue}),ground:!!P.ground,feet:feet.filter(p=>p[1]>Math.max(...feet.map(q=>q[1]))-45).map(p=>[fx((p[0]-x0)*S),(p[1]-y0)*S]),S,low:(bb[3]-y0)*S,mid:fx(((bb[0]+bb[2])/2-x0)*S),wide:(bb[2]-bb[0])*S}}
+  return{w,h,data:out,...(hue&&!sh.i&&{hue}),ground:!!P.ground,feet:feet.filter(p=>p[1]>Math.max(...feet.map(q=>q[1]))-45).map(p=>[fx((p[0]-x0)*S),(p[1]-y0)*S]),S,low:(bb[3]-y0)*S,mid:fx(((bb[0]+bb[2])/2-x0)*S),wide:(bb[2]-bb[0])*S}}
 
 // ---------- horns ----------
 function horns(s,A,g){const f=[],n=[],hl=A.horn,H=(p,r,l,m=2,z=12)=>{const o=s.horns==='crown'?(q=>mul(q,16))(unit(sub(p[2],p[0]))):s.horns==='feelers'?[0,0]:[-3,-8],q=p.map(v=>[p[0][0]+o[0]+(v[0]-p[0][0])*hl,p[0][1]+o[1]+(v[1]-p[0][1])*hl]);l.push(lin(q.map(v=>g(...v)),r.map(v=>Array.isArray(v)?[v[0],v[1]*lerp(.62,1,Math.min(1,hl))]:v*lerp(.62,1.06,Math.min(1.2,hl))),14,{m,k:[7,2],z:[z*.3,z]}))};
@@ -474,71 +478,71 @@ function horns(s,A,g){const f=[],n=[],hl=A.horn,H=(p,r,l,m=2,z=12)=>{const o=s.h
 const faceAt=(m,t,x,n)=>m===5?.36+.6*ss(-34,44,x+5*n):m===0?.36*ss(.80,.97,t+.012*n):0;
 // two strong colors can turn gray halfway between them: this keeps the middle of the fade bright
 const sat=c=>Math.max(...c)-Math.min(...c),fade=(a,b,t)=>{const o=mix(a,b,t),g=(o[0]+o[1]+o[2])/3,want=lerp(sat(a),sat(b),t),k=Math.min(1.7,Math.max(1,want/Math.max(.001,sat(o))));return o.map(v=>g+(v-g)*k)};
-function patternFn(s,c,loc){const P=c.pat,Q=c.wpat,p=s.pattern,big={small:.7,medium:1,large:1.4}[s.patSize]||1,calm=s.tribe==='rain'&&['stripes','bands','diamonds','zigzag'].includes(p);return(col,d)=>{const{u,v,t,b,m,n,n2,n9}=d;col=mix(col,c.deep,ss(.5,2.2,n)*.05);const back=m===0?ss(-.34,-.2,v):1;
+function patternFn(s,c,loc){const P=each(c.pat,c.bp),Q=each(c.wpat,c.bq,3),P2=each(c.pat2,c.b2,3),p=s.pattern,big={small:.7,medium:1,large:1.4}[s.patSize]||1,calm=s.tribe==='rain'&&['stripes','bands','diamonds','zigzag'].includes(p);return(col,d)=>{const{u,v,t,b,m,n,n2,n9}=d;col=mix(col,c.deep,ss(.5,2.2,n)*.05);const back=m===0?ss(-.34,-.2,v):1;
   if(c.backC)col=mix(col,c.backC,(m===0?ss(.18,.72,v):m===5?(q=>ss(-6,-16,q[1]-q[0]*.16)*ss(72,40,q[0]))(loc(d.x,d.y)):0)*.95);
   if(c.tailC&&m===0)col=mix(col,c.tailC,ss(.36,.10,t+.02*n)*.95);const fc=c.faceC?faceAt(m,t,m===5?loc(d.x,d.y)[0]:0,n):0;d.f=fc;if(fc)col=fade(col,c.faceC,fc);
   if(m===5&&s.plainHead)return col; // the fan left the pattern off the head
   // RainWings never have striped or zigzag heads or legs. Those parts get dots, and the pattern stays on the body
   switch(calm&&(m===5||m===1||d.leg)?'jewels':p){
-  case'patches':col=mix(col,P,ss(.05,1.25,n2/big**.4+.45*n)*.72*(1-fc));break;
-  case'stripes':{const f=Math.abs(mod(u/(40*big)+.05*n+.05*n9,1)-.5)*2,w=m===0?lerp(-.05,.52,ss(-.35,.9,v)):.34;col=mix(col,P,ss(w+.05,w-.05,f)*.94*back);break}
-  case'bands':{const f=Math.abs(mod(u/(76*big),1)-.5)*2;col=mix(col,P,ss(.56,.48,f)*.92*back);break}
-  case'spots':{const k=21*big,a=u/k,e=b/k+.5*mod(Math.floor(a),2),i=Math.floor(a),j=Math.floor(e),r=.22+.2*hash(i,j),dd=Math.hypot(a-i-.5-.16*(hash(j,i)-.5),e-j-.5)+.035*n9;col=mix(col,P,ss(r+.045,r-.045,dd)*.95*back);if(big>1)col=mix(col,Q,ss(r*.5+.04,r*.5-.04,dd)*back);break}
-  case'diamonds':if(m===0){const per=54*big,f=Math.abs(mod(u/per,1)-.5)*2,dd=(1-f)/.70+Math.abs(v-.40)/.46;col=mix(col,P,ss(1.02,.94,dd));col=mix(col,Q,ss(.72,.64,dd));col=mix(col,P,ss(.24,.16,dd));const zz=-.16+.13*(1-2*Math.abs(mod(u/27/big,1)-.5));col=mix(col,Q,ss(.085,.055,Math.abs(v-zz)));col=mix(col,P,ss(.06,.035,Math.abs(v-zz+.13)));col=mix(col,Q,ss(5.4,4.2,Math.hypot(f*per/2,(v-.6)*26)))}
-    else if(m===1){const q=mod(u/34/big+.34*Math.abs(v),1);col=mix(col,P,ss(.40,.44,q)*ss(.90,.86,q));col=mix(col,Q,ss(.53,.57,q)*ss(.77,.73,q))}
-    else if(m===5){const[lx,ly]=loc(d.x,d.y),q=mod((lx+.55*Math.abs(ly+4))/27,1),on=clamp(ss(30,22,lx)+ss(62,70,lx));col=mix(col,P,ss(.42,.47,q)*ss(.94,.89,q)*on);col=mix(col,Q,ss(.56,.61,q)*ss(.80,.75,q)*on)}break;
-  case'speckles':col=mix(col,P,ss(1-.26*big,1-.26*big+.03,d.id)*.92*back);break;
-  case'edges':col=mix(col,P,ss(.27,.18,d.e)*.97*back);col=mix(col,c.deep,ss(.085,.035,d.e)*.75*back);break; // a clear outline round every scale, on bigger scales (see cell below)
-  case'saddle':if(m===5){const[lx,ly]=loc(d.x,d.y);col=mix(col,P,ss(-6,-15,ly-lx*.16+2*n)*.9)}else if(m===0)col=mix(col,P,ss(.18,.5,v+.08*n)*.92);break;
-  case'fade':{const q=m===0?ss(.42*big,.02,t+.02*n):m===1?ss(.45,.9,t):0;col=mix(col,P,q*.95);break}
+  case'patches':col=mix(col,c.bp?patch(d.x,d.y,n):c.pat,ss(.05,1.25,n2/big**.4+.45*n)*.72*(1-fc));break;
+  case'stripes':{const f=Math.abs(mod(u/(40*big)+.05*n+.05*n9,1)-.5)*2,w=m===0?lerp(-.05,.52,ss(-.35,.9,v)):.34;col=mix(col,P(u/(40*big)+.05*n+.05*n9),ss(w+.05,w-.05,f)*.94*back);break}
+  case'bands':{const f=Math.abs(mod(u/(76*big),1)-.5)*2;col=mix(col,P(u/(76*big)),ss(.56,.48,f)*.92*back);break}
+  case'spots':{const k=21*big,a=u/k,e=b/k+.5*mod(Math.floor(a),2),i=Math.floor(a),j=Math.floor(e),r=.22+.2*hash(i,j),dd=Math.hypot(a-i-.5-.16*(hash(j,i)-.5),e-j-.5)+.035*n9;col=mix(col,P(tile(i,j)),ss(r+.045,r-.045,dd)*.95*back);if(big>1)col=mix(col,Q(tile(i,j)),ss(r*.5+.04,r*.5-.04,dd)*back);break}
+  case'diamonds':if(m===0){const per=54*big,f=Math.abs(mod(u/per,1)-.5)*2,dd=(1-f)/.70+Math.abs(v-.40)/.46,o=u/per,z=u/27/big;col=mix(col,P(o),ss(1.02,.94,dd));col=mix(col,Q(o),ss(.72,.64,dd));col=mix(col,P(o),ss(.24,.16,dd));const zz=-.16+.13*(1-2*Math.abs(mod(u/27/big,1)-.5));col=mix(col,Q(z),ss(.085,.055,Math.abs(v-zz)));col=mix(col,P(z),ss(.06,.035,Math.abs(v-zz+.13)));col=mix(col,Q(o+.5),ss(5.4,4.2,Math.hypot(f*per/2,(v-.6)*26)))}
+    else if(m===1){const o=u/34/big+.34*Math.abs(v),q=mod(o,1);col=mix(col,P(o),ss(.40,.44,q)*ss(.90,.86,q));col=mix(col,Q(o),ss(.53,.57,q)*ss(.77,.73,q))}
+    else if(m===5){const[lx,ly]=loc(d.x,d.y),o=(lx+.55*Math.abs(ly+4))/27,q=mod(o,1),on=clamp(ss(30,22,lx)+ss(62,70,lx));col=mix(col,P(o),ss(.42,.47,q)*ss(.94,.89,q)*on);col=mix(col,Q(o),ss(.56,.61,q)*ss(.80,.75,q)*on)}break;
+  case'speckles':col=mix(col,P(d.id*997),ss(1-.26*big,1-.26*big+.03,d.id)*.92*back);break;
+  case'edges':col=mix(col,P(d.id*997),ss(.27,.18,d.e)*.97*back);col=mix(col,c.deep,ss(.085,.035,d.e)*.75*back);break; // a clear outline round every scale, on bigger scales (see cell below)
+  case'saddle':if(m===5){const[lx,ly]=loc(d.x,d.y);col=mix(col,P(lx/26),ss(-6,-15,ly-lx*.16+2*n)*.9)}else if(m===0)col=mix(col,P(u/(44*big)),ss(.18,.5,v+.08*n)*.92);break;
+  case'fade':{const q=m===0?ss(.42*big,.02,t+.02*n):m===1?ss(.45,.9,t):0;col=mix(col,c.pat,q*.95);break}
   case'splotch':case'bigsplotch':{const B=p==='bigsplotch',k=(B?88:33)*big,aa=B?.011:.025,a=d.x/k,e=d.y/k,i0=Math.floor(a),j0=Math.floor(e);for(let i=i0-1;i<=i0+1;i++)for(let j=j0-1;j<=j0+1;j++){const h=hash(i,j);if(h<(B?.12:.2))continue;const h2=hash(j+7,i),h3=hash(i+31,j-5),x=a-i-.2-.6*h2,y=e-j-.2-.6*h3,q=Math.atan2(y,x),R=B?.25+.15*h:.15+.17*h,f=R*(1+.20*Math.sin(2*q+h2*6.3)+.11*Math.sin(3*q+h3*6.3)+.09*Math.sin(5*q+h*40)+.06*Math.sin(8*q+h2*30));
-    let o=ss(f+aa,f-aa,Math.hypot(x,y));for(let w=0;w<(B?2:3);w++){const g=h*20+w*2.2+h2,l=R*((B?1.38:1.55)+(B?.2:.5)*hash(i+w,j)),z=.030+.035*hash(j,i+w);o=Math.max(o,ss(z+aa*.8,z-aa*.8,Math.hypot(x-Math.cos(g)*l,y-Math.sin(g)*l)))}if(o)col=mix(col,h3>.55?c.pat2:P,o*.95*back)}break}
+    let o=ss(f+aa,f-aa,Math.hypot(x,y));for(let w=0;w<(B?2:3);w++){const g=h*20+w*2.2+h2,l=R*((B?1.38:1.55)+(B?.2:.5)*hash(i+w,j)),z=.030+.035*hash(j,i+w);o=Math.max(o,ss(z+aa*.8,z-aa*.8,Math.hypot(x-Math.cos(g)*l,y-Math.sin(g)*l)))}if(o)col=mix(col,h3>.55?P2(tile(i,j)):P(tile(i,j)),o*.95*back)}break}
   case'dots':{ // big dots down the spine in two colors, a row of small ones under them, and little ones down the legs
-    if(m===0){const k=46*big,a=u/k,i=Math.floor(a),x=(a-i-.5)*k,y=(v-.60)*Math.max(d.r,7),R=Math.min(13.5*big,d.r*.36),e=Math.hypot(x,y),C1=i&1?c.pat2:P;col=mix(col,C1,ss(R+.9,R-.9,e)*.97);col=mix(col,mix(C1,WHITE,.45),ss(R*.45+.8,R*.45-.8,e)*.9);
-      const a2=a+.5,i2=Math.floor(a2),R2=R*.42,e2=Math.hypot((a2-i2-.5)*k,(v-.14)*Math.max(d.r,7));col=mix(col,i2&1?P:c.pat2,ss(R2+.8,R2-.8,e2)*.95)}
-    else if(d.leg){const k=27*big,a=u/k,i=Math.floor(a),R=Math.min(5.6*big,d.r*.3);col=mix(col,i&1?c.pat2:P,ss(R+.8,R-.8,Math.hypot((a-i-.5)*k,(v-.15)*d.r))*.95)}
-    else if(m===5){const[lx,ly]=loc(d.x,d.y),k=21,a=(lx+34)/k,i=Math.floor(a),y=ly+22-lx*.13,R=4.6*Math.min(1.15,big);if(lx<74)col=mix(col,i&1?c.pat2:P,ss(R+.7,R-.7,Math.hypot((a-i-.5)*k,y))*.96)}break}
+    if(m===0){const k=46*big,a=u/k,i=Math.floor(a),x=(a-i-.5)*k,y=(v-.60)*Math.max(d.r,7),R=Math.min(13.5*big,d.r*.36),e=Math.hypot(x,y),C1=i&1?P2(i):P(i);col=mix(col,C1,ss(R+.9,R-.9,e)*.97);col=mix(col,mix(C1,WHITE,.45),ss(R*.45+.8,R*.45-.8,e)*.9);
+      const a2=a+.5,i2=Math.floor(a2),R2=R*.42,e2=Math.hypot((a2-i2-.5)*k,(v-.14)*Math.max(d.r,7));col=mix(col,i2&1?P(i2+4):P2(i2+4),ss(R2+.8,R2-.8,e2)*.95)}
+    else if(d.leg){const k=27*big,a=u/k,i=Math.floor(a),R=Math.min(5.6*big,d.r*.3);col=mix(col,i&1?P2(i):P(i),ss(R+.8,R-.8,Math.hypot((a-i-.5)*k,(v-.15)*d.r))*.95)}
+    else if(m===5){const[lx,ly]=loc(d.x,d.y),k=21,a=(lx+34)/k,i=Math.floor(a),y=ly+22-lx*.13,R=4.6*Math.min(1.15,big);if(lx<74)col=mix(col,i&1?P2(i):P(i),ss(R+.7,R-.7,Math.hypot((a-i-.5)*k,y))*.96)}break}
   case'jewels':{ // RainWings: ringed dots with beads round them down the spine, a looping line and beads under them, and the same idea on legs and head
-    const P2=c.pat2,LT=mix(P,WHITE,.55),dot=(x,y,R,C,a=.97)=>{const l=Math.hypot(x,y);if(l<R+1)col=mix(col,C,ss(R+.7,R-.7,l)*a)},
+    const LT=i=>mix(P(i),WHITE,.55),dot=(x,y,R,C,a=.97)=>{const l=Math.hypot(x,y);if(l<R+1)col=mix(col,C,ss(R+.7,R-.7,l)*a)},
       gem=(x,y,R,A,B,n)=>{const l=Math.hypot(x,y);if(l>R*1.75+1)return;dot(x,y,R,A);col=mix(col,B,ss(R*.80+.5,R*.80-.5,l)*ss(R*.48-.5,R*.48+.5,l)*.97);dot(x,y,R*.27,mix(A,WHITE,.5));
         if(n){const q=Math.atan2(y,x)/(2*Math.PI)*n,f=(mod(q,1)-.5)*2*Math.PI/n,rr=R*1.45;dot(l*Math.cos(f)-rr,l*Math.sin(f),Math.max(.8,R*.17),B)}};
-    if(m===0){const k=50*big,a=u/k,i=Math.floor(a),x=(a-i-.5)*k,r=Math.max(d.r,6),R=Math.min(12.5*big,r*.27),A=i&1?P2:P,B=i&1?P:P2,a2=a+.5,i2=Math.floor(a2),x2=(a2-i2-.5)*k,w=Math.max(.9,r*.028);
+    if(m===0){const k=50*big,a=u/k,i=Math.floor(a),x=(a-i-.5)*k,r=Math.max(d.r,6),R=Math.min(12.5*big,r*.27),A=i&1?P2(i):P(i),B=i&1?P(i):P2(i),a2=a+.5,i2=Math.floor(a2),x2=(a2-i2-.5)*k,w=Math.max(.9,r*.028);
       gem(x,(v-.57)*r,R,A,B,12);
-      dot(x2,(v-.80)*r,R*.34,LT);dot(x2,(v-.57)*r,R*.26,i2&1?P:P2);dot(x2,(v-.38)*r,R*.40,LT);
-      const lo=.25-.17*Math.sqrt(Math.abs(Math.cos(Math.PI*(a-i-.5)))),e=(v-lo)*r,g=(v-lo+.085)*r;col=mix(col,P,ss(w+.6,w-.5,Math.abs(e))*.96);col=mix(col,P2,ss(w*.6+.5,w*.6-.4,Math.abs(g))*.96);
-      dot(x2,(v-.10)*r,R*.36,i2&1?P2:P);dot(x2,(v+.045)*r,R*.22,LT);
-      const k3=k/6,a3=u/k3,i3=Math.floor(a3);dot((a3-i3-.5)*k3,(v+.155)*r,Math.min(2.1*big,r*.045),i3&1?P:P2)}
-    else if(d.leg){const k=27*big,a=u/k,i=Math.floor(a),r=d.r,R=Math.min(5.4*big,r*.27),x=(a-i-.5)*k,a2=a+.5,i2=Math.floor(a2),x2=(a2-i2-.5)*k;gem(x,(v-.22)*r,R,i&1?P2:P,i&1?P:P2,9);dot(x2,(v-.50)*r,R*.36,LT);dot(x2,(v-.10)*r,R*.34,i2&1?P:P2);dot(x2,(v+.28)*r,R*.44,LT);dot(x,(v+.52)*r,R*.34,i&1?P:P2)}
+      dot(x2,(v-.80)*r,R*.34,LT(i2));dot(x2,(v-.57)*r,R*.26,i2&1?P(i2+1):P2(i2+1));dot(x2,(v-.38)*r,R*.40,LT(i2+2));
+      const lo=.25-.17*Math.sqrt(Math.abs(Math.cos(Math.PI*(a-i-.5)))),e=(v-lo)*r,g=(v-lo+.085)*r;col=mix(col,P(i+2),ss(w+.6,w-.5,Math.abs(e))*.96);col=mix(col,P2(i+2),ss(w*.6+.5,w*.6-.4,Math.abs(g))*.96);
+      dot(x2,(v-.10)*r,R*.36,i2&1?P2(i2):P(i2));dot(x2,(v+.045)*r,R*.22,LT(i2+5));
+      const k3=k/6,a3=u/k3,i3=Math.floor(a3);dot((a3-i3-.5)*k3,(v+.155)*r,Math.min(2.1*big,r*.045),i3&1?P(i3):P2(i3))}
+    else if(d.leg){const k=27*big,a=u/k,i=Math.floor(a),r=d.r,R=Math.min(5.4*big,r*.27),x=(a-i-.5)*k,a2=a+.5,i2=Math.floor(a2),x2=(a2-i2-.5)*k;gem(x,(v-.22)*r,R,i&1?P2(i):P(i),i&1?P(i):P2(i),9);dot(x2,(v-.50)*r,R*.36,LT(i2));dot(x2,(v-.10)*r,R*.34,i2&1?P(i2+1):P2(i2+1));dot(x2,(v+.28)*r,R*.44,LT(i2+3));dot(x,(v+.52)*r,R*.34,i&1?P(i+4):P2(i+4))}
     else if(m===5){const[lx,ly]=loc(d.x,d.y),B=Math.min(1.1,big),G=(x,y,R,A,C,n)=>gem(lx-x,ly-y,R*B,A,C,n),T=(x,y,R,C)=>dot(lx-x,ly-y,R*B,C);
-      G(-20,-10,5.4,P,P2,10);G(2,-15,4.6,P2,P,10);
-      T(-9,-22,1.7,LT);T(-8,-3,1.9,LT);T(8,1,1.6,P);T(13,9,1.9,P2);T(8,20,1.6,LT);T(-20,5,2,P);T(21,-19,1.8,LT);T(-20,18,1.7,LT);
-      for(let j=0;j<8;j++){const q=2.5+j*.56;T(41+21*Math.cos(q),-9+15*Math.sin(q),1.5,j&1?P:P2)}
-      for(let j=0;j<6;j++){const q=j/5;T(64+34*q,-15+6*q,2.3-.9*q,j&1?P2:P);if(j<5)T(67+32*q,-8+4.5*q,1.2-.3*q,LT)}}break}
+      G(-20,-10,5.4,P(0),P2(0),10);G(2,-15,4.6,P2(2),P(2),10);
+      T(-9,-22,1.7,LT(2));T(-8,-3,1.9,LT(4));T(8,1,1.6,P(6));T(13,9,1.9,P2(8));T(8,20,1.6,LT(10));T(-20,5,2,P(12));T(21,-19,1.8,LT(14));T(-20,18,1.7,LT(16));
+      for(let j=0;j<8;j++){const q=2.5+j*.56;T(41+21*Math.cos(q),-9+15*Math.sin(q),1.5,j&1?P(j):P2(j))}
+      for(let j=0;j<6;j++){const q=j/5;T(64+34*q,-15+6*q,2.3-.9*q,j&1?P2(j):P(j));if(j<5)T(67+32*q,-8+4.5*q,1.2-.3*q,LT(j+3))}}break}
   case'rings':{ // round rings with a dot in the middle, all over
-    const k=44*big,a=d.x/k,e=d.y/k+.5*mod(Math.floor(a),2),i=Math.floor(a),j=Math.floor(e),h=hash(i,j),R=k*(.25+.09*h),l=Math.hypot(a-i-.5-.14*(hash(j,i)-.5),e-j-.5)*k,C1=h>.5?P:c.pat2,C2=h>.5?c.pat2:P;col=mix(col,C1,ss(R+.9,R-.9,l)*.96*back);col=mix(col,c.body,ss(R*.68+.8,R*.68-.8,l)*back);col=mix(col,C2,ss(R*.36+.8,R*.36-.8,l)*.96*back);break}
+    const k=44*big,a=d.x/k,e=d.y/k+.5*mod(Math.floor(a),2),i=Math.floor(a),j=Math.floor(e),h=hash(i,j),R=k*(.25+.09*h),l=Math.hypot(a-i-.5-.14*(hash(j,i)-.5),e-j-.5)*k,C1=h>.5?P(tile(i,j)):P2(tile(i,j)),C2=h>.5?P2(tile(i,j)):P(tile(i,j));col=mix(col,C1,ss(R+.9,R-.9,l)*.96*back);col=mix(col,c.body,ss(R*.68+.8,R*.68-.8,l)*back);col=mix(col,C2,ss(R*.36+.8,R*.36-.8,l)*.96*back);break}
   case'zigzag':{ // two zigzag lines from nose to tail, and zigzags round the legs
-    const zz=(q,p)=>1-2*Math.abs(mod(q/p,1)-.5)*2;if(m===0){const p=38*big,z=zz(u,p)*.17;col=mix(col,P,ss(.125,.095,Math.abs(v-.52-z))*.96);col=mix(col,c.pat2,ss(.075,.048,Math.abs(v-.16-z))*.96)}
-    else if(m===1){const q=mod((u+7*zz(b,Math.max(d.r,6)*1.1))/(34*big),1);col=mix(col,P,ss(.30,.34,q)*ss(.58,.54,q)*.95);col=mix(col,c.pat2,ss(.70,.73,q)*ss(.86,.83,q)*.95)}
-    else if(m===5){const[lx,ly]=loc(d.x,d.y),y=ly+15-lx*.10,z=zz(lx,26)*5;col=mix(col,P,ss(4.4,3.4,Math.abs(y+4-z))*ss(80,72,lx)*.96);col=mix(col,c.pat2,ss(2.4,1.6,Math.abs(y-7-z))*ss(80,72,lx)*ss(-2,2,Math.abs(lx-41)-18)*.96)}break}
-  case'sections':if(d.leg)col=mix(col,c.leg,.97);else if(m===5){const[lx,ly]=loc(d.x,d.y),q=ly-lx*.16+1.5*n;col=mix(col,P,ss(-9,-11.5,q)*.97);col=mix(col,c.pat2,ss(-21,-23,q)*.97)}
-    else if(m===0){const w=v+.018*n;col=mix(col,P,ss(.26,.30,w)*.97);col=mix(col,c.pat2,ss(.72,.76,w)*.97)}else col=mix(col,P,.97);break;
+    const zz=(q,p)=>1-2*Math.abs(mod(q/p,1)-.5)*2;if(m===0){const p=38*big,z=zz(u,p)*.17;col=mix(col,P(u/p),ss(.125,.095,Math.abs(v-.52-z))*.96);col=mix(col,P2(u/p),ss(.075,.048,Math.abs(v-.16-z))*.96)}
+    else if(m===1){const o=(u+7*zz(b,Math.max(d.r,6)*1.1))/(34*big),q=mod(o,1);col=mix(col,P(o),ss(.30,.34,q)*ss(.58,.54,q)*.95);col=mix(col,P2(o),ss(.70,.73,q)*ss(.86,.83,q)*.95)}
+    else if(m===5){const[lx,ly]=loc(d.x,d.y),y=ly+15-lx*.10,z=zz(lx,26)*5;col=mix(col,P(lx/26),ss(4.4,3.4,Math.abs(y+4-z))*ss(80,72,lx)*.96);col=mix(col,P2(lx/26),ss(2.4,1.6,Math.abs(y-7-z))*ss(80,72,lx)*ss(-2,2,Math.abs(lx-41)-18)*.96)}break}
+  case'sections':if(d.leg)col=mix(col,c.leg,.97);else if(m===5){const[lx,ly]=loc(d.x,d.y),q=ly-lx*.16+1.5*n;col=mix(col,P(lx/30),ss(-9,-11.5,q)*.97);col=mix(col,P2(lx/30),ss(-21,-23,q)*.97)}
+    else if(m===0){const w=v+.018*n;col=mix(col,P(u/60),ss(.26,.30,w)*.97);col=mix(col,P2(u/60),ss(.72,.76,w)*.97)}else col=mix(col,P(u/60),.97);break;
   }return col}}
 // ---------- wing patterns ----------
-function wingPaint(s,c,fing,ws){const Q=c.wpat,p=s.wingPattern;return(b,d)=>{const{rad:r,db,de,th}=d;
+function wingPaint(s,c,fing,ws){const Q=c.wpat,Qi=each(c.wpat,c.bq),Pi=each(c.pat,c.bp),p=s.wingPattern;return(b,d)=>{const{rad:r,db,de,th}=d;
   switch(p){
   case'fade':return mix(b,Q,ss(.35,1.05,r+.03*d.n28)*.85);
   case'edge':return mix(b,Q,ss(26,14,de+3*d.n28)*.92);
-  case'patches':return mix(b,Q,ss(.2,.95,d.n80+.4*d.n28)*.7);
-  case'stars':{let q=0;for(const k of[11,17]){const a=d.X/k,e=d.Y/k,i=Math.floor(a),j=Math.floor(e),h=hash(i+k,j);if(h>.62){const R=k*(.05+.11*hash(j,i+k)),x=(i+.25+.5*hash(i,j+3))*k,y=(j+.25+.5*hash(j,i+5))*k,l=Math.hypot(d.X-x,d.Y-y);q=Math.max(q,ss(R+.5,R-.4,l),.35*Math.exp(-l/2.4))}}return mix(b,Q,q*ss(5,9,de))}
-  case'bands':{const R=r-.0042*Math.min(db,34),w=(a,e)=>ss(a-.006,a+.006,R)*ss(e+.006,e-.006,R);b=mix(b,Q,w(.30,.40)*.95);b=mix(b,Q,w(.52,.56)*.95);b=mix(b,Q,ss(.70,.712,R)*.95);const k=Math.hypot((mod(th*15,1)-.5)*Math.max(r,.1)*2,(mod(r*11,1)-.5)*.62);return mix(b,c.pat,ss(.17,.13,k)*(R>.74&&db>5&&de>7?1:0))}
-  case'spots':{const k=30,a=d.X/k,e=d.Y/k+.5*mod(Math.floor(a),2),i=Math.floor(a),j=Math.floor(e),R=.2+.16*hash(i,j),l=Math.hypot(a-i-.5,e-j-.5)+.03*d.n28;return mix(b,Q,ss(R+.05,R-.05,l)*ss(4,9,de)*.92)}
-  case'veins':{let q=Math.exp(-db/2.6)*.45;let bi=-1,bd=1e9,bt=0,b2=1e9;for(let f=0;f<fing.length;f++){const g=fing[f];let m=1e9;for(let i=2;i<40;i+=3){const l=(g[i][0]-d.X)**2+(g[i][1]-d.Y)**2;if(l<m)m=l;if(l<bd){if(bi!==f)b2=bd;bd=l;bi=f;bt=i}}if(bi!==f&&m<b2)b2=m;}
-    if(bi>=0){const g=fing[bi],i=Math.min(38,bt),dx=g[i+1][0]-g[i-1][0],dy=g[i+1][1]-g[i-1][1],l=Math.hypot(dx,dy),al=i*Math.hypot(g[39][0]-g[0][0],g[39][1]-g[0][1])/39+((d.X-g[i][0])*dx+(d.Y-g[i][1])*dy)/l,sd=Math.abs((d.X-g[i][0])*dy-(d.Y-g[i][1])*dx)/l,f=Math.abs(mod((al-sd*1.05)/74+.5,1)-.5)*74*.69;q=Math.max(q,ss(1.9,.6,f)*ss(.86,.5,Math.sqrt(bd/b2))*ss(95,60,sd)*.62*ss(2,6,de)*ss(16,40,al))}return mix(b,Q,q)}
+  case'patches':return mix(b,c.bq?patch(d.X,d.Y,d.n28):Q,ss(.2,.95,d.n80+.4*d.n28)*.7);
+  case'stars':{let q=0,w=0;for(const k of[11,17]){const a=d.X/k,e=d.Y/k,i=Math.floor(a),j=Math.floor(e),h=hash(i+k,j);if(h>.62){const R=k*(.05+.11*hash(j,i+k)),x=(i+.25+.5*hash(i,j+3))*k,y=(j+.25+.5*hash(j,i+5))*k,l=Math.hypot(d.X-x,d.Y-y);const g=Math.max(ss(R+.5,R-.4,l),.35*Math.exp(-l/2.4));if(g>q){q=g;w=tile(i,j)+k}}}return mix(b,Qi(w),q*ss(5,9,de))}
+  case'bands':{const R=r-.0042*Math.min(db,34),w=(a,e)=>ss(a-.006,a+.006,R)*ss(e+.006,e-.006,R);b=mix(b,Qi(0),w(.30,.40)*.95);b=mix(b,Qi(2),w(.52,.56)*.95);b=mix(b,Qi(4),ss(.70,.712,R)*.95);const k=Math.hypot((mod(th*15,1)-.5)*Math.max(r,.1)*2,(mod(r*11,1)-.5)*.62);return mix(b,Pi(tile(Math.floor(th*15),Math.floor(r*11))),ss(.17,.13,k)*(R>.74&&db>5&&de>7?1:0))}
+  case'spots':{const k=30,a=d.X/k,e=d.Y/k+.5*mod(Math.floor(a),2),i=Math.floor(a),j=Math.floor(e),R=.2+.16*hash(i,j),l=Math.hypot(a-i-.5,e-j-.5)+.03*d.n28;return mix(b,Qi(tile(i,j)),ss(R+.05,R-.05,l)*ss(4,9,de)*.92)}
+  case'veins':{let q=Math.exp(-db/2.6)*.45,w=0;let bi=-1,bd=1e9,bt=0,b2=1e9;for(let f=0;f<fing.length;f++){const g=fing[f];let m=1e9;for(let i=2;i<40;i+=3){const l=(g[i][0]-d.X)**2+(g[i][1]-d.Y)**2;if(l<m)m=l;if(l<bd){if(bi!==f)b2=bd;bd=l;bi=f;bt=i}}if(bi!==f&&m<b2)b2=m;}
+    if(bi>=0){const g=fing[bi],i=Math.min(38,bt),dx=g[i+1][0]-g[i-1][0],dy=g[i+1][1]-g[i-1][1],l=Math.hypot(dx,dy),al=i*Math.hypot(g[39][0]-g[0][0],g[39][1]-g[0][1])/39+((d.X-g[i][0])*dx+(d.Y-g[i][1])*dy)/l,sd=Math.abs((d.X-g[i][0])*dy-(d.Y-g[i][1])*dx)/l,f=Math.abs(mod((al-sd*1.05)/74+.5,1)-.5)*74*.69;w=bi*3+Math.round((al-sd*1.05)/74);q=Math.max(q,ss(1.9,.6,f)*ss(.86,.5,Math.sqrt(bd/b2))*ss(95,60,sd)*.62*ss(2,6,de)*ss(16,40,al))}return mix(b,Qi(w),q)}
   }return b}}
-function butterflyPaint(c,K,dots){const e=mix(c.deep,c.pat,.18),Y=c.wpat,Q=c.pat;const eb=c.wingEdge||e;/* butterfly wings have the edge color all the way around */return(b,d)=>{const{db,de,rad}=d,q=de-.55*Math.min(db,22),w=(a,z,f=1.6)=>ss(a-f,a+f,q)*ss(z+f,z-f,q),rr=rad+.004*Math.min(db,26),cell=ss(3.2,5.2,db);
+function butterflyPaint(c,K,dots,veins){const e=mix(c.deep,c.pat,.18),Yi=each(c.wpat,c.bq),Qi=each(c.pat,c.bp,3);const eb=c.wingEdge||e;/* butterfly wings have the edge color all the way around */return(b,d)=>{let n=0;if(c.bq||c.bp)for(const v of veins){const i=clamp(d.rad*39|0,0,38),a=v[i],z=v[i+1];if((d.X-a[0])*(z[1]-a[1])>(d.Y-a[1])*(z[0]-a[0]))n++}const Y=Yi(n*2),Q=Qi(n*2),{db,de,rad}=d,q=de-.55*Math.min(db,22),w=(a,z,f=1.6)=>ss(a-f,a+f,q)*ss(z+f,z-f,q),rr=rad+.004*Math.min(db,26),cell=ss(3.2,5.2,db);
   b=mix(b,mix(b,WHITE,.55),ss(.62,.05,rr)*.6);b=mix(b,mix(Q,c.deep,.35),ss(62*K,16*K,q)*.7);b=mix(b,mix(Y,WHITE,.2),w(20*K,34*K)*cell*.95);b=mix(b,Q,w(44*K,52*K)*cell*.9);b=mix(b,Y,w(66*K,71*K,1.4)*cell*.6);
   const s=.006*Math.min(db,14);b=mix(b,e,ss(3.4,5.4,db)*ss(.195,.235,rr)*ss(.475+s,.44+s,rr)*(q>74*K?.8:0));b=mix(b,mix(mix(Y,WHITE,.5),Y,ss(.25,.45,rr)),ss(6,9,db)*ss(.22,.27,rr)*ss(.44+s,.40+s,rr)*(q>74*K?1:0));
-  b=mix(b,eb,ss(13*K,9*K,q)*.96);if(rad>.42&&de<11*K){let m=1e9;for(const p of dots){const l=(p[0]-d.X)**2+(p[1]-d.Y)**2;if(l<m)m=l}b=mix(b,mix(Y,WHITE,.75),ss(3*K,2.2*K,Math.sqrt(m)))}return mix(b,e,Math.exp(-db/2.4)*.85)}}
+  b=mix(b,eb,ss(13*K,9*K,q)*.96);if(rad>.42&&de<11*K){let m=1e9,o=0;dots.forEach((p,i)=>{const l=(p[0]-d.X)**2+(p[1]-d.Y)**2;if(l<m){m=l;o=i}});b=mix(b,mix(Yi(o),WHITE,c.bq?.35:.75),ss(3*K,2.2*K,Math.sqrt(m)))}return mix(b,e,Math.exp(-db/2.4)*.85)}}
 function edgeDots(o,a,L,K){const r=[];let w=0,area=0;for(let i=1;i<o.length;i++)area+=o[i-1][0]*o[i][1]-o[i][0]*o[i-1][1];const sg=area>0?1:-1;
   for(let i=1;i<o.length;i++){const d=sub(o[i],o[i-1]),l=len(d);let q=0;while(w<l-q){q+=w;const p=add(o[i-1],mul(d,q/(l||1)));if(len(sub(p,a))>.42*L)r.push(add(p,mul([-d[1]/l,d[0]/l],6.8*K*sg)));w=13*K}w-=l-q}return r}
 function clearPaint(c,C,o,V,cross){const B=box(C,o,4),m=B&&new Float32Array(B.w*B.h);if(B){for(const v of V)stroke(B,m,v,1.5,1);for(const v of cross)stroke(B,m,v,1,.8)}const lt=mix(c.memb,WHITE,.72),vn=mix(c.wpat,WHITE,.35);
