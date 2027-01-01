@@ -4,7 +4,7 @@ Website for Wings of Fire fans, Talons United
 An unofficial fan site. It is not run or approved by Tui T. Sutherland or Scholastic, and Wings of Fire belongs to them. The dragon pictures were made for this site and are not from the books.
 
 ## What's here
-This first version has no accounts, and visitors can't post anything. Everything a visitor does is saved in their own browser.
+This first version has no accounts, and visitors can't post anything. Everything a visitor does is saved in their own browser, except notes sent from the feedback page.
 
 The website is in the `src` folder, and only that folder goes online. The paths below are inside `src`.
 
@@ -16,6 +16,7 @@ The website is in the `src` folder, and only that folder goes online. The paths 
 | `dragon-maker/` | Make a dragon and save the picture |
 | `games.html` | Links to the games: `connections.html`, `dragonle.html`, `sudoku.html` |
 | `quizzes.html` | Quizzes and past results |
+| `feedback.html` | Send an idea or a problem. It stays closed until `feedback-box/README.md` has been followed |
 | `grown-ups.html` | What the site saves and who owns what |
 
 ## Try it on your computer
