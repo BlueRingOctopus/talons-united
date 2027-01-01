@@ -6,6 +6,8 @@ An unofficial fan site. It is not run or approved by Tui T. Sutherland or Schola
 ## What's here
 This first version has no accounts, and visitors can't post anything. Everything a visitor does is saved in their own browser.
 
+The website is in the `src` folder, and only that folder goes online. The paths below are inside `src`.
+
 | Page | What it does |
 | --- | --- |
 | `index.html` | Front page |
@@ -17,10 +19,10 @@ This first version has no accounts, and visitors can't post anything. Everything
 | `grown-ups.html` | What the site saves and who owns what |
 
 ## Try it on your computer
-There is nothing to install or build. In this folder, run `python3 -m http.server` and open http://localhost:8000.
+There is nothing to install or build. In this folder, run `python3 -m http.server --directory src` and open http://localhost:8000.
 
 ## Put it online
-In the repository's **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`. After that, every change to `main` goes online by itself.
+In the repository's **Settings > Pages**, set **Source** to **GitHub Actions**. After that, every change to `main` goes online by itself, using `.github/workflows/publish.yml`. The **Actions** tab shows whether it worked.
 
 ## Change things
 - **Add a quiz:** `js/quizzes.js`. The top of the file explains how.
