@@ -56,7 +56,7 @@
   const NOTHING = 'Nothing found. It might be from a later book, or we might not have it yet.';
 
   // Everything the search may look through. Only put in what this fan can already see on the cards.
-  const told = (x) => [words(x), Links.maker(x), x.when, ...Links.own(x).map(([, w]) => w)].join(' ');
+  const told = (x) => [words(x), x.name === 'Aquatic' ? signs().map((s) => s.say + ' ' + s.how).join(' ') : '', Links.maker(x), x.when, ...Links.own(x).map(([, w]) => w)].join(' ');
   const life = (d) => { const s = STORIES[d.n]; return s ? [s.looks, ...s.did.filter(([gate]) => Links.may(gate)).map(([, a, b]) => a + ' ' + (b || ''))].join(' ') : d.note || ''; };
   const shelfOf = (kind) => () => seen(KINDS[kind].list).map((x) => ({ name: x.name, also: (x.as || []).join(' '), text: KINDS[kind].one + ' ' + (x.from ? 'book ' + x.from + ' ' : '') + told(x), card: () => entry(x, kind, !S.look) }));
   const powers = (t) => t.powers.map(([name, about, from = 0, before]) => read() < from ? before : [name, about]).flat().join(' ');
@@ -152,12 +152,24 @@
       d.note && h('p', null, d.note),
       closeTo(self), bookByBook(self), !did.length && h('p', null, 'We are still writing the whole story of ' + d.n + '.'), back('dragons')];
   }
+  // The guide on the Aquatic page. Each picture stays lit, and only flashes when someone presses its button.
+  const signs = () => AQUATIC.filter((s) => Links.may(s.read));
+  function flash(e, { times, fast }) {
+    const lit = e.currentTarget.closest('li').querySelector('.lit'), frames = Array.from({ length: times }, () => [{ opacity: 0 }, { opacity: 1 }, { opacity: 1 }]).flat();
+    lit.getAnimations().forEach((a) => a.cancel()); lit.animate([...frames, { opacity: 0 }, { opacity: 0 }], { duration: times * (fast ? 450 : 900) + 300, easing: 'ease-in-out' });
+  }
+  const art = (name, kind) => h('img' + kind, { src: 'art/aquatic-' + name, alt: '', loading: 'lazy' });
+  const aquaticGuide = () => section('A guide to Aquatic', h('p', null, 'Find the words, then look at the picture to see what glows or moves. There is more to Aquatic than this. These are the signs that fans have found in the books.'),
+    h('ul.signs', null, signs().map((s) => h('li', null,
+      h('div.water', null, s.lit && h('div.swimmer' + (s.near ? '.near' : ''), null, art('off.webp', '.off'), art(s.lit + '.webp', '.lit')), s.claws && art(s.claws + '.svg', s.lit ? '.claws.small' : '.claws')),
+      h('h3', null, s.say), h('p', null, s.how), s.lit && h('button.btn', { 'aria-label': 'Flash: ' + s.say, onclick: (e) => flash(e, s) }, 'Flash it')))),
+    h('p.quiet', null, 'We drew these pictures ourselves. The books say which part flashes, but not always the exact pattern.'));
   // The page for one human, place, event, thing or magic object.
   function thingPage(self) {
     const { x, kind } = self;
     return [h('h1', { style: 'color: var(--deep)' }, x.name), h('p.lead', null, Links.text(x.words, self)),
       factList([['What is it?', kind === 'thing' ? 'Thing or word' : KINDS[kind].one], ['When', x.when], ['Made by', Links.maker(x) && Links.text(Links.maker(x), self)], ['First shows up in', source(x)]]),
-      kind === 'person' && closeTo(self), bookByBook(self), seeAlso(self), back(KINDS[kind].look)];
+      x.name === 'Aquatic' && aquaticGuide(), kind === 'person' && closeTo(self), bookByBook(self), seeAlso(self), back(KINDS[kind].look)];
   }
   // The page for an extra book.
   function morePage(b) {
