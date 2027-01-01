@@ -12,14 +12,14 @@ const cannotFly=s=>(s.wings==='butterfly'&&YOUNG.includes(s.age))||s.wingState==
 
 /* a pretend page, just big enough for app.js */
 function open(saved={}){
-  const kept=new Map(Object.entries({'talons-united-read':11,...saved}).map(([k,v])=>[k,JSON.stringify(v)])),els={},drawn=[];
+  const kept=new Map(Object.entries({'talons-united-read':11,...saved}).map(([k,v])=>[k,JSON.stringify(v)])),els={},drawn=[],waiting=[];   // pictures of places load only when a test says so
   const el=id=>{const on={};const e={id,dataset:{},style:{setProperty(){}},classList:{toggle(){}},hidden:false,innerHTML:'',textContent:'',scrollTop:0,open:false,isConnected:false,
     addEventListener:(t,f)=>on[t]=f,fire:(t,ev)=>on[t](ev),querySelector:()=>el('x'),querySelectorAll:()=>[],contains:()=>false,setAttribute(){},removeAttribute(){},focus(){},scrollIntoView(){},showModal(){},close(){},
-    getBoundingClientRect:()=>({width:600,height:400}),getContext:()=>({clearRect(){},drawImage(){},fillRect(){},putImageData(){},save(){},restore(){},beginPath(){},ellipse(){},fill(){},measureText:()=>({width:9})}),toDataURL:()=>'data:image/webp;base64,AA==',toBlob(){}};return e};
+    getBoundingClientRect:()=>({width:600,height:400}),getContext:()=>({clearRect(){},translate(){},drawImage(){},fillRect(){},putImageData(){},save(){},restore(){},beginPath(){},ellipse(){},fill(){},measureText:()=>({width:9})}),toDataURL:()=>'data:image/webp;base64,AA==',toBlob(){}};return e};
   const document={getElementById:id=>els[id]||(els[id]=el(id)),createElement:()=>el('new'),querySelector:()=>null,documentElement:el('html'),activeElement:null};
   // the drawing worker: note what it is asked to draw, and answer at once with a tiny picture
   class Worker{postMessage(m){drawn.push(m.spec);queueMicrotask(()=>this.onmessage({data:{id:m.id,w:1,h:1,data:new Uint8ClampedArray(4),feet:[],S:1}}))}}
-  const box={document,Worker,console,queueMicrotask,devicePixelRatio:1,CSS:{escape:x=>x},ImageData:class{},Image:class{},ResizeObserver:class{observe(){}},setTimeout:()=>0,requestAnimationFrame:()=>0,clearTimeout(){},
+  const box={document,Worker,console,queueMicrotask,devicePixelRatio:1,CSS:{escape:x=>x},ImageData:class{},Image:class{set src(v){waiting.push(this)}},ResizeObserver:class{observe(){}},setTimeout:()=>0,requestAnimationFrame:()=>0,clearTimeout(){},
     localStorage:{getItem:k=>kept.has(k)?kept.get(k):null,setItem:(k,v)=>kept.set(k,String(v))}};box.window=box;vm.createContext(box);
   vm.runInContext(['../js/progress.js','tribes.js','names.js','engine.js','app.js'].map(read).join('\n;\n'),box,{filename:'maker'});
   const now=()=>JSON.parse(kept.get('tu-maker-now')),body=document.getElementById('body');
@@ -29,7 +29,7 @@ function open(saved={}){
   const step=n=>document.getElementById('steps').fire('click',{target:{closest:()=>({dataset:{step:n}})}});
   const poses=()=>{step(2);return[...body.innerHTML.matchAll(/data-act="pose" data-val="(\w+)"/g)].map(m=>m[1])};
   check('when the page opens');
-  return{now,press,button,step,poses,drawn,body,check,kept,book:v=>{body.fire('change',{target:{id:'book',value:v}});return check('after changing the book')}}}
+  return{land:async()=>{for(let i=0;i<20;i++){for(const p of waiting.splice(0))p.onload();await new Promise(r=>setImmediate(r))}},now,press,button,step,poses,drawn,body,check,kept,book:v=>{body.fire('change',{target:{id:'book',value:v}});return check('after changing the book')}}}
 
 test('the test itself can see butterfly wings, all ages and all poses',()=>{
   const m=open();assert.deepStrictEqual(m.poses().sort(),[...POSES].sort());for(const p of AIR)assert(POSES.includes(p),`the "${p}" pose is gone or has a new name: update this test`);
@@ -106,4 +106,14 @@ test('scenes with a tribe or place from after book 11 stay hidden until then',()
   assert.strictEqual(before.split('data-act="open"').length-1,1);assert.strictEqual(after.split('data-act="open"').length-1,3);
   assert.doesNotMatch(before.replace(/<[^>]*>/g,' '),/hive|web|poison|silk|leaf/i);
   for(const k of['hives','webs','poison']){assert.ok(!before.includes(`data-val="${k}"`),k);assert.ok(after.includes(`data-val="${k}"`),k)}
+});
+test('a kept scene is never replaced by another one, even when keeping takes a while',async()=>{
+  const one=tribe=>({s:{tribe,pose:'sit'},pic:PIC}),held=m=>JSON.parse(m.kept.get('tu-maker-shelf')).map(d=>d.g?d.g.list.map(x=>x.s.tribe).join('+'):d.s.tribe),leave=m=>{m.button('scquit');m.button('scquit')};
+  const me={'tu-maker-now':{tribe:'mud',pose:'sit'}};
+  // keep a new scene, leave, and start another new one before the first is on the shelf
+  let m=open({...me,'tu-maker-shelf':[one('sand'),one('sea')]});m.press('add',0);m.button('sckeep');leave(m);m.press('add',1);await m.land();m.button('sckeep');await m.land();
+  assert.deepStrictEqual(held(m).sort(),['sand','sand+mud','sea','sea+mud']);
+  // keep a changed scene, leave, and open the same one again before the change is on the shelf
+  m=open({...me,'tu-maker-shelf':[{g:{scene:'sand',time:'',list:[{s:{tribe:'sand',pose:'sit'},x:.3,y:.9,k:.5}]},pic:PIC}]});m.press('add',0);m.button('sckeep');leave(m);m.press('open',0);await m.land();m.button('sckeep');await m.land();
+  assert(held(m).includes('sand+mud'),held(m).join(' | '));
 });
