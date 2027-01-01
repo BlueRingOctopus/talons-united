@@ -1,7 +1,5 @@
 # Dragon maker: how it works
 
-**Page:** https://claude.ai/artifact/GjAsvswtYrTeujPgLDCpDe (private)
-
 ## Steps
 1. **Tribe:** one tribe, or a mix of two. In a mix, the first tribe gives scales, face and body; the second gives wings, horns and tail.
    SilkWings, HiveWings, LeafWings and their places and the features that come from them only show once the fan picks Book 11 or later as the last book finished (the designer's rule, changed from book 15 on Dec 31).
@@ -15,7 +13,7 @@ The order of steps 1 to 4 is the designer's. The two-tribe mix split and step 5 
 
 ## Parts
 - `tribes.js`: what each tribe starts with. Change a tribe here.
-- `names.js`: name ideas, the same list as the Sign in page (from `talons-united-art/names.json`).
+- `names.js`: name ideas, the same list as the Sign in page (from `../site-look/names.json`).
 - `engine.js`: draws the dragon in the browser from a list of choices. It follows the site's `real.py` drawing style. No picture is stored for each combination.
 - `app.js`: steps, buttons, undo, shelf, saving.
 - `index.html`: layout and look. `art/`: places, tribe heads, logo.

@@ -14,9 +14,9 @@ The `.dc.html` files in `pages/` are canvas pages from claude.ai. Opened on thei
 The dragon maker runs as it is: `python3 -m http.server --directory docs/designs/dragon-maker`.
 
 ## Making the mockups again
-- **Site look:** in `site-look/`, run `python3 build.py`. It writes the files in `pages/`.
-- **Activities:** in `activities/`, run `python3 tools/apply.py` after changing `dragons.json`. `tools/check.py` checks the connections puzzles.
-- **Artwork:** `site-look/painting/` holds the drawing scripts for reference. Some still point at folders on the machine that made them.
+- **Site look:** in `site-look/`, run `python3 build.py`. It writes the files in `pages/`. `canvas.json` comes out in a different order, so only commit it if boards or notes changed.
+- **Activities:** in `activities/`, run `python3 tools/apply.py` after changing `dragons.json`. `tools/check.py` checks the connections puzzles. Its lines about Darkstalker and the PoisonWings are false alarms.
+- **Artwork:** `site-look/painting/` and `dragon-maker/painting/` hold the drawing scripts for reference. Some still point at folders on the machine that made them.
 
 ## Saving a change
 1. Commit a finished round of changes, not every small tweak. Every version of a picture stays in the history.
