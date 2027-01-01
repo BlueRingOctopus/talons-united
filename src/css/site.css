@@ -176,7 +176,7 @@ details summary { display: inline-flex; align-items: center; min-height: 44px; f
 .map { margin: 0; max-width: 1000px; }
 .slide { display: none; margin: 0 0 8px; font-size: 16px; }
 @media (max-width: 680px) { .slider.big { overflow-x: auto; border-radius: 6px; } .slider.big .land { width: 680px; } .slide { display: block; } }
-.slider.wide { overflow: auto; max-height: 80vh; border-radius: 6px; }
+.slider.wide { overflow: auto; max-height: 65vh; border-radius: 6px; }
 .slider.wide .land { width: 2100px; }
 .zoom { margin-top: 16px; }
 .map .quiet { margin-top: 12px; }

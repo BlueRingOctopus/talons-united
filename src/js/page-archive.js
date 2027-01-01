@@ -191,7 +191,7 @@
     const { art, later = [], note, box: [left, top, w, h2], alt, lands, pins } = MAP_ART[name], picture = later.filter(([from]) => Links.may(from)).pop()?.[1] || art, at = ([x, y]) => `left: ${(x - left) / w * 100}%; top: ${(y - top) / h2 * 100}%`;
     const shown = (list) => list.map((s) => [s, Links.get('place', s[2])]).filter(([s, page]) => s[3] === undefined ? page : Links.may(s[3])), here = shown(pins), big = lands.length > 2;
     return h('figure.map', null,
-      big && h('p.slide', null, 'Slide the map sideways to see the rest.'),
+      big && h('p.slide', null, 'Slide the map to see the rest.'),
       h('div.slider' + (big ? '.big' : ''), { tabindex: 0, role: 'region', 'aria-label': name }, h('div.land', { style: `aspect-ratio: ${w} / ${h2}` }, h('img', { src: 'art/map-' + picture + '.webp', alt, loading: 'lazy' }),
         shown(lands).map(([s, page]) => page ? h('a.place', { href: page.url, style: at(s) }, s[2]) : h('span.place', { style: at(s) }, s[2])),
         here.map(([s, page], i) => page ? h('a.pin', { href: page.url, style: at(s), title: s[2], tabindex: -1, 'aria-hidden': 'true' }, String(i + 1)) : h('span.pin', { style: at(s), title: s[2], 'aria-hidden': 'true' }, String(i + 1))))),
