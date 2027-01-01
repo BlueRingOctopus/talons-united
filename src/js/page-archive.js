@@ -1,7 +1,7 @@
 // The archive: look up books, dragons, places and things. Everything here follows how far the fan has read.
 // The address picks the view, such as archive.html?look=dragons, archive.html?book=3 or archive.html?dragon=Clay, so every view can be linked to.
 {
-  const SHELVES = [['books', 'Books'], ['dragons', 'Dragons'], ['people', 'Humans'], ['places', 'Places'], ['events', 'Events'], ['things', 'Things and words'], ['magic', 'Animus-touched objects']], STEP = 30;
+  const SHELVES = [['books', 'Books'], ['dragons', 'Dragons'], ['people', 'Humans'], ['places', 'Places'], ['events', 'Events'], ['time', 'Timeline'], ['things', 'Things and words'], ['magic', 'Animus-touched objects']], STEP = 30;
   const asked = new URLSearchParams(location.search), book = Number(asked.get('book'));
   const S = { book: Number.isInteger(book) && book >= 1 && book <= BOOKS.length ? book : 0, look: SHELVES.some(([id]) => id === asked.get('look')) ? asked.get('look') : '',
     typed: (asked.get('q') || '').slice(0, 60), tribe: asked.get('tribe') || '', show: STEP };
@@ -57,7 +57,7 @@
 
   // Everything the search may look through. Only put in what this fan can already see on the cards.
   const told = (x) => [words(x), Links.maker(x), x.when, ...Links.own(x).map(([, w]) => w)].join(' ');
-  const life = (d) => { const s = STORIES[d.n]; return s ? [s.looks, ...[...s.family, ...s.did].filter(([gate]) => Links.may(gate)).map(([, a, b]) => a + ' ' + (b || ''))].join(' ') : d.note || ''; };
+  const life = (d) => { const s = STORIES[d.n]; return s ? [s.looks, ...s.did.filter(([gate]) => Links.may(gate)).map(([, a, b]) => a + ' ' + (b || ''))].join(' ') : d.note || ''; };
   const shelfOf = (kind) => () => seen(KINDS[kind].list).map((x) => ({ name: x.name, also: (x.as || []).join(' '), text: KINDS[kind].one + ' ' + (x.from ? 'book ' + x.from + ' ' : '') + told(x), card: () => entry(x, kind, !S.look) }));
   const powers = (t) => t.powers.map(([name, about, from = 0, before]) => read() < from ? before : [name, about]).flat().join(' ');
   const INDEX = {
@@ -65,6 +65,7 @@
       ...MORE_BOOKS.map((b) => ({ name: b.title, text: ['extra book', b.kind, b.year, b.comic ? 'graphic novel' : '', covered(b) ? '' : b.about].join(' '), card: () => moreBook(b) }))],
     tribes: () => Object.entries(TRIBES).filter(([id]) => canSee(id)).map(([id, t]) => ({ name: t.name, text: ['tribe', t.home, t.intro, powers(t)].join(' '), card: () => h('div.entry', null, h('h3', null, h('a', { href: tribePage(id) }, t.name)), h('span.kind', null, 'Tribe'), h('span', null, t.intro)) })),
     dragons: () => dragons().filter(inTribe).map((d) => ({ name: d.n, also: knows(d)('t') + (d.n === 'Moonwatcher' ? ' Moon' : ''), text: 'dragon ' + (d.g === '?' ? '' : d.g) + ' ' + dragonFacts(d).join(' ') + ' ' + life(d), card: () => dragonCard(d) })),
+    time: () => moments().filter(([, when]) => typeof when !== 'number').map(([, when, , words]) => ({ name: when, text: 'timeline when ' + words, card: () => h('div.entry', null, h('h3', null, h('a', { href: link('time') }, when)), h('span.kind', null, 'Timeline'), h('span', null, Links.text(words))) })),
     people: shelfOf('person'), places: shelfOf('place'), events: shelfOf('event'), things: shelfOf('thing'), magic: shelfOf('magic'),
   };
   const inTribe = (d) => !tribe() || knows(d)('t').includes(TRIBES[tribe()].one.replace('Wing', ''));
@@ -83,6 +84,7 @@
   const howMany = (list) => list.length === 1 ? '1 dragon' : list.length + ' dragons';
   function shelf() {
     if (S.look === 'books') return [section('The main books', grid(BOOKS.map(bookCard), '.books'), h('p', null, h('strong', null, 'Coming next: '), NEXT_BOOK.title + ', ' + NEXT_BOOK.when + '.')), section('Extra books', grid(MORE_BOOKS.map(moreBook)))];
+    if (S.look === 'time') return timeline();
     if (S.look === 'dragons') {
       const list = dragons().filter(inTribe);
       return [under('All the dragons'), list.length > 0 && h('p', null, h('strong', null, howMany(list) + '. '), 'Pick one to see everything we know about them.'), list.length ? some(list, dragonCard) : h('p.say', null, 'Finish your first book, then come back and meet the dragons.')];
@@ -97,6 +99,7 @@
     ['tribes.html', 'Tribes', 'What each tribe looks like and can do.', 'head-rain.webp', '#5a125f', '#8fe0c0'],
     [link('places'), 'Places', 'Kingdoms, palaces, towns and hideouts.', 'head-sand.webp', '#5e3212', '#ffd98a'],
     [link('events'), 'Events', 'Wars, escapes and other big moments.', 'head-ice.webp', '#123a5c', '#cfe8f7'],
+    [link('time'), 'Timeline', 'The dragon world in order, from before the Scorching.', 'scene-oasis.webp', '#3b2a4a', '#f2b98a'],
     [link('magic'), 'Animus-touched objects', 'Everything an animus dragon put a spell on.', 'head-night.webp', '#1c1342', '#b9a6ee'],
     [link('things'), 'Things and words', 'Prophecies, plants and dragon words.', 'head-mud.webp', '#3f2413', '#d9b48a'],
     [link('people'), 'Humans', 'The scavengers, and who they really are.', 'scene-oasis.webp', '#3d3a12', '#f3e0a0'],
@@ -119,31 +122,42 @@
     const lines = dragons().flatMap((d) => (STORIES[d.n]?.did || []).filter(([gate, , , title]) => Links.may(gate) && here(gate, title)).map(([, did, said]) => [Links.get('dragon', d.n), did, said]));
     return lines.length > 0 && section('What the dragons did', h('ul.lines', null, lines.map(([self, did, said]) => h('li', null, h('span.src', null, h('a', { href: self.url }, self.name)), h('span', null, Links.text(did + (said ? ' ' + said : ''), self))))));
   }
-  const comesUp = (self) => {
-    const lines = Links.about(self), name = self.name.replace(/^The /, 'the ');
-    return lines.length > 0 && section('Where ' + name + ' comes up', Links.list(lines.slice(0, S.show), self, 'line'), lines.length > S.show && h('div', null, h('button.btn', { onclick: () => { const next = S.show; S.show += STEP; Site.draw(); Site.focus('line' + next); } }, 'Show more')));
-  };
+  const closeTo = (self) => { const kin = Links.kin(self); return kin.length > 0 && section('Family, friends and others', kin.map(([group, list]) => h('div.stack', { style: 'gap: 12px' }, h('h3', { style: 'font-size: 28px; color: var(--deep)' }, group), h('ul.kin', null, list.map(({ e, label, note }) => h('li', null, h('a', { href: e.url }, e.name), h('span.kind', null, label), note && h('span', null, note))))))); };
+  const bookByBook = (self) => Links.byBook(self).length > 0 && section(self.name.replace(/^The /, 'The ') + ' book by book', Links.story(self));
+  const steps = (lines) => h('ol.steps', null, lines.map(([, words]) => h('li', null, Links.text(words))));
+  // What happens in one book, in order.
+  const storySteps = (gate, here = () => true) => { const lines = Links.scenes((g) => g === gate).filter(([, , title]) => here(title)); return lines.length > 0 && section('The story, step by step', h('div.sheet', null, steps(lines))); };
+
+  // The timeline. A moment stays out until the fan has read what it gives away.
+  const moments = () => MOMENTS.filter(([, , gate]) => Links.may(gate));
+  function timeline() {
+    const list = moments(), facts = TIME_FACTS.filter(([gate]) => Links.may(gate));
+    if (!list.length) return h('p.say', null, 'Finish your first book, and the timeline starts to fill in.');
+    return [h('p.lead', null, 'The whole story of the dragon world, in order. Fans worked out most of the years from clues in the books, so some are a best guess.'),
+      section('How dragons tell time', grid(facts.map(([, name, words]) => h('div.entry', null, h('h3', null, name), h('span', null, Links.text(words)))))),
+      Object.entries(ERAS).map(([id, name]) => { const here = list.filter(([era]) => era === id); return here.length > 0 && section(name, h('ol.time', null, here.map(([, when, gate, words]) => h('li', null,
+        h('h3', null, typeof when === 'number' ? [Links.from(when), ': ' + BOOKS[when - 1]] : when), h('p', null, Links.text(words)),
+        typeof when === 'number' ? h('details', null, h('summary', null, 'What happens'), steps(Links.scenes((g) => g === when))) : gate !== 0 && h('p.quiet', null, 'From ', Links.from(gate)))))); })];
+  }
   const seeAlso = (self) => { const list = Links.near(self); return list.length > 0 && section('See also', chips(list)); };
   const back = (look) => h('div', null, h('a.btn.white', { href: link(look) }, 'Back to: ' + SHELVES.find(([id]) => id === look)[1]));
 
   // One dragon's own page.
   function dragonPage(self) {
     const d = self.x, at = knows(d), s = STORIES[d.n], died = at('s'), follows = BOOK_FACTS.findIndex((f, i) => f.star === d.n && aboutOpen(i + 1)) + 1, sure = (k) => at(k) === '?' ? '' : at(k);
-    const did = (s?.did || []).filter(([gate]) => Links.may(gate)), kin = (s?.family || []).filter(([gate]) => Links.may(gate)), role = sure('r');
+    const did = (s?.did || []).filter(([gate]) => Links.may(gate)), role = sure('r');
     return [h('h1', { style: 'color: var(--deep)' }, d.n), s && h('p.lead', null, s.looks),
       factList([['Tribe', kinOf(at('t'))], ['Comes from', sure('c')], ['First seen in', firstSeen(at('b')).replace('First seen in ', '').replace(/^b/, 'B').replace(/^t/, 'T')], follows > 0 && ['Star of', h('a', { href: 'archive.html?book=' + follows }, 'Book ' + follows)], ['Gender', sure('g')], ['Royal', sure('y')], ['Powers', sure('p')], ['Part in the story', role && role[0].toUpperCase() + role.slice(1)],
         typeof died === 'number' ? ['Alive?', died <= read() ? 'Died in book ' + died : 'Yes'] : died === 'alive' && ['Alive?', 'Yes']]),
       d.note && h('p', null, d.note),
-      did.length > 0 && section('What ' + d.n + ' did and said', h('ol.story', null, did.map(([gate, does, said, title]) => h('li', null, h('h3', null, Links.from(gate, title), typeof gate === 'number' && ': ' + BOOKS[gate - 1]), h('p', null, Links.text(does, self)), said && h('p', null, h('strong', null, 'What they said: '), Links.text(said, self)))))),
-      kin.length > 0 && section('Family and friends', h('ul.lines.plainer', null, kin.map(([, words]) => h('li', null, Links.text(words, self))))),
-      comesUp(self), !did.length && h('p', null, 'We are still writing the whole story of ' + d.n + '.'), back('dragons')];
+      closeTo(self), bookByBook(self), !did.length && h('p', null, 'We are still writing the whole story of ' + d.n + '.'), back('dragons')];
   }
   // The page for one human, place, event, thing or magic object.
   function thingPage(self) {
-    const { x, kind } = self, more = Links.own(x);
+    const { x, kind } = self;
     return [h('h1', { style: 'color: var(--deep)' }, x.name), h('p.lead', null, Links.text(x.words, self)),
       factList([['What is it?', kind === 'thing' ? 'Thing or word' : KINDS[kind].one], ['When', x.when], ['Made by', Links.maker(x) && Links.text(Links.maker(x), self)], ['First shows up in', source(x)]]),
-      more.length > 0 && section('More about ' + x.name.replace(/^The /, 'the '), Links.list(more, self)), comesUp(self), seeAlso(self), back(KINDS[kind].look)];
+      kind === 'person' && closeTo(self), bookByBook(self), seeAlso(self), back(KINDS[kind].look)];
   }
   // The page for an extra book.
   function morePage(b) {
@@ -152,6 +166,7 @@
     return [h('h1', { style: 'color: var(--deep)' }, b.title), h('p.lead', null, hidden || b.about || 'We are still writing about this one.'),
       factList([['What is it?', b.kind], ['Came out in', String(b.year)], b.comic && ['Graphic novel', String(b.comic)]]),
       l && !ticked && !hidden && h('p.say', null, 'Have you read it? Tick its box below to see what is in it.'),
+      ticked && storySteps(l, (title) => l !== 'w' || title === b.title),
       ticked && whatHappened((gate, title) => gate === l && (l !== 'w' || title === b.title)),
       ticked && l !== 'w' && shelvesOf([['event', 'Big events'], ['person', 'Humans'], ['place', 'Places'], ['thing', 'Things and words'], ['magic', 'Animus-touched objects']], (list) => seen(list).filter((x) => x.extra === l)),
       met.length > 0 && section('Dragons you meet here', chips(met.map((d) => Links.get('dragon', d.n)))), back('books')];
@@ -172,6 +187,7 @@
       aboutOpen(n) ? h('p.lead', null, f.about) : h('p.lead', null, 'This book is covered, so nothing gets spoiled. It opens when you have finished book ' + opensAfter(n) + '.'),
       h('dl.facts', null, [['Place in the series', 'Book ' + n], ['Came out in', f.year], aboutOpen(n) && ['Follows', f.star], f.comic && ['Graphic novel', f.comic]].filter(Boolean).map(([k, v]) => h('div', null, h('dt', null, k), h('dd', null, String(v))))),
       !done && aboutOpen(n) && h('p.say', null, 'Finish this book to see the dragons, places and things in it.'),
+      done && storySteps(n),
       done && whatHappened((gate) => gate === n),
       shelvesOf([['event', 'Big events'], ['place', 'New places'], ['thing', 'New things and words'], ['magic', 'Animus-touched objects'], ['person', 'Humans']], here),
       met.length > 0 && section('New dragons', h('ul.chips', null, met.map((d) => h('li', null, h('a', { href: pageFor('dragon', d.n) }, d.n))))),

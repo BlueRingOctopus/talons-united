@@ -1,8 +1,8 @@
 // Checks the archive's facts: names match up, and nothing is told before a fan has read far enough.
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
-const code = ['progress', 'tribes', 'dragons', 'catalogue', 'details', 'stories', 'ui', 'links'].map((f) => fs.readFileSync(path.join(__dirname, '../src/js', f + '.js'), 'utf8')).join('\n');
+const code = ['progress', 'tribes', 'dragons', 'catalogue', 'details', 'stories', 'relations', 'scenes', 'timeline', 'ui', 'links'].map((f) => fs.readFileSync(path.join(__dirname, '../src/js', f + '.js'), 'utf8')).join('\n');
 const kept = {}, localStorage = { getItem: (k) => kept[k] ?? null, setItem: (k, v) => { kept[k] = String(v); } };
-const A = new Function('localStorage', 'addEventListener', 'document', code + '\nreturn { Progress, ExtraBooks, Links, DRAGONS, STORIES, DETAILS, PLACES, THINGS, EVENTS, PEOPLE, MAGIC, KINDS, EXTRAS, pageFor, TRIBES };')(localStorage, () => {}, {});
+const A = new Function('localStorage', 'addEventListener', 'document', code + '\nreturn { Progress, ExtraBooks, Links, DRAGONS, STORIES, DETAILS, PLACES, THINGS, EVENTS, PEOPLE, MAGIC, KINDS, EXTRAS, pageFor, TRIBES, RELATIONS, SCENES, TRIBE_STORY, MOMENTS, TIME_FACTS, ERAS, KIN, BOOKS };')(localStorage, () => {}, {});
 const lists = { PLACES: A.PLACES, THINGS: A.THINGS, EVENTS: A.EVENTS, PEOPLE: A.PEOPLE, MAGIC: A.MAGIC }, all = Object.values(lists).flat(), letters = A.EXTRAS.map(([l]) => l);
 const gate = (g) => (Number.isInteger(g) && g >= 0 && g <= 16) || letters.includes(g);
 const asFan = (read, extra) => { A.Progress.set(read); kept['talons-united-extra-books'] = JSON.stringify(extra); return A.Links; };
@@ -14,7 +14,7 @@ test('every story and every longer page belongs to something', () => {
   for (const [name, list] of Object.entries(lists)) assert.equal(new Set(list.map((x) => x.name)).size, list.length, name + ' has a name twice');
 });
 test('every line says what a fan must have read', () => {
-  for (const s of Object.values(A.STORIES)) for (const line of [...s.family, ...s.did]) assert.ok(gate(line[0]) && line[1], JSON.stringify(line));
+  for (const s of Object.values(A.STORIES)) for (const line of s.did) assert.ok(gate(line[0]) && line[1], JSON.stringify(line));
   for (const line of [...Object.values(A.DETAILS).flat(), ...all.flatMap((x) => [...(x.also || []), ...(x.more || [])])]) assert.ok(gate(line[0]) && line[1], JSON.stringify(line));
   for (const x of all) assert.ok(gate(x.from) && (!x.extra || letters.includes(x.extra)) && x.words, x.name);
 });
@@ -26,6 +26,10 @@ test('nothing names a dragon, place or thing from a later book', () => {
   for (const extra of ['', 'd', 's', 'w', 'g']) for (let read = 0; read <= 16; read++) {
     const seen = asFan(read, extra).all().list, known = new Set(seen.flatMap((e) => [e.name, ...e.as]));
     const hidden = every.filter((e) => !known.has(e.name)), find = new RegExp("(?<![\\w-]|Eye of )(?:" + hidden.map((e) => e.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ")(?![\\w-])(?! [A-Z])", 'g');
+    const loose = [...A.Links.scenes().map((l) => [l[0], l[1]]), ...A.MOMENTS.map((m) => [m[2], m[1] + ' ' + m[3]]), ...A.TIME_FACTS.map((f) => [f[0], f[1] + ' ' + f[2]])].filter(([g]) => typeof g === 'number' && g <= read);
+    const plain = new RegExp([...known].filter((n) => n.includes(' ')).sort((x, y) => y.length - x.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') || '$^', 'g');
+    for (const [, words] of loose) for (const [name] of hidden.length ? words.replace(plain, '').matchAll(find) : []) if (!EARLY.has(name)) leaks.add(`after ${read}${extra}, a step or moment gives away ${name}: ${words}`);
+    for (const e of seen) for (const [, list] of A.Links.kin(e)) for (const k of list) for (const [name] of hidden.length && typeof k.gate === 'number' ? k.note.matchAll(find) : []) if (!EARLY.has(name)) leaks.add(`after ${read}${extra}, ${e.name} and ${k.e.name} give away ${name}: ${k.note}`);
     for (const e of seen) for (const words of [A.STORIES[e.name]?.looks || '', e.x.note || '', e.x.when || '', e.kind === 'magic' && typeof (e.x.byFrom ?? 0) === 'number' ? A.Links.maker(e.x) : '', ...e.lines.filter((l) => typeof l[0] === 'number').map((l) => l[1])]) for (const [name] of hidden.length ? words.matchAll(find) : []) if (!EARLY.has(name)) leaks.add(`after ${read}${extra}, ${e.name} gives away ${name}: ${words}`);
   }
   assert.deepEqual([...leaks], []);
@@ -43,4 +47,20 @@ test('an extra book only uncovers its own things', () => {
 test('the old single box still counts for the first three books', () => {
   kept['talons-united-extra-books'] = 'true'; assert.equal(A.ExtraBooks.get(), 'dsw');
   A.ExtraBooks.set('w', false); assert.equal(A.ExtraBooks.get(), 'ds'); A.ExtraBooks.set('g', true); assert.equal(A.ExtraBooks.get(), 'dsg');
+});
+test('family, steps and the timeline are filled in properly', () => {
+  const who = new Set([...A.DRAGONS.map((d) => d.n), ...A.PEOPLE.map((p) => p.name)]), seen = new Set();
+  for (const [g, type, a, b] of A.RELATIONS) { assert.ok(gate(g) && A.KIN[type] && who.has(a) && who.has(b) && a !== b, [g, type, a, b].join()); const key = [g, type, a, b].join(); assert.ok(!seen.has(key), key + ' is there twice'); seen.add(key); }
+  for (const [g, lines] of Object.entries(A.SCENES)) assert.ok(gate(Number(g) || g) && lines.length > 3, g);
+  assert.ok(A.BOOKS.every((_, i) => A.SCENES[i + 1]), 'a book has no steps');
+  for (const [name, lines] of Object.entries(A.TRIBE_STORY)) { assert.ok(Object.values(A.TRIBES).some((t) => t.name === name), name); for (const [g] of lines) assert.ok(gate(g)); }
+  for (const [era, when, g, words] of A.MOMENTS) assert.ok(A.ERAS[era] && when && gate(g) && words, words);
+});
+test('the three later tribes stay out of steps, families and the timeline too', () => {
+  for (let read = 0; read <= 10; read++) { const L = asFan(read, 'dswg'); assert.doesNotMatch([...L.scenes().map((l) => l[1]), ...A.MOMENTS.filter((m) => L.may(m[2])).map((m) => m[1] + m[3]), ...A.TIME_FACTS.filter((f) => L.may(f[0])).map((f) => f[2])].join(' '), /SilkWing|HiveWing|LeafWing|Pantala|[Oo]thermind/); }
+});
+test('a surprise about a family replaces what everyone thought', () => {
+  const label = (read, who, other) => asFan(read, 'dswg').kin(A.Links.get('dragon', who)).flatMap(([, l]) => l).find((k) => k.e.name === other)?.label;
+  assert.equal(label(11, 'Cricket', 'Katydid'), 'Sister'); assert.equal(label(12, 'Cricket', 'Katydid'), 'Mother'); assert.equal(label(12, 'Katydid', 'Cricket'), 'Daughter');
+  assert.equal(label(7, 'Peril', 'Chameleon'), undefined); assert.equal(label(8, 'Peril', 'Chameleon'), 'Father');
 });

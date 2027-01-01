@@ -168,6 +168,20 @@ button { cursor: pointer; }
 .story li { padding: 20px 24px; border-radius: 6px 28px 6px 28px; background: #fff; color: #24141c; font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; }
 .story h3 { font-size: 26px; color: var(--deep); }
 .story p { margin: 8px 0 0; }
+.steps { margin: 8px 0 0; padding-left: 24px; display: grid; gap: 8px; }
+.steps li, .story .steps li { padding: 0; border-radius: 0; background: none; font-size: 18px; line-height: 1.5; }
+.steps a, .time a, .kin a, .sheet a { color: inherit; text-underline-offset: 3px; }
+details summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.sheet { max-width: 860px; padding: 20px 24px; border-radius: 6px 28px 6px 28px; background: #fff; color: #24141c; }
+.kin { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.kin li { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; border-radius: 4px 20px 4px 20px; background: #fff; color: #24141c; font-size: 17px; line-height: 1.4; }
+.kin li > a { font-size: 20px; font-weight: 700; padding: 4px 0; }
+.time { margin: 0 0 0 10px; padding: 0; list-style: none; max-width: 860px; border-left: 5px solid var(--acc); }
+.time li { position: relative; padding: 0 0 24px 26px; font-size: 18px; line-height: 1.5; }
+.time > li::before { content: ''; position: absolute; left: -13px; top: 4px; width: 21px; height: 21px; border-radius: 50%; background: var(--deep); }
+.time h3 { font-size: 26px; color: var(--deep); }
+.time p { margin: 6px 0 0; }
+.time .steps li { padding: 0; }
 .extras { min-width: 0; margin: 0; padding: 0; border: 0; }
 .extras legend { padding: 0; font-size: 18px; font-weight: 700; line-height: 1.7; }
 .extras div { display: flex; flex-wrap: wrap; gap: 4px 32px; }
